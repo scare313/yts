@@ -16,6 +16,7 @@ Quick start
 5. Preview in the engine, fix anything under **Checks**. Warnings, or a scene that feels flat or cluttered? Paste the spec + the Checks text into `prompts/PROMPT_4_SCENE_DOCTOR.md` (new chat) and it returns a repaired file with a changelog.
 6. Render: `python tools/render.py videos/<Topic_ID>`  → `<Topic_ID>.mp4` + thumbnail.
 
+Art styles: add `"look"` to `meta` (or to a single scene) — same scene file, different art. `painting` (flat illustrated storybook) and `shadowplay` (black silhouettes on a lit screen) are true 2.5D flat art drawn by a second renderer; `ink`, `miniature` and `puppet` are quick filters on the 3D look. `DEMO-PAINTING` is the Plassey short in painting with shadowplay on the hook and the betrayal; `DEMO-STYLES` mixes the filter looks. Guidance on when to use each is in ART STYLES in `prompts/SCENE_FILE_REFERENCE.md`.
 Shorts-first: scripts default to 35–45 s with a seamless loop (last line flows into the first). The vocabulary reference lives in `prompts/SCENE_FILE_REFERENCE.md` — the master copy; Prompt 2 and Prompt 4 embed an identical copy, so after editing the master, paste the same change into both.
 
 Setup once: Chrome or Edge · Python 3.10+ · ffmpeg (`winget install Gyan.FFmpeg`) · `pip install playwright`.

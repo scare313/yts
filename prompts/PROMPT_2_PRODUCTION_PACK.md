@@ -3,11 +3,12 @@ Start a NEW chat for every video. Copy everything below the line, fill SETTINGS,
 --------------------------------------------------------------------------------
 
 SETTINGS
-- FORMAT: short          [short = 35–45 s vertical (default; this channel is Shorts-first) · long = 10–14 min horizontal]
+- FORMAT: short          [short = 45–58 s vertical, calm pace (default; this channel is Shorts-first) · long = 10–14 min horizontal]
 - LANGUAGE: Hindi — simple spoken Hindi in Devanagari
 - CHANNEL_NAME: [your channel]
 - VOICE: Sarvam Bulbul Hindi narrator (or ElevenLabs), calm and dramatic
 - CAPTIONS: on for short, off for long   (burned-in text)
+- LOOK: diorama          [diorama (default) · painting · shadowplay · ink · miniature · puppet — the art style, see ART STYLES in the reference. painting and shadowplay are true flat 2D art; ink, miniature and puppet are filters on the 3D look. Leave as diorama unless you want a different style]
 
 TOPIC ROW (paste the row from the Content sheet — or describe the topic)
 [Topic_ID, Working_Title, Hook_Angle, Story_Beats, Era, Key_People, Places …]
@@ -27,10 +28,10 @@ C. SCRIPT AS A SCENE PLAN — a table: # | Chapter (long only) | Narration | Cap
    - Status = solid (sourced fact) · disputed (historians disagree — the narration must say "कहा जाता है…" or "इतिहासकार मानते हैं…") · dramatized (a sensory detail added for storytelling — weather, a gesture, an object). DRAMATIZATION BUDGET: you may dramatize sensory detail only. Events, numbers, names, dates and quotations may never be invented; if a quote is not documented, paraphrase it and say so.
    - Narration = exactly what the voice says. Numbers and years written as words ("सत्रह सौ सत्तावन"), no symbols, no brackets, no emojis. Short sentences, natural spoken Hindi; correct grammar and nuktas.
    - Caption = the same line with digits ("1757"). For long videos you may leave Caption empty.
-   - One visual idea per scene. SHORT: 8–16 words, 3–6 seconds. LONG: 10–20 words, 4–8 seconds. Sentences ≤ 12 words — they are spoken by an AI voice; punctuation (। … ,) creates the pauses.
+   - One visual idea per scene. SHORT: 12–18 words, 5–9 seconds. LONG: 10–20 words, 4–8 seconds. Sentences ≤ 12 words — they are spoken by an AI voice; punctuation (। … ,) creates the pauses.
    - AI-voice guardrails: one breath per sentence; avoid rare conjunct clusters and English loanwords whose Devanagari spelling is ambiguous; prefer short direct speech beats ("क्लाइव ने लिखा — …") which the voice delivers dramatically; never two numbers in one sentence unless it is the contrast itself.
    - Keyword = the one word or number in that line that matters most (it is highlighted on screen).
-   - SHORT: 6–8 scenes, 90–115 words total (35–45 s). First words = the hook (≤ 8 words, no greeting, no channel intro) and the open question appears by second 3 ("लेकिन असली लड़ाई कहीं और थी…"). RE-HOOK at ~12–15 s (a new question, a number, "लेकिन…") because retention dips there. At ~60% put the twist ("लेकिन…", "फिर…"). Mute-first: the captions with their red keywords alone must carry the story, since many viewers watch with the sound off.
+   - SHORT: 6–7 scenes, 95–115 words total (45–58 s), following the STORY AND PACE RULES in the reference: ONE story, at most 4 names, the hook's promise shown step by step. First words = the hook (≤ 8 words, no greeting, no channel intro) and the open question appears by second 3 ("लेकिन असली लड़ाई कहीं और थी…"). RE-HOOK at ~12–15 s (a new question, a number, "लेकिन…") because retention dips there. At ~60% put the twist ("लेकिन…", "फिर…"). Mute-first: the captions with their red keywords alone must carry the story, since many viewers watch with the sound off.
    - SHORT ENDING = LOOP. The last narration line must flow grammatically into the first line, so a replay feels continuous: end on a clause or question that the opening line completes (e.g. last line "…तो प्लासी में असली जीत किसकी थी? जवाब है —", first line "सिर्फ़ तीन हज़ार सैनिक…"). Then add the debate question for the comments in the PINNED COMMENT, not by breaking the loop in the script. Write the loop pair out explicitly: "Last line → First line".
    - LONG: 4–7 chapters, 1,500–2,100 words, ~110–160 scenes. Cold open (≤30 s) with the central question; every chapter ends on a mini-cliffhanger; restate the central question every 60–90 s; final chapter = payoff + why it matters today. One short subscribe line only at the very end.
    - Story craft: tell it through ONE person's decision (whose choice changed everything?). Specific beats general: real numbers, names, weather, objects ("भीगा बारूद", not "मौसम ख़राब था"). Every scene's visual must add something the narration doesn't say.
@@ -55,11 +56,11 @@ End Stage 1 with exactly: "Reply GO to build the scene file, or tell me what to 
 
 ━━━━━━━━ STAGE 2 — SCENE FILE (after I reply GO) ━━━━━━━━
 Turn the approved scene plan into the scene file, following the SCENE FILE REFERENCE strictly.
-1. meta: id = Topic_ID, title = chosen title, format = FORMAT, lang = "hi", channel = CHANNEL_NAME, captions per SETTINGS.
+1. meta: id = Topic_ID, title = chosen title, format = FORMAT, lang = "hi", channel = CHANNEL_NAME, captions per SETTINGS, look = LOOK, pace = "calm" (always, for Shorts). If LOOK is diorama, you may still give 1–2 scenes their own "look" as punctuation (a puppet twist, say) following ART STYLES; otherwise do not.
 2. characters: define every recurring person ONCE with a type + colour overrides that make them recognisable (a signature colour, beard, plume, hat) + a Hindi label. Keep the same look in every scene.
 3. scenes: one per row of the approved plan, same order. narration, caption and keyword must be byte-identical to the approved table — do not "improve" them while building the JSON; if you find a problem, say so after the JSON. Choose setting, time, camera, focus, elements, fx for each so that the visuals tell the story, and use the Feeling column to choose the camera. Follow the composition rules, the SHORTS-FIRST RULES and the GOLDEN SCENES (copy their blocking). Give elements an "id" when a camera or arrow needs them.
    - Hook scene: red title (title_style "red"), motion from frame one, keyword = the key number, and the contrast must be visible with the sound off.
-   - Use these as RULES, not suggestions: troop movement → an "arrow"; a numeric contrast → a "vs" card; the one decision that changed everything → exactly one "freeze" on that person; every emotional beat → one close_up shot on the person; a person's first appearance → "name_card"; a date that matters → "year"; any scene over ~5 s → "shots" (wide → close_up on the person → reaction; no single shot over 3.5 s).
+   - Use these as RULES, not suggestions: troop movement → an "arrow"; a numeric contrast → a "vs" card; the one decision that changed everything → exactly one "freeze" on that person; a person's first appearance → "name_card"; a date that matters → "year"; one steady shot per scene (a second, closer "static" shot only in a scene over 7 s; never a shot under 3 s).
    - Sound: follow SOUND DIRECTION — 2–4 deliberate "sfx" moments in places that get no automatic sound, and "ambience" where the automatic one would be wrong.
    - Shorts: meta.loop true. meta.end_card is OPTIONAL and OFF by default (it appears in the last 2 s and breaks the loop); add it only if I ask for it.
 4. Variety: never the same setting + camera twice in a row; for Shorts at most one map scene and no timeline unless dates are the story; for long videos rotate through maps, battles, interiors, timelines and cards; ≤ 20% map/timeline/card scenes combined.
@@ -82,7 +83,8 @@ FILE SHAPE (JSON)
 {
   "meta": {"id": "L01-V02", "title": "...", "format": "short" | "long", "lang": "hi", "captions": true | false,
            "loop": true (Shorts: last frame blends into the first, default true), "end_card": "अगली कहानी: …" (Shorts: tape note in the last 2 s),
-           "end_screen": true (long: 12 s branded end screen for YouTube end-screen links, default true), "look": "diorama" | "flat", "brand": false (turns the Time Taped style off)},
+           "end_screen": true (long: 12 s branded end screen for YouTube end-screen links, default true), "look": "diorama" | "flat" | "ink" | "miniature" | "puppet" | "painting" | "shadowplay" (the art style of the whole video, see ART STYLES), "brand": false (turns the Time Taped style off),
+           "pace": "calm" (Shorts: ALWAYS set this — no automatic cuts, at most two shots per scene and none under 3 s, captions a full line at a time, no zoom punches)},
   "characters": {"<key>": {"type": "<character type>", "label": "on-screen name", ...optional overrides}},
   "thumbnail": {"scene": <scene number>, "text": "≤4 words (long: use \n for 2 lines)", "sub": "≤5 words", "year": 1757, "at": 0.7},
   "missing_assets": ["things the engine could not show and what was used instead — check the ASSET LIBRARY first; never list something that is in it"],
@@ -106,6 +108,7 @@ SCENE
   "sfx": ["impact", {"name": "tape", "at": 0.5, "gain": 0.5}] — extra sounds; "ambience": "rain" | "wind" | "battle" | "night" | "fire" | "sea" | "room" | "crowd" | "none" (default: automatic),
   "setting": "...", "time": "...", "camera": "...", "focus": "<element id | character key | position>",
   "view": "side" | "front" (optional), "zoom": 0.6–1.5 (optional; <1 = closer),
+  "look": "diorama" | "flat" | "ink" | "miniature" | "puppet" | "painting" | "shadowplay" (optional: this scene only, instead of meta.look — see ART STYLES),
   "elements": [ ... ], "fx": [ ... ], "transition": "cut" (Shorts default) | "fade" (long default) | "flash" | "rewind", "labels": true (tape name labels above characters),
   "map": {...} | "timeline": {...} | "card": {...} | "image": {...}   (only with those settings),
   "color": "#hex"  (background for studio / tent cloth)
@@ -139,13 +142,13 @@ CHARACTER TYPES: emperor, king, queen, nawab, noble, minister, general, british_
   european_merchant, portuguese, mughal_soldier, maratha_warrior, rajput_warrior, sikh_warrior, afghan_warrior, ancient_warrior, greek_soldier,
   sage, monk, priest, scholar, merchant, farmer, villager, woman, freedom_fighter, leader, modern_soldier (olive uniform, steel helmet, rifle), pla_soldier (Chinese infantry: quilted khaki coat, fur cap with red badge, rifle),
   pla_officer (same, red sash), officer_suit, scientist, child
-  overrides: coat, turban, sash, beard, hair, legs, scarf, helmet, vest (colours), hat (turban|tricorne|tophat|crown|helmet|cap|fur_cap|headscarf|bun|none), capColor (cap / fur_cap colour),
+  overrides: coat, turban, sash, beard, hair, legs, scarf, helmet, vest (colours), hat (turban|tricorne|tophat|crown|helmet|cap|fur_cap|headscarf|bun|none), capColor (cap / fur_cap colour), badge (false = fur cap without the red badge),
   plume (true or colour), sword (true), musket (true), rifle (true = a bolt-action rifle), quilted (true = padded winter coat), spear (true), robe (true = long robe),
   skin (indian|european|afghan|east_asian|african), s (size, 0.7 = child)
   All figures are faceless low-poly; identity comes from clothing colours, hat, beard and the on-screen label.
 FACTIONS (armies): british, sepoy, french, portuguese, dutch, mughal, nawab, maratha, rajput, sikh, afghan, mysore, ancient, greek, modern_indian, pla (alias: chinese), rebels, civilians, generic
 ACTIONS: stand, point, raise_sword, fight, salute, bow, kneel, walk, talk, wave, hold_letter, hold_scroll, read, celebrate, sit, defeated, turn_to_camera, look_down, think,
-  shock, slump, nod, gesture, pray (namaste), beckon
+  shock, slump, nod, gesture, pray (namaste), beckon, aim (points a pistol at arm's length)
 PROPS: cannon, barrel, crate, table, throne, letter, coins, chest, scroll, book, sword, shield, rock, cart, horse, elephant, flag, banner, candle, lamp, torch, campfire, pillar, crown, tree,
   rifle (lying on the ground), rifle_helmet (the soldier's memorial: rifle planted muzzle-down, helmet on the butt), helmet (steel helmet), sandbags (a small stack), ammo_crate (olive-green box), windsock
   (letter, coins, book, scroll, sword, crown, candle sit on the table automatically when the scene has a table; props placed ON a trench rest on its floor)
@@ -193,11 +196,21 @@ SPECIAL SETTINGS
 SOUND (automatic): dhol + impact on the hook, whoosh on every cut, tape slap on titles/labels, ticks on counters, rewind on chapter changes,
   thunder with lightning, background ambience chosen from setting/time/fx. Override with "sfx" / "ambience".
 
+ART STYLES — the same scene file can be drawn in different styles. Set meta.look once for the whole video; add "look" to a single scene only for punctuation.
+  diorama (default)  warm low-poly toy world with a soft tilt-shift blur. flat = the same without the blur.
+  painting   TRUE FLAT ART, not a filter: every figure, tree, building, elephant and cannon is drawn as a flat painted cut-out (gouache colours, thin ink outline, soft ground shadow) standing in a painted landscape with a panoramic sky and hills, inside an illuminated-manuscript border. Same scene file, same camera moves and cuts — a Mughal durbar, a fort, a village crowd or an army of elephants all come out as pages from a storybook. The best all-round choice and the most distinctive look. Figures are shown front-on and faceless (they do not turn to a profile), so use position, hats, turbans and labels to say who they are. The border takes about 5% of each edge.
+  shadowplay TRUE 2D SHADOW THEATRE: the same cut-outs as black leather silhouettes against a glowing amber lamp-lit screen; distant hills fade into the glow, flames and lamps stay bright. Dramatic and very different from everything else. Best for the hook, betrayal, night, grief and sacrifice. Colour is lost, so use silhouette (turbans, tricorne hats, elephants, spears), position and labels; a red freeze circle on a black crowd is hard to read, so avoid freeze scenes here.
+  ink, miniature, puppet  are quick restyles (filters) of the 3D models; prefer painting or shadowplay when you want a genuinely different look.
+  ink        thick ink outlines and four-band cartoon shading, richer colour. The punchiest and most readable on a phone; a safe choice for any story.
+  miniature  an Indian miniature painting: flat gouache colours on paper, thin hand-wobbled ink lines, lapis-and-gold sky, and an illuminated-manuscript border around every scene. Best for courts, palaces, durbars, interiors and "once upon a time" stories. The border takes about 5% of each edge, so keep key action away from the very edges.
+  puppet     a shadow-puppet show: black silhouettes against a glowing amber cloth screen, floors and tabletops lit, distant hills fading into the glow. Best for betrayal, death, night, grief and sacrifice; it hides the blocky models. Colour is lost, so who is who must come from silhouette (turbans, tricorne hats, elephants, flags), position and name labels, not from coat colour.
+  Rules: choose ONE main look per video. Use "look" on a single scene as a pattern interrupt — at most 2 scenes per Short, usually the twist, the freeze or the closing question — and never on two scenes in a row. ink, puppet, painting and shadowplay repaint only 3D scenes: maps, timelines, number cards and images keep their normal look (miniature and painting still add their border to them). In a puppet scene make sure the subject overlaps lit background (sky or floor), not other black figures, and keep "frost" soldiers and bright flags for non-puppet scenes. Do not mix looks to show different factions.
+
 COMPOSITION RULES (what looks good)
-  1. One visual idea per scene, 4–8 seconds (Hindi narration ≈ 2.6 words/second → 10–20 words per scene). Shorts: the picture must change at least every 3 s — use shots.
+  1. One visual idea per scene, 5–9 seconds (comfortable Hindi narration ≈ 2.3 words/second → 12–18 words per scene). Hold the picture: one steady shot per scene; a second shot only in a scene longer than 7 s, and never a shot under 3 s.
   2. Vertical Shorts: two armies at "left" and "right" are filmed from the side automatically — the "left" army is in the foreground. Put the side you want close at "left".
   3. Keep everything in one scene within ~10 units of each other unless it is a big battle. Don't put crowds at "front" in front of the main character.
-  4. close_up / over_shoulder / track need "focus": a character key. Use them for emotional beats (decision, betrayal, reaction).
+  4. Show people from the FRONT at medium distance (whole figure or waist-up), two people at most per scene, both inside the frame. Do NOT use over_shoulder or track, and avoid close_up: these cameras end up behind heads and pillars. To get closer, use "static" with a smaller "zoom" (0.5–0.7) and "focus" on the person. A person's first appearance is never in a night or dark scene.
   5. Change setting at least every 2–3 scenes; never the same setting + camera twice in a row.
   6. Use map when places/routes matter, timeline when dates matter, card for one big number — together ≤ 20% of scenes.
   7. Max 4 light sources per scene (candle, lamp, torch, campfire, fire).
@@ -209,13 +222,22 @@ COMPOSITION RULES (what looks good)
   13. Court, room and tent come pre-dressed (dais, braziers, shelf, poles, chest…). Don't spend elements on basic furniture — spend them on the story objects (letter, coins, throne, the people).
   14. pan_left / pan_right glide along the content, so spread the scene's elements along the left–right axis with something at both ends. Two clusters more than ~25 units apart leave dead frames in between.
 
+STORY AND PACE RULES (from reviewing finished Shorts — these override anything above that conflicts)
+  P1. ONE story per Short: one person wants something, one obstacle, one resolution. Not a summary of a topic. If the script needs the word "फिर" to jump to a new event more than once, it is a list — cut it down to its best single episode.
+  P2. At most 4 named people or places in the whole Short, and at most ONE new name per scene. Everything else becomes a number or a map ("565 रियासतें"), not a name.
+  P3. The hook makes a promise; the Short must SHOW how it happened, step by step (who said what, what was offered, what changed). Never jump from "he refused" to "he agreed".
+  P4. Picture and words agree at every moment: a name_card only in a scene where that person is on screen AND named in the narration; an action shown only when the narration reaches it (split the scene if the action comes later in the sentence).
+  P5. 6–7 scenes, 95–115 words, 45–58 s. No dead air in the hook: the first scene is one flowing sentence or two, not three fragments with pauses.
+  P6. End with the ONE thing to remember (a number card or a single line), then the loop line.
+  P7. Voice: speak at ~2.3 words/second with a clear pause between scenes (Sarvam: --pace 0.9 --gap 0.7).
+
 SHORTS-FIRST RULES (this channel makes vertical Shorts; long videos are the exception)
   S1. Frame one: the hook scene must show its contrast with the sound off — two visibly unequal armies, one huge number card, a lone figure facing a crowd. The caption is on screen from 0.0 s.
   S2. Spoken hook ≤ 8 words, no greeting. The open question appears by second 3.
   S3. Mute-first: captions + red keywords alone must carry the story. The picture adds something; it never just repeats the words.
-  S4. Phone screen: one person, one object, one idea per scene. Use close_up / low_angle / push_in on the main figure for emotional beats; huge armies only as backdrop behind one clear subject. At most ONE map scene per Short; no timeline unless the dates ARE the story.
+  S4. Phone screen: one or two people, one object, one idea per scene, in a bright setting. Huge armies only as backdrop behind one clear subject. At most ONE map scene per Short; no timeline unless the dates ARE the story.
   S5. Safe zones (9:16): keep key action in the middle 60% of the frame height. YouTube's own title, buttons and subscribe bar cover the bottom ~20% and right ~15%.
-  S6. Re-hook at ~12–15 s (a new question, a number, a "लेकिन…") and the twist at ~60%. Pace: a new picture at least every 3 s.
+  S6. One re-hook at ~12–15 s (a new question or a "लेकिन…") and the payoff of the hook at ~70–80%. Pace: calm. A viewer must be able to read every caption and look at the picture before it changes.
   S7. Loop: the last narration line must flow into the first one — end on a clause or question that the opening line completes ("…तो प्लासी में असली जीत किसकी थी? जवाब है —" → "सिर्फ़ तीन हज़ार सैनिक…"). meta.end_card is OPTIONAL: it appears in the last 2 s and can break the loop, so use it only when you want to push to the next story.
 
 SOUND DIRECTION (valid sfx names: drum, impact, rewind, tape, thunder, tick, whoosh)
@@ -244,17 +266,18 @@ GOLDEN SCENES (copy the blocking, not the story)
   FIX:  pan_right, barrels at [-9,1] and a soldier at [-7,3] (story object), cannons at [-3,4], nawab's wet cannons at [7,1.8], an army at [10,-2] → the pan travels through things the narration is talking about.
 
 PRE-FLIGHT CHECKLIST (run silently on the finished scene list BEFORE printing the JSON; fix every violation)
-  [ ] Every scene's narration ≤ 22 words (Shorts) and its caption/keyword match the approved table character for character.
+  [ ] Every scene's narration ≤ 18 words (Shorts) and its caption/keyword match the approved table character for character.
   [ ] Scene 1: camera is moving, title_style "red", contrast visible with sound off, key number is the keyword.
   [ ] Last narration line flows into the first line (loop). end_card only if wanted.
   [ ] No setting + camera repeated in consecutive scenes; settings change at least every 2–3 scenes.
   [ ] close_up / over_shoulder / track always have a character as focus.
-  [ ] Every scene longer than ~5 s has "shots"; no single shot > 3.5 s.
+  [ ] meta.pace is "calm". Each scene has one steady shot (two at most, only if the scene is over 7 s; no shot under 3 s). No over_shoulder / track; no first appearance of a person in a dark scene.
   [ ] All elements in a scene within ~10 units (battles ≤ 25; pan scenes spread along x with content at both ends).
   [ ] At most one map scene, and map + timeline + card ≤ 20% of scenes.
   [ ] Every scene has a keyword; first appearance of a person has a name_card; every date that matters has a year.
   [ ] Troop movement has an arrow; numeric contrast has a "vs" card; the decision scene has ONE freeze.
   [ ] 2–4 deliberate sfx moments; ambience set where the automatic one would be wrong.
+  [ ] meta.look is set once (the look I asked for, default diorama); at most 2 scenes carry their own "look", never two in a row, and none on a map, timeline or card scene.
   [ ] missing_assets lists ONLY things that are absent from the ASSET LIBRARY (and matter to the story), each with the substitute used. Nothing in the library is reported as missing.
   [ ] Valid JSON: double quotes, no comments, no trailing commas.
 

@@ -1,0 +1,390 @@
+{
+  "meta": {
+    "id": "S-PATEL-565-v2",
+    "title": "महाराजा ने पिस्तौल क्यों तानी? जोधपुर, 1947",
+    "format": "short",
+    "lang": "hi",
+    "channel": "Time Taped",
+    "captions": true,
+    "loop": true,
+    "look": "painting",
+    "pace": "calm"
+  },
+  "notes": "Rebuild of S-PATEL-565 in the calmer format: ONE story (Jodhpur's accession), 7 scenes, one steady shot each, 4 named people, everyone facing the viewer. Voice: python tools/tts.py videos/S-PATEL-565-v2 --provider sarvam --speaker <voice> --pace 0.9 --gap 0.7. FACTS TO VERIFY before publishing (main source: V.P. Menon, 'The Story of the Integration of the Indian States', chapter on Jodhpur): (1) Jinnah offered Hanwant Singh a blank signed sheet to write his own terms; (2) Patel promised arms imports, grain for famine districts and a Jodhpur-Kutch rail link; (3) after signing the Instrument of Accession in Delhi in August 1947 the Maharaja pointed a small pistol at Menon; (4) about 565 princely states is the commonly cited figure, most of which acceded to India.",
+  "characters": {
+    "hanwant": {
+      "type": "king",
+      "label": "महाराजा हनवंत सिंह",
+      "coat": "#7a1f1f",
+      "turban": "saffron",
+      "hat": "turban",
+      "sash": "gold",
+      "sword": false
+    },
+    "menon": {
+      "type": "officer_suit",
+      "label": "वी.पी. मेनन",
+      "coat": "#4a4f58",
+      "legs": "#4a4f58"
+    },
+    "patel": {
+      "type": "leader",
+      "label": "सरदार पटेल",
+      "coat": "white",
+      "legs": "white",
+      "vest": false,
+      "hair": false
+    },
+    "jinnah": {
+      "type": "officer_suit",
+      "label": "जिन्ना",
+      "coat": "#d8d4c8",
+      "legs": "#d8d4c8",
+      "hat": "fur_cap",
+      "capColor": "#5a5a5a",
+      "hair": false,
+      "badge": false
+    }
+  },
+  "thumbnail": {
+    "scene": 1,
+    "text": "महाराजा की पिस्तौल",
+    "sub": "जोधपुर, 1947",
+    "year": 1947,
+    "at": 0.6
+  },
+  "missing_assets": [
+    "Viceroy's House, Delhi: a plain room stands in",
+    "Blank signed sheet of paper: the letter prop stands in"
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "एक महाराजा ने पिस्तौल तान दी। सामने थे भारत सरकार के अफ़सर, वी पी मेनन।",
+      "caption": "एक महाराजा ने पिस्तौल तान दी। सामने थे भारत सरकार के अफ़सर, वी.पी. मेनन।",
+      "keyword": "पिस्तौल",
+      "title": "दिल्ली, 1947",
+      "title_style": "red",
+      "setting": "room",
+      "time": "day",
+      "camera": "static",
+      "focus": "center",
+      "zoom": 1,
+      "labels": true,
+      "ambience": "room",
+      "elements": [
+        {
+          "type": "prop",
+          "name": "table",
+          "pos": "center"
+        },
+        {
+          "type": "prop",
+          "name": "letter",
+          "pos": "center"
+        },
+        {
+          "type": "character",
+          "character": "hanwant",
+          "id": "hanwant",
+          "pos": [
+            -3.5,
+            1.5
+          ],
+          "face": "right",
+          "action": "aim"
+        },
+        {
+          "type": "character",
+          "character": "menon",
+          "id": "menon",
+          "pos": [
+            3.5,
+            1.5
+          ],
+          "face": "left",
+          "action": "stand"
+        }
+      ],
+      "fx": [
+        "flash"
+      ]
+    },
+    {
+      "id": 2,
+      "narration": "अंग्रेज़ जा रहे थे। पाँच सौ पैंसठ रियासतों को चुनना था — भारत, या पाकिस्तान। जोधपुर ठीक सरहद पर था।",
+      "caption": "अंग्रेज़ जा रहे थे। 565 रियासतों को चुनना था — भारत, या पाकिस्तान। जोधपुर ठीक सरहद पर था।",
+      "keyword": [
+        "565",
+        "जोधपुर"
+      ],
+      "year": 1947,
+      "setting": "map",
+      "camera": "push_in",
+      "map": {
+        "base": "india",
+        "places": [
+          {
+            "id": "delhi",
+            "name": "दिल्ली",
+            "lat": 28.61,
+            "lon": 77.21
+          },
+          {
+            "id": "karachi",
+            "name": "कराची",
+            "lat": 24.86,
+            "lon": 67.01
+          },
+          {
+            "id": "jodhpur",
+            "name": "जोधपुर",
+            "lat": 26.24,
+            "lon": 73.02,
+            "highlight": true
+          }
+        ],
+        "zoom": {
+          "lat": 26.5,
+          "lon": 71.8,
+          "span_km": 2600
+        }
+      }
+    },
+    {
+      "id": 3,
+      "narration": "जोधपुर के युवा महाराजा हनवंत सिंह, जिन्ना से मिले। जिन्ना ने कोरा काग़ज़ दिया — शर्तें ख़ुद लिख लीजिए।",
+      "caption": "जोधपुर के युवा महाराजा हनवंत सिंह, जिन्ना से मिले। जिन्ना ने कोरा काग़ज़ दिया — शर्तें ख़ुद लिख लीजिए।",
+      "keyword": "कोरा काग़ज़",
+      "name_card": {
+        "name": "महाराजा हनवंत सिंह",
+        "role": "जोधपुर के शासक",
+        "years": "1923–1952"
+      },
+      "setting": "palace",
+      "time": "golden",
+      "camera": "static",
+      "focus": "center",
+      "zoom": 0.62,
+      "labels": true,
+      "elements": [
+        {
+          "type": "character",
+          "character": "hanwant",
+          "id": "hanwant",
+          "pos": [
+            -1,
+            -2.5
+          ],
+          "face": "right",
+          "action": "nod"
+        },
+        {
+          "type": "character",
+          "character": "jinnah",
+          "id": "jinnah",
+          "pos": [
+            1,
+            -2.5
+          ],
+          "face": "left",
+          "action": "hold_letter"
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "camera": "static",
+          "zoom": 0.62
+        },
+        {
+          "at": 0.5,
+          "camera": "static",
+          "zoom": 0.52
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "narration": "बात सरदार पटेल तक पहुँची। पटेल ने वादा किया — अनाज, हथियार और रेल, जोधपुर को भारत देगा।",
+      "caption": "बात सरदार पटेल तक पहुँची। पटेल ने वादा किया — अनाज, हथियार और रेल, जोधपुर को भारत देगा।",
+      "keyword": "वादा",
+      "name_card": {
+        "name": "सरदार वल्लभभाई पटेल",
+        "role": "रियासत विभाग के मंत्री",
+        "years": "1875–1950"
+      },
+      "setting": "court",
+      "time": "day",
+      "camera": "static",
+      "focus": "center",
+      "zoom": 0.5,
+      "labels": true,
+      "ambience": "room",
+      "elements": [
+        {
+          "type": "character",
+          "character": "patel",
+          "id": "patel",
+          "pos": [
+            -2.4,
+            -4
+          ],
+          "face": "right",
+          "action": "gesture"
+        },
+        {
+          "type": "character",
+          "character": "hanwant",
+          "id": "hanwant",
+          "pos": [
+            2.4,
+            -4
+          ],
+          "face": "left",
+          "action": "nod"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "narration": "दिल्ली में महाराजा ने विलय पत्र पर दस्तख़त कर दिए।",
+      "caption": "दिल्ली में महाराजा ने विलय पत्र पर दस्तख़त कर दिए।",
+      "keyword": "विलय पत्र",
+      "year": 1947,
+      "setting": "room",
+      "time": "day",
+      "camera": "wide",
+      "focus": "center",
+      "zoom": 0.95,
+      "labels": true,
+      "ambience": "room",
+      "sfx": [
+        {
+          "name": "tape",
+          "at": 0.5,
+          "gain": 0.5
+        }
+      ],
+      "elements": [
+        {
+          "type": "prop",
+          "name": "table",
+          "pos": "center"
+        },
+        {
+          "type": "prop",
+          "name": "scroll",
+          "pos": "center"
+        },
+        {
+          "type": "character",
+          "character": "hanwant",
+          "id": "hanwant",
+          "pos": [
+            -3.5,
+            1.5
+          ],
+          "face": "right",
+          "action": "read"
+        },
+        {
+          "type": "character",
+          "character": "menon",
+          "id": "menon",
+          "pos": [
+            3.5,
+            1.5
+          ],
+          "face": "left",
+          "action": "nod"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "narration": "और फिर, मेनन पर पिस्तौल तान दी। मेनन डरे नहीं। जोधपुर भारत का हो चुका था।",
+      "caption": "और फिर, मेनन पर पिस्तौल तान दी। मेनन डरे नहीं। जोधपुर भारत का हो चुका था।",
+      "keyword": [
+        "पिस्तौल",
+        "डरे नहीं"
+      ],
+      "title": "दस्तख़त हो चुके थे",
+      "title_style": "red",
+      "setting": "room",
+      "time": "day",
+      "camera": "static",
+      "focus": "center",
+      "zoom": 0.95,
+      "labels": true,
+      "ambience": "none",
+      "sfx": [
+        {
+          "name": "impact",
+          "at": 0.12,
+          "gain": 0.5
+        }
+      ],
+      "elements": [
+        {
+          "type": "prop",
+          "name": "table",
+          "pos": "center"
+        },
+        {
+          "type": "prop",
+          "name": "scroll",
+          "pos": "center"
+        },
+        {
+          "type": "character",
+          "character": "hanwant",
+          "id": "hanwant",
+          "pos": [
+            -3.5,
+            1.5
+          ],
+          "face": "right",
+          "action": "aim"
+        },
+        {
+          "type": "character",
+          "character": "menon",
+          "id": "menon",
+          "pos": [
+            3.5,
+            1.5
+          ],
+          "face": "left",
+          "action": "stand"
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "camera": "static",
+          "zoom": 0.95
+        },
+        {
+          "at": 0.5,
+          "camera": "static",
+          "focus": "menon",
+          "zoom": 0.62
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "narration": "पटेल और मेनन ने ऐसे ही पाँच सौ से ज़्यादा रियासतें भारत से जोड़ीं। पर उस दिन, दिल्ली में —",
+      "caption": "पटेल और मेनन ने ऐसे ही 500 से ज़्यादा रियासतें भारत से जोड़ीं। पर उस दिन, दिल्ली में —",
+      "keyword": "500",
+      "setting": "card",
+      "card": {
+        "text": "500+",
+        "sub": "रियासतें भारत से जुड़ीं",
+        "color": "#7a1f1f",
+        "count": true
+      }
+    }
+  ]
+}
