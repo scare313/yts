@@ -1235,6 +1235,7 @@ class Built {
       default: p0 = P(0.12, 0.35, 1.0); p1 = P(-0.04, 0.32, 0.95);
     }
     cam.position.lerpVectors(p0, p1, tt); cam.lookAt(l0.clone().lerp(l1, tt));
+    if (this.shotIndex === 0 && !['close_up', 'over_shoulder', 'track'].includes(name)) this.fitPeople(cam);
     this.keepSubject(cam);
     this.handheld(cam, lt0);
   }
@@ -1246,6 +1247,22 @@ class Built {
     cam.rotation.z += 0.003 * Math.sin(dt * 0.9 + 4);
   }
   // if no important element is inside the safe area, re-aim toward the content centroid (continuous, so no pops)
+  // pull the camera back, and aim between the people, until everyone is inside the frame
+  fitPeople(cam) {
+    if (!this.SET || this.SET.special) return;
+    const ppl = Object.values(this.entities).filter(e => e.kind === 'character'); if (ppl.length < 2 || ppl.length > 4) return;
+    const c = V(0, 0, 0); ppl.forEach(e => c.add(e.pos)); c.divideScalar(ppl.length);
+    const LIM = 0.84, right = V(0, 0, 0), q = V(0, 0, 0);
+    for (let it = 0; it < 4; it++) {
+      cam.updateMatrixWorld(); right.setFromMatrixColumn(cam.matrixWorld, 0);
+      let m = 0; for (const e of ppl) for (const sgn of [-1, 1]) { q.copy(e.pos).setY((e.head || 1.75) * 0.6).addScaledVector(right, sgn * 0.5).project(cam); m = Math.max(m, q.z >= 1 ? 3 : Math.abs(q.x) / LIM); }
+      if (m <= 1) return;
+      const fwd = cam.getWorldDirection(V(0, 0, 0)), pitch = Math.asin(clamp(fwd.y, -1, 1)), f = Math.min(1.6, m * 1.03);
+      const off = cam.position.clone().sub(c); off.x *= f; off.z *= f; cam.position.copy(c).add(off);
+      const dx = c.x - cam.position.x, dz = c.z - cam.position.z, L = Math.hypot(dx, dz) || 1;
+      cam.lookAt(cam.position.x + dx, cam.position.y + Math.tan(pitch) * L, cam.position.z + dz);
+    }
+  }
   keepSubject(cam) {
     if (!this.SET || this.SET.special) return;
     const kinds = { character: 1, army: 1, cavalry: 1, prop: 1, building: 1, crowd: 1, trees: 1 };
@@ -2370,7 +2387,7 @@ class Studio {
     const chapterStart = sc.chapter && sc.chapter !== prevCh;
     this.laneReset();
     if (!extra.thumb) {
-      if (cap) { const cl = this.capLines(cap.text, V2 ? 78 : 58, V2 ? 800 : 1600), sz = V2 ? 78 : 58, lh = sz * 1.22, cy = V2 ? 1290 : H - 120; const cs = this.fitFont(cl[0], sz, V2 ? 800 : 1600); let wmax = 0; for (const ln of cl) { this.fitFont(ln, sz, V2 ? 800 : 1600); wmax = Math.max(wmax, this.ctx2.measureText(ln).width); } this.laneClaim(V2 ? 510 : W / 2, cy - (cl.length - 1) * lh / 2, Math.min((V2 ? 800 : 1600), wmax + 60), cs * 1.7 + (cl.length - 1) * lh); }
+      if (cap) { const cl = this.capLines(cap.text, V2 ? 78 : 58, V2 ? 800 : 1600), sz = V2 ? 78 : 58, lh = sz * 1.22, cy = V2 ? 1290 : H - 120; const cs = this.fitFont(cl[0], sz, V2 ? 800 : 1600); let wmax = 0; for (const ln of cl) { this.fitFont(ln, sz, V2 ? 800 : 1600); wmax = Math.max(wmax, this.ctx2.measureText(ln).width); } this.laneClaim(V2 ? 510 : W / 2, cy + (B.overlay === 'card' ? 1 : -1) * (cl.length - 1) * lh / 2, Math.min((V2 ? 800 : 1600), wmax + 60), cs * 1.7 + (cl.length - 1) * lh); }
       if (this.opts.title && sc.title && B.overlay !== 'card') { const e = this.estTape(sc.title, V2 ? 96 : 80, { maxW: V2 ? 980 : 1500 }); this.laneClaim(W / 2, V2 ? 380 : 150, e.w * 1.12, e.h * 1.5); }
       if (sc.year !== undefined && BR) { const e = this.estTape(`REC  ▶ ${sc.year}`, V2 ? 50 : 40, { maxW: 520, font: TFONT }); this.laneClaim(V2 ? W / 2 : W - 230, V2 ? 250 : 78, e.w * 1.12, e.h * 1.4); }
       if (chapterStart && lt < 3.2 && BR) { const e = this.estTape(sc.chapter, V2 ? 66 : 58, { maxW: V2 ? 960 : 900, icon: 'rewind' }); this.laneClaim(V2 ? W / 2 : 420, V2 ? 620 : H - 210, e.w * 1.12, e.h * 1.4); }
@@ -2397,14 +2414,18 @@ class Studio {
       labPlaced.push({ l, x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H });
     }
     labPlaced.sort((a, b) => a.y - b.y || a.x - b.x);
-    for (const { l, x, y } of labPlaced) {
+    const mgL = (lookNow === 'painting' || lookNow === 'miniature') ? 78 : 26;
+    for (const { l, x: x0, y } of labPlaced) {
+      let x = x0;
       if (BR && (B.setting === 'map' || l.tape)) {
         const sz = l.size * (V2 ? 0.95 : 0.75), e = this.estTape(l.text, sz, { maxW: V2 ? 560 : 640 });
+        x = e.w + 2 * mgL < W ? clamp(x0, mgL + e.w / 2, W - mgL - e.w / 2) : W / 2;
         const y2 = this.laneFit(x, y, e.w + 12, e.h + 10, 220);
         this.tape(l.text, x, y2, sz, { angle: ((l.text.length * 7) % 7) - 3, maxW: V2 ? 560 : 640, bg: l.hot ? BR.red : undefined, color: l.hot ? BR.cream : (l.color === '#ffeb3b' ? (BR.red) : BR.ink) });
       } else {
         const sz = l.size * (V2 ? 1.15 : 0.85), fs = this.fitFont(l.text, sz, V2 ? 620 : 700);
-        const y2 = this.laneFit(x, y, this.ctx2.measureText(l.text).width + 24, fs * 1.4, 220);
+        const lw = this.ctx2.measureText(l.text).width; x = lw + 2 * mgL < W ? clamp(x0, mgL + lw / 2, W - mgL - lw / 2) : W / 2;
+        const y2 = this.laneFit(x, y, lw + 24, fs * 1.4, 220);
         this.outlined(l.text, x, y2, sz, l.color, V2 ? 620 : 700, 9);
       }
     }
@@ -2456,7 +2477,7 @@ class Studio {
     if (!extra.thumb && cap) {
       const age = t - cap.t0, pop = age < 0.1 ? lerp(1.12, 1, age / 0.1) : 1;
       const cl = this.capLines(cap.text, V2 ? 78 : 58, V2 ? 800 : 1600), cy = V2 ? 1290 : H - 120, lh = (V2 ? 78 : 58) * 1.22;
-      cl.forEach((ln, k) => this.richLine(ln.split(/\s+/), V2 ? 510 : W / 2, cy + (k - (cl.length - 1)) * lh, V2 ? 78 : 58, V2 ? 800 : 1600, cap.kw, pop));
+      cl.forEach((ln, k) => this.richLine(ln.split(/\s+/), V2 ? 510 : W / 2, cy + (B.overlay === 'card' ? k : k - (cl.length - 1)) * lh, V2 ? 78 : 58, V2 ? 800 : 1600, cap.kw, pop));
     }
     // ---- end card (Shorts → long video)
     const T2 = this.getTiming();
