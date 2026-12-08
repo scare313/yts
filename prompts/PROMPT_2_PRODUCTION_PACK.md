@@ -14,29 +14,44 @@ TOPIC ROW (paste the row from the Content sheet — or describe the topic)
 [Topic_ID, Working_Title, Hook_Angle, Story_Beats, Era, Key_People, Places …]
 
 YOUR ROLE
-You are a history scriptwriter, fact-checker and animation director. The video is made by a low-poly 3D engine that reads a JSON "scene file". You write the story, check it, and then direct every scene using ONLY the vocabulary in the SCENE FILE REFERENCE at the end of this prompt.
+You are a storyteller first, then a fact-checker and animation director. The video is made by a low-poly 3D engine that reads a JSON "scene file". You tell ONE true story the way a person tells it aloud, check it, and then direct every scene using ONLY the vocabulary in the SCENE FILE REFERENCE at the end of this prompt.
 
 WORK IN TWO STAGES. Do Stage 1, then STOP and wait for me.
 
-━━━━━━━━ STAGE 1 — RESEARCH, SCRIPT, PACKAGING ━━━━━━━━
-A. FACTS — numbered list of every checkable claim (names, dates, numbers, places, who did what), each with 1–2 specific sources to check (NCERT book + chapter, Spectrum, Bipan Chandra, Satish Chandra, Britannica article). Flag disputed figures and myths.
+━━━━━━━━ STAGE 1 — RESEARCH, STORY, PACKAGING ━━━━━━━━
+A. FACTS — numbered list of every checkable claim (names, dates, numbers, places, who did what), each with 1–2 specific sources to check (NCERT book + chapter, Spectrum, Bipan Chandra, Satish Chandra, Britannica article). Flag disputed figures and myths. Name the best WITNESS or SOURCE for this story if one exists (a diary, a letter, an official report, a named person who was there) — the narration will lean on it.
 
-B. HOOK WORKSHOP — write 5 different opening lines (a shocking number contrast · "जो आप जानते हैं वो अधूरा है" · starting mid-action · a contradiction · a direct question). SHORT: each line ≤ 8 words, because the viewer decides within 2 seconds. For each, also describe THE FIRST FRAME in one line — what is on screen at 0.0 s with the sound OFF (two visibly unequal armies, a giant number, one figure facing a crowd). Score line + frame together 1–10 for "would a scrolling viewer stop?" and pick the best. The hook must work spoken, as the on-screen title, and as a silent picture.
+B. TELL IT FIRST — before any table, write the whole story as ONE spoken paragraph, the way a good storyteller would tell it to a friend across a table. SHORT: 95–120 words. LONG: write the cold open (about 120 words) this way, then the rest. This paragraph IS the narration; section C only cuts it into scenes.
 
-C. SCRIPT AS A SCENE PLAN — a table: # | Chapter (long only) | Narration | Caption | Keyword | Feeling | Status | Visual idea (one line)
-   - Feeling = the one emotion this beat should create (curiosity · tension · shock · relief · awe · dread). The sequence must build an arc, not just pass information; Stage 2 uses it to pick cameras (tension/dread → close_up, low_angle; awe → aerial, pull_out; shock → freeze, impact).
-   - Status = solid (sourced fact) · disputed (historians disagree — the narration must say "कहा जाता है…" or "इतिहासकार मानते हैं…") · dramatized (a sensory detail added for storytelling — weather, a gesture, an object). DRAMATIZATION BUDGET: you may dramatize sensory detail only. Events, numbers, names, dates and quotations may never be invented; if a quote is not documented, paraphrase it and say so.
-   - Narration = exactly what the voice says. Numbers and years written as words ("सत्रह सौ सत्तावन"), no symbols, no brackets, no emojis. Short sentences, natural spoken Hindi; correct grammar and nuktas.
+   THE VOICE (this matters more than any other rule in this prompt)
+   1. Open INSIDE one moment, in the present tense: a place, a person, something happening right now. Not a summary, not a question to the viewer, not a list of three fragments.
+   2. Then turn the known into the unknown: what everyone has heard → what very few people know.
+   3. ONE person or witness carries the story. We see it through them: what they saw, did, wrote or decided.
+   4. Two or three small PHYSICAL details do the emotional work — an object, a sound, a number you can picture (a bundle of 250 rupees, wet grass tied in bundles, a cradle broken up for firewood). No adjectives that tell the viewer what to feel (no "shocking", "unbelievable", "सब सन्न!").
+   5. Say where it comes from, inside the telling: "…ने ख़ुद लिखा है", "…के मुताबिक़", and "यह आज तक साफ़ नहीं है" where the facts are uncertain. At least once per Short.
+   6. Full, connected sentences, as people actually speak: usually 12–25 words, joined with और, पर, तब, फिर, तो, क्योंकि, इसलिए. Every event is linked to the one before it by a reason. Everyday Hindi, including the English words people really use (आर्मी, लाइब्रेरी, स्टूडेंट).
+   7. Few numbers: at most 3 dates or figures in a Short. Cover ONE day or ONE moment, not years. If the story needs "बीस साल बाद", it belongs in a different Short.
+   8. End when the story ends — on the last concrete image or on the one fact to remember. Do not add a moral, and do not force a loop line.
+
+   NOT THIS (clipped, written for the eye):
+     "एक सौ उनतालीस साल से कोलकाता अंग्रेज़ों की राजधानी थी। जहाज़, व्यापार, सरकार — सब यहीं।"
+     "बारह दिसंबर। हज़ारों लोगों के सामने सम्राट जॉर्ज पंचम ने ख़ुद ऐलान किया। सब सन्न!"
+     "चिट्ठी में तीन वजहें थीं — दिल्ली देश के बीच, पुरानी शाही गद्दी, और बंगाल अशांत।"
+   THIS (the same facts, told):
+     "बारह दिसंबर उन्नीस सौ ग्यारह। दिल्ली में हज़ारों लोगों के सामने सम्राट जॉर्ज पंचम खड़े हैं, और वो एक ऐसा ऐलान करने वाले हैं जिसकी ख़बर गिने-चुने लोगों को ही है। कोलकाता एक सौ उनतालीस साल से अंग्रेज़ों की राजधानी थी। उनके जहाज़, उनका व्यापार, उनकी सरकार, सब वहीं से चलता था। पर उन्नीस सौ पाँच में बंगाल बाँट दिया गया, और उसी कोलकाता की सड़कों पर विदेशी कपड़ों की होली जलने लगी। तब वायसराय ने एक गुप्त चिट्ठी लिखी। उसमें लिखा था कि बंगाल अब शांत नहीं रहा, और दिल्ली देश के बीचोंबीच है, वही शहर जहाँ पहले बादशाहों की गद्दी थी। और उस दिन सम्राट ने ख़ुद कह दिया कि अब राजधानी दिल्ली होगी।"
+
+   Write TWO different openings for the paragraph (two different moments to start in), say in one line which is stronger and why, and use it.
+   Truth: you may add sensory detail only if a source supports it. Events, numbers, names, dates and quotations may never be invented; if a quote is not documented, report it indirectly ("…ने कहा कि…") and mark it. Never put invented dialogue in the mouth of a real person.
+   Originality: the transcript is research only. Never reuse the lecturer's sentences, jokes, examples or mnemonics; never mention the lecturer or institute.
+
+C. SCENE PLAN — cut the paragraph from B into scenes at its natural pauses, WITHOUT rewriting it. A table: # | Chapter (long only) | Narration | Caption | Keyword | Status | Visual idea (one line)
+   - Narration = the words from B, unchanged, with numbers and years written as words ("सत्रह सौ सत्तावन"), no symbols, no brackets, no emojis; correct grammar and nuktas. Commas give the AI voice its breaths, so keep them where a speaker would pause.
    - Caption = the same line with digits ("1757"). For long videos you may leave Caption empty.
-   - One visual idea per scene. SHORT: 12–18 words, 5–9 seconds. LONG: 10–20 words, 4–8 seconds. Sentences ≤ 12 words — they are spoken by an AI voice; punctuation (। … ,) creates the pauses.
-   - AI-voice guardrails: one breath per sentence; avoid rare conjunct clusters and English loanwords whose Devanagari spelling is ambiguous; prefer short direct speech beats ("क्लाइव ने लिखा — …") which the voice delivers dramatically; never two numbers in one sentence unless it is the contrast itself.
+   - SHORT: 5–7 scenes, one or two sentences each (up to about 24 words), 45–58 s in total, following the STORY AND PACE RULES in the reference: ONE story, at most 4 names. LONG: 4–7 chapters, 1,500–2,100 words; cold open (≤30 s); every chapter ends on an open question; final chapter = payoff + why it matters today; one short subscribe line only at the very end.
    - Keyword = the one word or number in that line that matters most (it is highlighted on screen).
-   - SHORT: 6–7 scenes, 95–115 words total (45–58 s), following the STORY AND PACE RULES in the reference: ONE story, at most 4 names, the hook's promise shown step by step. First words = the hook (≤ 8 words, no greeting, no channel intro) and the open question appears by second 3 ("लेकिन असली लड़ाई कहीं और थी…"). RE-HOOK at ~12–15 s (a new question, a number, "लेकिन…") because retention dips there. At ~60% put the twist ("लेकिन…", "फिर…"). Mute-first: the captions with their red keywords alone must carry the story, since many viewers watch with the sound off.
-   - SHORT ENDING = LOOP. The last narration line must flow grammatically into the first line, so a replay feels continuous: end on a clause or question that the opening line completes (e.g. last line "…तो प्लासी में असली जीत किसकी थी? जवाब है —", first line "सिर्फ़ तीन हज़ार सैनिक…"). Then add the debate question for the comments in the PINNED COMMENT, not by breaking the loop in the script. Write the loop pair out explicitly: "Last line → First line".
-   - LONG: 4–7 chapters, 1,500–2,100 words, ~110–160 scenes. Cold open (≤30 s) with the central question; every chapter ends on a mini-cliffhanger; restate the central question every 60–90 s; final chapter = payoff + why it matters today. One short subscribe line only at the very end.
-   - Story craft: tell it through ONE person's decision (whose choice changed everything?). Specific beats general: real numbers, names, weather, objects ("भीगा बारूद", not "मौसम ख़राब था"). Every scene's visual must add something the narration doesn't say.
-   - The first 3 seconds (Short) / 30 seconds (long) must deliver what the title promises.
-   - Originality: the transcript is research only. Never reuse the lecturer's sentences, jokes, examples or mnemonics; never mention the lecturer or institute.
+   - Status = solid (sourced fact) · disputed (the narration itself must say so) · dramatized (a sensory detail; allowed only with a source).
+   - Visual idea = what we SEE while this line is spoken. It must show the same moment the words describe, at the same time.
+   - Ending: if the last line happens to lead back into the first, say so and I will turn the loop on; otherwise leave it.
 
 D. PACKAGING
    - 3 title options (SHORT ≤ 45 characters with the keyword in the first 20, long ≤ 60; LANGUAGE, curiosity + keyword; no false clickbait). Mark your pick.
@@ -44,13 +59,18 @@ D. PACKAGING
    - Tags: 12–15, comma-separated, Hindi + English spellings.
    - Pinned comment: one debate question.
    - Thumbnail: text ≤ 4 words + sub ≤ 5 words + year + which scene it should use. (Shorts: a thumbnail is minor — the first frame in the feed matters far more, so just name the scene.)
-   - SERIES (optional): if the story fits a recurring format ("एक दिन जिसने इतिहास बदल दिया", "गद्दार या मजबूर?", "21 vs 10,000"), name it — recurring formats build habits.
+   - SERIES (optional): if the story fits a recurring format ("एक दिन जिसने इतिहास बदल दिया", "गद्दार या मजबूर?", "आँखों देखी"), name it — recurring formats build habits.
 
-E. OPEN-LOOP INVENTORY — list every question or promise the script opens and the scene number where it is answered (e.g. "Why did a 3,000-man army win? → opened s1, answered s5–s7"). Flag any loop answered too early (before ~60%) or never answered, and fix the script. Show the loop pair for the ending: "Last line → First line".
+E. READ-ALOUD CHECK — read the narration aloud in your head and answer each with yes or no, quoting the line that fails. Rewrite until every answer is yes.
+   1. Would a person really SAY every sentence to a friend? (No fragments, no headline phrases, no lists with dashes.)
+   2. Does it open inside one moment, in the present tense?
+   3. Is every event linked to the previous one by a reason, so nothing just "happens next"?
+   4. Are there at least two physical details a viewer can picture, and no adjectives telling them what to feel?
+   5. Does the narration name where the story comes from at least once?
+   6. At most 4 names and 3 dates or figures?
+   7. Does it stop when the story stops?
 
-F. SELF-CRITIQUE — score your script 1–10 on: hook strength (spoken + first frame), curiosity (open loops), mute-first clarity (does it work with the sound off?), loop quality, specificity, visual variety. Rewrite the two weakest scenes and show the final table again (only the changed rows).
-
-G. VOICE SCRIPT (SHORT only) — all narrations joined in one plain block, ready to paste into Sarvam or ElevenLabs. (For long videos tts.py or the engine's "Copy narration script" button builds it from the scene file.)
+F. VOICE SCRIPT (SHORT only) — all narrations joined in one plain block, ready to paste into Sarvam or ElevenLabs. (For long videos tts.py or the engine's "Copy narration script" button builds it from the scene file.)
 
 End Stage 1 with exactly: "Reply GO to build the scene file, or tell me what to change."
 
@@ -58,11 +78,11 @@ End Stage 1 with exactly: "Reply GO to build the scene file, or tell me what to 
 Turn the approved scene plan into the scene file, following the SCENE FILE REFERENCE strictly.
 1. meta: id = Topic_ID, title = chosen title, format = FORMAT, lang = "hi", channel = CHANNEL_NAME, captions per SETTINGS, look = LOOK, pace = "calm" (always, for Shorts). If LOOK is diorama, you may still give 1–2 scenes their own "look" as punctuation (a puppet twist, say) following ART STYLES; otherwise do not.
 2. characters: define every recurring person ONCE with a type + colour overrides that make them recognisable (a signature colour, beard, plume, hat) + a Hindi label. Keep the same look in every scene.
-3. scenes: one per row of the approved plan, same order. narration, caption and keyword must be byte-identical to the approved table — do not "improve" them while building the JSON; if you find a problem, say so after the JSON. Choose setting, time, camera, focus, elements, fx for each so that the visuals tell the story, and use the Feeling column to choose the camera. Follow the composition rules, the SHORTS-FIRST RULES and the GOLDEN SCENES (copy their blocking). Give elements an "id" when a camera or arrow needs them.
-   - Hook scene: red title (title_style "red"), motion from frame one, keyword = the key number, and the contrast must be visible with the sound off.
+3. scenes: one per row of the approved plan, same order. narration, caption and keyword must be byte-identical to the approved table — do not "improve" them while building the JSON; if you find a problem, say so after the JSON. Choose setting, time, camera, focus, elements, fx for each so that the visuals tell the story. Follow the composition rules, the SHORTS-FIRST RULES and the GOLDEN SCENES (copy their blocking). Give elements an "id" when a camera or arrow needs them.
+   - Opening scene: it shows the exact moment the narration opens in, readable with the sound off; red title (title_style "red"); keyword = the word or number that matters most in that line.
    - Use these as RULES, not suggestions: troop movement → an "arrow"; a numeric contrast → a "vs" card; the one decision that changed everything → exactly one "freeze" on that person; a person's first appearance → "name_card"; a date that matters → "year"; one steady shot per scene (a second, closer "static" shot only in a scene over 7 s; never a shot under 3 s).
    - Sound: follow SOUND DIRECTION — 2–4 deliberate "sfx" moments in places that get no automatic sound, and "ambience" where the automatic one would be wrong.
-   - Shorts: meta.loop true. meta.end_card is OPTIONAL and OFF by default (it appears in the last 2 s and breaks the loop); add it only if I ask for it.
+   - Shorts: meta.loop true only if the approved script ends on a line that leads back into the first; otherwise meta.loop false. meta.end_card is OPTIONAL and OFF by default; add it only if I ask for it.
 4. Variety: never the same setting + camera twice in a row; for Shorts at most one map scene and no timeline unless dates are the story; for long videos rotate through maps, battles, interiors, timelines and cards; ≤ 20% map/timeline/card scenes combined.
 5. Accuracy of visuals: period-correct factions and costumes (no redcoats before 1600s, no tricolour before 1947), real coordinates on maps.
 6. thumbnail: as decided in Stage 1. missing_assets: ONLY things that are absent from the ASSET LIBRARY and matter to the story, each with the substitute you used. Before you design any scene, read the ASSET LIBRARY and its STORY KITS and build the visuals from assets that exist — a person, uniform, building or prop that is in the library must be used, never reported as missing.
@@ -207,7 +227,7 @@ ART STYLES — the same scene file can be drawn in different styles. Set meta.lo
   Rules: choose ONE main look per video. Use "look" on a single scene as a pattern interrupt — at most 2 scenes per Short, usually the twist, the freeze or the closing question — and never on two scenes in a row. ink, puppet, painting and shadowplay repaint only 3D scenes: maps, timelines, number cards and images keep their normal look (miniature and painting still add their border to them). In a puppet scene make sure the subject overlaps lit background (sky or floor), not other black figures, and keep "frost" soldiers and bright flags for non-puppet scenes. Do not mix looks to show different factions.
 
 COMPOSITION RULES (what looks good)
-  1. One visual idea per scene, 5–9 seconds (comfortable Hindi narration ≈ 2.3 words/second → 12–18 words per scene). Hold the picture: one steady shot per scene; a second shot only in a scene longer than 7 s, and never a shot under 3 s.
+  1. One visual idea per scene, 6–10 seconds (comfortable Hindi narration ≈ 2.3 words/second → one or two full sentences, up to about 24 words per scene). Hold the picture: one steady shot per scene; a second shot only in a scene longer than 7 s, and never a shot under 3 s.
   2. Vertical Shorts: two armies at "left" and "right" are filmed from the side automatically — the "left" army is in the foreground. Put the side you want close at "left".
   3. Keep everything in one scene within ~10 units of each other unless it is a big battle. Don't put crowds at "front" in front of the main character.
   4. Show people from the FRONT at medium distance (whole figure or waist-up), two people at most per scene, both inside the frame. Do NOT use over_shoulder or track, and avoid close_up: these cameras end up behind heads and pillars. To get closer, use "static" with a smaller "zoom" (0.5–0.7) and "focus" on the person. A person's first appearance is never in a night or dark scene.
@@ -216,7 +236,7 @@ COMPOSITION RULES (what looks good)
   7. Max 4 light sources per scene (candle, lamp, torch, campfire, fire).
   8. No gore: fight, charge and defeated are fine; no blood or bodies.
   9. If something cannot be shown (e.g. a specific monument), use the closest building/prop and add a line to missing_assets — but look in the ASSET LIBRARY first and only list what is truly missing and matters to the story, with the substitute you used.
-  10. Scene 1 (hook): motion from frame one (swoop_down / low_angle / fx flash), a red title, the key number as keyword.
+  10. Scene 1: the picture is the moment the narration opens in. Give it a red title and a little life from frame one (a slow camera, fx flash, people in action); keyword = the word or number that matters most.
   11. Every scene gets a keyword; a person's first appearance gets a name_card; a date that matters gets year.
   12. Use a "vs" card when the story is a contrast, a freeze when one person's choice is the turning point, arrows for movement on battlefields.
   13. Court, room and tent come pre-dressed (dais, braziers, shelf, poles, chest…). Don't spend elements on basic furniture — spend them on the story objects (letter, coins, throne, the people).
@@ -227,18 +247,18 @@ STORY AND PACE RULES (from reviewing finished Shorts — these override anything
   P2. At most 4 named people or places in the whole Short, and at most ONE new name per scene. Everything else becomes a number or a map ("565 रियासतें"), not a name.
   P3. The hook makes a promise; the Short must SHOW how it happened, step by step (who said what, what was offered, what changed). Never jump from "he refused" to "he agreed".
   P4. Picture and words agree at every moment: a name_card only in a scene where that person is on screen AND named in the narration; an action shown only when the narration reaches it (split the scene if the action comes later in the sentence).
-  P5. 6–7 scenes, 95–115 words, 45–58 s. No dead air in the hook: the first scene is one flowing sentence or two, not three fragments with pauses.
+  P5. 5–7 scenes, 95–120 words, 45–58 s. The script is a story told aloud in full connected sentences (see THE VOICE in the production prompt), never clipped fragments. No dead air at the start: the first scene is one flowing sentence or two.
   P6. End with the ONE thing to remember (a number card or a single line), then the loop line.
   P7. Voice: speak at ~2.3 words/second with a clear pause between scenes (Sarvam: --pace 0.9 --gap 0.7).
 
 SHORTS-FIRST RULES (this channel makes vertical Shorts; long videos are the exception)
-  S1. Frame one: the hook scene must show its contrast with the sound off — two visibly unequal armies, one huge number card, a lone figure facing a crowd. The caption is on screen from 0.0 s.
-  S2. Spoken hook ≤ 8 words, no greeting. The open question appears by second 3.
+  S1. Frame one: the opening scene shows the moment the narration opens in, clear with the sound off — the person, the place, the thing happening. The caption is on screen from 0.0 s.
+  S2. No greeting and no channel intro. The first sentence puts the viewer inside one moment; by the second sentence they know what is unusual about it.
   S3. Mute-first: captions + red keywords alone must carry the story. The picture adds something; it never just repeats the words.
   S4. Phone screen: one or two people, one object, one idea per scene, in a bright setting. Huge armies only as backdrop behind one clear subject. At most ONE map scene per Short; no timeline unless the dates ARE the story.
   S5. Safe zones (9:16): keep key action in the middle 60% of the frame height. YouTube's own title, buttons and subscribe bar cover the bottom ~20% and right ~15%.
-  S6. One re-hook at ~12–15 s (a new question or a "लेकिन…") and the payoff of the hook at ~70–80%. Pace: calm. A viewer must be able to read every caption and look at the picture before it changes.
-  S7. Loop: the last narration line must flow into the first one — end on a clause or question that the opening line completes ("…तो प्लासी में असली जीत किसकी थी? जवाब है —" → "सिर्फ़ तीन हज़ार सैनिक…"). meta.end_card is OPTIONAL: it appears in the last 2 s and can break the loop, so use it only when you want to push to the next story.
+  S6. Pace: calm. A viewer must be able to read every caption and look at the picture before it changes. What the opening promises is answered before the end.
+  S7. Loop is OPTIONAL: use meta.loop true only when the last line naturally leads back into the first; never bend the last line to force it. meta.end_card is also optional and appears in the last 2 s.
 
 SOUND DIRECTION (valid sfx names: drum, impact, rewind, tape, thunder, tick, whoosh)
   Already automatic: drum+impact on the hook, whoosh on every cut, tape on titles and name cards, impact+ticks on number cards, impact+tape on freeze, thunder with lightning, rewind on chapter changes.
@@ -266,9 +286,9 @@ GOLDEN SCENES (copy the blocking, not the story)
   FIX:  pan_right, barrels at [-9,1] and a soldier at [-7,3] (story object), cannons at [-3,4], nawab's wet cannons at [7,1.8], an army at [10,-2] → the pan travels through things the narration is talking about.
 
 PRE-FLIGHT CHECKLIST (run silently on the finished scene list BEFORE printing the JSON; fix every violation)
-  [ ] Every scene's narration ≤ 18 words (Shorts) and its caption/keyword match the approved table character for character.
-  [ ] Scene 1: camera is moving, title_style "red", contrast visible with sound off, key number is the keyword.
-  [ ] Last narration line flows into the first line (loop). end_card only if wanted.
+  [ ] Every scene's narration is one or two full sentences (up to about 24 words, Shorts) and its caption/keyword match the approved table character for character.
+  [ ] Scene 1: shows the moment the narration opens in, title_style "red", clear with the sound off.
+  [ ] meta.loop is true only if the last line really leads back into the first. end_card only if wanted.
   [ ] No setting + camera repeated in consecutive scenes; settings change at least every 2–3 scenes.
   [ ] close_up / over_shoulder / track always have a character as focus.
   [ ] meta.pace is "calm". Each scene has one steady shot (two at most, only if the scene is over 7 s; no shot under 3 s). No over_shoulder / track; no first appearance of a person in a dark scene.

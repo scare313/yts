@@ -129,7 +129,7 @@ ART STYLES — the same scene file can be drawn in different styles. Set meta.lo
   Rules: choose ONE main look per video. Use "look" on a single scene as a pattern interrupt — at most 2 scenes per Short, usually the twist, the freeze or the closing question — and never on two scenes in a row. ink, puppet, painting and shadowplay repaint only 3D scenes: maps, timelines, number cards and images keep their normal look (miniature and painting still add their border to them). In a puppet scene make sure the subject overlaps lit background (sky or floor), not other black figures, and keep "frost" soldiers and bright flags for non-puppet scenes. Do not mix looks to show different factions.
 
 COMPOSITION RULES (what looks good)
-  1. One visual idea per scene, 5–9 seconds (comfortable Hindi narration ≈ 2.3 words/second → 12–18 words per scene). Hold the picture: one steady shot per scene; a second shot only in a scene longer than 7 s, and never a shot under 3 s.
+  1. One visual idea per scene, 6–10 seconds (comfortable Hindi narration ≈ 2.3 words/second → one or two full sentences, up to about 24 words per scene). Hold the picture: one steady shot per scene; a second shot only in a scene longer than 7 s, and never a shot under 3 s.
   2. Vertical Shorts: two armies at "left" and "right" are filmed from the side automatically — the "left" army is in the foreground. Put the side you want close at "left".
   3. Keep everything in one scene within ~10 units of each other unless it is a big battle. Don't put crowds at "front" in front of the main character.
   4. Show people from the FRONT at medium distance (whole figure or waist-up), two people at most per scene, both inside the frame. Do NOT use over_shoulder or track, and avoid close_up: these cameras end up behind heads and pillars. To get closer, use "static" with a smaller "zoom" (0.5–0.7) and "focus" on the person. A person's first appearance is never in a night or dark scene.
@@ -138,7 +138,7 @@ COMPOSITION RULES (what looks good)
   7. Max 4 light sources per scene (candle, lamp, torch, campfire, fire).
   8. No gore: fight, charge and defeated are fine; no blood or bodies.
   9. If something cannot be shown (e.g. a specific monument), use the closest building/prop and add a line to missing_assets — but look in the ASSET LIBRARY first and only list what is truly missing and matters to the story, with the substitute you used.
-  10. Scene 1 (hook): motion from frame one (swoop_down / low_angle / fx flash), a red title, the key number as keyword.
+  10. Scene 1: the picture is the moment the narration opens in. Give it a red title and a little life from frame one (a slow camera, fx flash, people in action); keyword = the word or number that matters most.
   11. Every scene gets a keyword; a person's first appearance gets a name_card; a date that matters gets year.
   12. Use a "vs" card when the story is a contrast, a freeze when one person's choice is the turning point, arrows for movement on battlefields.
   13. Court, room and tent come pre-dressed (dais, braziers, shelf, poles, chest…). Don't spend elements on basic furniture — spend them on the story objects (letter, coins, throne, the people).
@@ -149,18 +149,18 @@ STORY AND PACE RULES (from reviewing finished Shorts — these override anything
   P2. At most 4 named people or places in the whole Short, and at most ONE new name per scene. Everything else becomes a number or a map ("565 रियासतें"), not a name.
   P3. The hook makes a promise; the Short must SHOW how it happened, step by step (who said what, what was offered, what changed). Never jump from "he refused" to "he agreed".
   P4. Picture and words agree at every moment: a name_card only in a scene where that person is on screen AND named in the narration; an action shown only when the narration reaches it (split the scene if the action comes later in the sentence).
-  P5. 6–7 scenes, 95–115 words, 45–58 s. No dead air in the hook: the first scene is one flowing sentence or two, not three fragments with pauses.
+  P5. 5–7 scenes, 95–120 words, 45–58 s. The script is a story told aloud in full connected sentences (see THE VOICE in the production prompt), never clipped fragments. No dead air at the start: the first scene is one flowing sentence or two.
   P6. End with the ONE thing to remember (a number card or a single line), then the loop line.
   P7. Voice: speak at ~2.3 words/second with a clear pause between scenes (Sarvam: --pace 0.9 --gap 0.7).
 
 SHORTS-FIRST RULES (this channel makes vertical Shorts; long videos are the exception)
-  S1. Frame one: the hook scene must show its contrast with the sound off — two visibly unequal armies, one huge number card, a lone figure facing a crowd. The caption is on screen from 0.0 s.
-  S2. Spoken hook ≤ 8 words, no greeting. The open question appears by second 3.
+  S1. Frame one: the opening scene shows the moment the narration opens in, clear with the sound off — the person, the place, the thing happening. The caption is on screen from 0.0 s.
+  S2. No greeting and no channel intro. The first sentence puts the viewer inside one moment; by the second sentence they know what is unusual about it.
   S3. Mute-first: captions + red keywords alone must carry the story. The picture adds something; it never just repeats the words.
   S4. Phone screen: one or two people, one object, one idea per scene, in a bright setting. Huge armies only as backdrop behind one clear subject. At most ONE map scene per Short; no timeline unless the dates ARE the story.
   S5. Safe zones (9:16): keep key action in the middle 60% of the frame height. YouTube's own title, buttons and subscribe bar cover the bottom ~20% and right ~15%.
-  S6. One re-hook at ~12–15 s (a new question or a "लेकिन…") and the payoff of the hook at ~70–80%. Pace: calm. A viewer must be able to read every caption and look at the picture before it changes.
-  S7. Loop: the last narration line must flow into the first one — end on a clause or question that the opening line completes ("…तो प्लासी में असली जीत किसकी थी? जवाब है —" → "सिर्फ़ तीन हज़ार सैनिक…"). meta.end_card is OPTIONAL: it appears in the last 2 s and can break the loop, so use it only when you want to push to the next story.
+  S6. Pace: calm. A viewer must be able to read every caption and look at the picture before it changes. What the opening promises is answered before the end.
+  S7. Loop is OPTIONAL: use meta.loop true only when the last line naturally leads back into the first; never bend the last line to force it. meta.end_card is also optional and appears in the last 2 s.
 
 SOUND DIRECTION (valid sfx names: drum, impact, rewind, tape, thunder, tick, whoosh)
   Already automatic: drum+impact on the hook, whoosh on every cut, tape on titles and name cards, impact+ticks on number cards, impact+tape on freeze, thunder with lightning, rewind on chapter changes.
@@ -188,9 +188,9 @@ GOLDEN SCENES (copy the blocking, not the story)
   FIX:  pan_right, barrels at [-9,1] and a soldier at [-7,3] (story object), cannons at [-3,4], nawab's wet cannons at [7,1.8], an army at [10,-2] → the pan travels through things the narration is talking about.
 
 PRE-FLIGHT CHECKLIST (run silently on the finished scene list BEFORE printing the JSON; fix every violation)
-  [ ] Every scene's narration ≤ 18 words (Shorts) and its caption/keyword match the approved table character for character.
-  [ ] Scene 1: camera is moving, title_style "red", contrast visible with sound off, key number is the keyword.
-  [ ] Last narration line flows into the first line (loop). end_card only if wanted.
+  [ ] Every scene's narration is one or two full sentences (up to about 24 words, Shorts) and its caption/keyword match the approved table character for character.
+  [ ] Scene 1: shows the moment the narration opens in, title_style "red", clear with the sound off.
+  [ ] meta.loop is true only if the last line really leads back into the first. end_card only if wanted.
   [ ] No setting + camera repeated in consecutive scenes; settings change at least every 2–3 scenes.
   [ ] close_up / over_shoulder / track always have a character as focus.
   [ ] meta.pace is "calm". Each scene has one steady shot (two at most, only if the scene is over 7 s; no shot under 3 s). No over_shoulder / track; no first appearance of a person in a dark scene.
