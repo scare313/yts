@@ -3,7 +3,7 @@ SCENE FILE REFERENCE — History Video Studio engine v1.1 (Time Taped brand)
 
 FILE SHAPE (JSON)
 {
-  "meta": {"id": "L01-V02", "title": "...", "format": "short" | "long", "lang": "hi", "captions": true | false,
+  "meta": {"id": "L01-V02", "title": "...", "format": "short" | "long", "lang": "hi" | "en" (the language of every text field — "en" switches captions, keyword highlighting and the tagline to English), "captions": true | false,
            "loop": true (Shorts: last frame blends into the first, default true), "end_card": "अगली कहानी: …" (Shorts: tape note in the last 2 s),
            "end_screen": true (long: 12 s branded end screen for YouTube end-screen links, default true), "look": "diorama" | "flat" | "ink" | "miniature" | "puppet" | "painting" | "shadowplay" (the art style of the whole video, see ART STYLES), "brand": false (turns the Time Taped style off),
            "pace": "calm" (Shorts: ALWAYS set this — no automatic cuts, at most two shots per scene and none under 3 s, captions a full line at a time, no zoom punches)},

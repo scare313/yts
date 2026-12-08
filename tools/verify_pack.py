@@ -1,0 +1,390 @@
+#!/usr/bin/env python3
+"""
+History Video Studio — check a bilingual production pack before it is marked ready.
+
+  python tools/verify_pack.py videos/<Topic_ID>                 everything (final gate, ends with RESULT: PASS/FAIL)
+  python tools/verify_pack.py videos/<Topic_ID> --scenes-only   research + script + both spec.json (Stage 3)
+  options: --no-engine (skip render.py --check)  --no-stills (engine check without scene stills)
+
+Checks
+  research.md   exists, VERDICT: GO, FACTS table with links
+  script.md     scenes with HI/EN narration, caption, keyword
+  hi/ en/       spec.json: valid, meta (id, lang, short, calm, captions), text identical to script.md,
+                numbers written as words in narration, keywords present in captions, word counts;
+                both files show the SAME pictures (everything except the text fields is identical);
+                engine warnings and pacing checks (render.py --check) per language
+  voice_script.txt  one paragraph per scene, same words as the narration (tags/punctuation aside), allowed tags
+  youtube.txt   all headers, title/description/tag limits, Sources line, #shorts, right script for the language
+Exit code 1 when there is any ERROR.
+"""
+import argparse, json, os, re, subprocess, sys, unicodedata
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LANGS = ("hi", "en")
+WORDS = {"hi": (95, 120, 26), "en": (95, 120, 26)}      # total min, total max, per-scene warning limit
+DEVANAGARI = re.compile(r"[ऀ-ॿ]")
+BAD_TAGS = {"laughs", "laughs harder", "sarcastic", "mischievously", "giggles", "wheezing", "snorts"}
+KIT_HEADERS = ["TITLE", "TITLE OPTIONS", "DESCRIPTION", "TAGS", "PINNED COMMENT", "FIRST FRAME"]
+
+
+class Report:
+    def __init__(self):
+        self.errors, self.warns = [], []
+
+    def err(self, where, msg):
+        self.errors.append(f"ERROR  [{where}] {msg}")
+
+    def warn(self, where, msg):
+        self.warns.append(f"WARN   [{where}] {msg}")
+
+
+# ------------------------------------------------------------------ text helpers
+def words(text):
+    """Words without surrounding punctuation, lower-case — for comparing what is spoken."""
+    out = []
+    for w in (text or "").split():
+        while w and unicodedata.category(w[0])[0] in "PS":
+            w = w[1:]
+        while w and unicodedata.category(w[-1])[0] in "PS":
+            w = w[:-1]
+        if w:
+            out.append(w.lower())
+    return out
+
+
+def norm_ws(t):
+    return re.sub(r"\s+", " ", (t or "").strip())
+
+
+def kw_list(k):
+    if isinstance(k, list):
+        return [str(x).strip() for x in k if str(x).strip()]
+    return [x.strip() for x in str(k or "").split(" | ") if x.strip()]
+
+
+def kw_in(caption, kw):
+    cw, kwd = words(caption), [re.sub(r"['’]s$", "", w) for w in words(kw)]
+    cw = [re.sub(r"['’]s$", "", w) for w in cw]
+    return any(cw[i:i + len(kwd)] == kwd for i in range(len(cw) - len(kwd) + 1)) if kwd else False
+
+
+# ------------------------------------------------------------------ files
+def read(path):
+    return open(path, encoding="utf-8-sig").read() if os.path.exists(path) else None
+
+
+def parse_script(text):
+    scenes, cur = [], None
+    sec = text.split("## SCENES", 1)[1] if "## SCENES" in text else ""
+    sec = re.split(r"^## (?!#)", sec, flags=re.M)[0]
+    for line in sec.splitlines():
+        m = re.match(r"^###\s*(\d+)", line.strip())
+        if m:
+            cur = {"n": int(m.group(1))}
+            scenes.append(cur)
+            continue
+        m = re.match(r"^-\s*(HI|EN)\s+(narration|caption|keyword):\s*(.*)$", line.strip(), re.I)
+        if m and cur is not None:
+            cur[f"{m.group(1).lower()}_{m.group(2).lower()}"] = m.group(3).strip()
+    return scenes
+
+
+def strip_text(spec):
+    """The spec without its language-dependent text, to compare the two languages' visuals."""
+    s = json.loads(json.dumps(spec))
+    for k in ("id", "lang", "title", "channel", "end_card"):
+        s.get("meta", {}).pop(k, None)
+    for c in (s.get("characters") or {}).values():
+        if isinstance(c, dict):
+            c.pop("label", None)
+    for k in ("text", "sub"):
+        (s.get("thumbnail") or {}).pop(k, None)
+    s.pop("missing_assets", None)
+    for sc in s.get("scenes", []):
+        for k in ("narration", "caption", "keyword", "title", "chapter"):
+            sc.pop(k, None)
+        if isinstance(sc.get("name_card"), dict):
+            sc["name_card"] = {"years": sc["name_card"].get("years")}
+        if isinstance(sc.get("freeze"), dict):
+            sc["freeze"].pop("label", None)
+        card = sc.get("card")
+        if isinstance(card, dict):
+            card.pop("sub", None)
+            card.pop("vs_labels", None)
+            if isinstance(card.get("text"), str) and re.search(r"[^\W\d_]", card["text"]):
+                card.pop("text")
+        mp = sc.get("map")
+        if isinstance(mp, dict):
+            for key, field in (("places", "name"), ("rivers", "name"), ("routes", "label"), ("areas", "label")):
+                for x in mp.get(key, []) or []:
+                    if isinstance(x, dict):
+                        x.pop(field, None)
+        tl = sc.get("timeline")
+        if isinstance(tl, dict):
+            for e in tl.get("events", []) or []:
+                if isinstance(e, dict):
+                    e.pop("label", None)
+        for e in sc.get("elements", []) or []:
+            if isinstance(e, dict):
+                e.pop("label", None)
+    return s
+
+
+def diff(a, b, path=""):
+    if type(a) is not type(b):
+        return [path or "(root)"]
+    if isinstance(a, dict):
+        out = []
+        for k in sorted(set(a) | set(b)):
+            out += [f"{path}.{k}".lstrip(".")] if (k in a) != (k in b) else diff(a[k], b[k], f"{path}.{k}".lstrip("."))
+        return out
+    if isinstance(a, list):
+        if len(a) != len(b):
+            return [f"{path} (length {len(a)} vs {len(b)})"]
+        out = []
+        for i, (x, y) in enumerate(zip(a, b)):
+            out += diff(x, y, f"{path}[{i}]")
+        return out
+    return [] if a == b else [path]
+
+
+def parse_kit(text):
+    kit, cur, buf = {}, None, []
+    for line in text.splitlines():
+        m = re.match(r"^(TITLE OPTIONS|TITLE|DESCRIPTION|TAGS|PINNED COMMENT|FIRST FRAME):\s*(.*)$", line)
+        if m:
+            if cur:
+                kit[cur] = "\n".join(buf).strip()
+            cur, buf = m.group(1), ([m.group(2)] if m.group(2) else [])
+        elif cur:
+            buf.append(line)
+    if cur:
+        kit[cur] = "\n".join(buf).strip()
+    return kit
+
+
+# ------------------------------------------------------------------ checks
+def check_research(folder, R):
+    t = read(os.path.join(folder, "research.md"))
+    if t is None:
+        return R.err("research.md", "missing")
+    if not re.search(r"^VERDICT:\s*GO", t, re.M):
+        R.err("research.md", "VERDICT is not GO")
+    facts = t.split("## FACTS", 1)[1] if "## FACTS" in t else ""
+    facts = re.split(r"^## ", facts, flags=re.M)[0] if facts else ""
+    rows = [l for l in facts.splitlines() if l.strip().startswith("|") and not re.match(r"^\|\s*[-#]", l.strip())]
+    if not rows:
+        R.err("research.md", "no FACTS table")
+    for l in rows:
+        if "http" not in l:
+            R.err("research.md", f"fact without a link: {l.strip()[:90]}")
+    if "## OWNER CHECK" not in t:
+        R.warn("research.md", "no OWNER CHECK section")
+
+
+def check_spec(folder, topic, lang, script, R):
+    where = f"{lang}/spec.json"
+    p = os.path.join(folder, lang, "spec.json")
+    if not os.path.exists(p):
+        R.err(where, "missing")
+        return None
+    try:
+        spec = json.load(open(p, encoding="utf-8-sig"))
+    except json.JSONDecodeError as e:
+        R.err(where, f"invalid JSON (line {e.lineno}, col {e.colno}): {e.msg}")
+        return None
+    m = spec.get("meta", {})
+    for k, want in (("id", f"{topic}-{lang}"), ("lang", lang), ("format", "short"), ("pace", "calm"), ("captions", True)):
+        if m.get(k) != want:
+            R.err(where, f"meta.{k} is {m.get(k)!r}, expected {want!r}")
+    if m.get("end_card"):
+        R.warn(where, "meta.end_card is set (off by default)")
+    sc = spec.get("scenes", [])
+    if not 5 <= len(sc) <= 7:
+        R.warn(where, f"{len(sc)} scenes (aim for 5–7)")
+    if script is not None and len(script) != len(sc):
+        R.err(where, f"{len(sc)} scenes but script.md has {len(script)}")
+    total, lo_hi = 0, WORDS[lang]
+    for i, s in enumerate(sc):
+        n = i + 1
+        nar, cap = s.get("narration") or "", s.get("caption") or s.get("narration") or ""
+        nw = len(nar.split())
+        total += nw
+        if re.search(r"\d", nar):
+            R.err(where, f"scene {n}: narration has digits — write numbers as words: {nar[:60]}")
+        if nw > lo_hi[2]:
+            R.warn(where, f"scene {n}: {nw} words (limit about {lo_hi[2] - 2})")
+        kws = kw_list(s.get("keyword"))
+        if not kws:
+            R.err(where, f"scene {n}: no keyword")
+        for k in kws:
+            if not kw_in(cap, k):
+                R.err(where, f"scene {n}: keyword {k!r} is not a whole word/phrase of the caption — it will not light up")
+        if script is not None and i < len(script):
+            ss = script[i]
+            for f in ("narration", "caption"):
+                want = ss.get(f"{lang}_{f}")
+                have = s.get(f) or (s.get("narration") if f == "caption" else "")
+                if want is None:
+                    R.err("script.md", f"scene {n}: no {lang.upper()} {f}")
+                elif norm_ws(want) != norm_ws(have):
+                    R.err(where, f"scene {n}: {f} differs from script.md")
+            want_k = ss.get(f"{lang}_keyword")
+            if want_k is not None and kw_list(want_k) != kws:
+                R.err(where, f"scene {n}: keyword {kws} differs from script.md {kw_list(want_k)}")
+    if not lo_hi[0] <= total <= lo_hi[1]:
+        R.warn(where, f"narration is {total} words (aim for {lo_hi[0]}–{lo_hi[1]})")
+    if lang != "hi":
+        bad = []
+        def walk(o, path):
+            if isinstance(o, str):
+                if DEVANAGARI.search(o):
+                    bad.append(path)
+            elif isinstance(o, list):
+                for k, v in enumerate(o):
+                    walk(v, f"{path}[{k}]")
+            elif isinstance(o, dict):
+                for k, v in o.items():
+                    walk(v, f"{path}.{k}".lstrip("."))
+        walk(spec, "")
+        if bad:
+            R.err(where, f"Hindi text left in: {', '.join(bad[:8])}")
+    return spec
+
+
+def check_engine(folder, lang, stills, R):
+    where = f"{lang} engine"
+    cmd = [sys.executable, os.path.join(HERE, "render.py"), os.path.join(folder, lang), "--check"] + ([] if stills else ["--no-stills"])
+    res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    rp = os.path.join(folder, lang, "_check", "report.json")
+    if res.returncode != 0 or not os.path.exists(rp):
+        return R.err(where, "render.py --check failed: " + (res.stderr or res.stdout).strip()[-400:])
+    rep = json.load(open(rp, encoding="utf-8"))
+    for w in rep.get("warnings", []):
+        R.err(where, w)
+    for c in rep.get("checks", []):
+        R.warn(where, c)
+    L = rep.get("length_s") or 0
+    if not 40 <= L <= 60:
+        R.warn(where, f"estimated length {L} s (aim for 45–58 s; the real voice decides)")
+
+
+def check_voice(folder, lang, spec, R):
+    where = f"{lang}/voice_script.txt"
+    t = read(os.path.join(folder, lang, "voice_script.txt"))
+    if t is None:
+        return R.err(where, "missing")
+    if "<break" in t:
+        R.err(where, "<break> tags are not supported by Eleven v3/v4 — use [pause] or …")
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", t.strip()) if b.strip()]
+    sc = spec.get("scenes", []) if spec else []
+    if len(blocks) != len(sc):
+        R.err(where, f"{len(blocks)} paragraphs but {len(sc)} scenes — one paragraph per scene, blank line between")
+    reactions = 0
+    for i, (b, s) in enumerate(zip(blocks, sc)):
+        n = i + 1
+        tags = [x.strip().lower() for x in re.findall(r"\[([^\]]*)\]", b)]
+        spoken = re.sub(r"\[[^\]]*\]", " ", b)
+        a, w = words(spoken), words(s.get("narration"))
+        if a != w:
+            k = next((j for j, (x, y) in enumerate(zip(a, w)) if x != y), min(len(a), len(w)))
+            R.err(where, f"scene {n}: words differ from the narration at word {k + 1}: "
+                         f"voice {' '.join(a[k:k + 4])!r} vs narration {' '.join(w[k:k + 4])!r}")
+        if len([x for x in tags if x not in ("pause", "long pause")]) > 2:
+            R.warn(where, f"scene {n}: more than 2 delivery tags")
+        if not tags:
+            R.warn(where, f"scene {n}: no audio tag")
+        for x in tags:
+            if x in BAD_TAGS:
+                R.err(where, f"scene {n}: tag [{x}] is not for this narrator")
+            if x in ("sighs", "exhales", "gasps", "exhales sharply", "inhales deeply"):
+                reactions += 1
+        if re.search(r"\(\s*[a-z ]+\s*\)", spoken):
+            R.warn(where, f"scene {n}: words in round brackets will be read aloud — tags need square brackets")
+        if re.search(r"\d", spoken):
+            R.warn(where, f"scene {n}: digits — write numbers as words")
+    if reactions > 1:
+        R.warn(where, f"{reactions} reaction tags (at most one per video)")
+
+
+def check_kit(folder, lang, R):
+    where = f"{lang}/youtube.txt"
+    t = read(os.path.join(folder, lang, "youtube.txt"))
+    if t is None:
+        return R.err(where, "missing")
+    kit = parse_kit(t)
+    for h in KIT_HEADERS:
+        if not kit.get(h):
+            R.err(where, f"no {h}: section")
+    title = kit.get("TITLE", "")
+    if len(title) > 100:
+        R.err(where, f"title is {len(title)} characters (YouTube maximum 100)")
+    elif len(title) > 45:
+        R.warn(where, f"title is {len(title)} characters (aim for ≤ 45)")
+    opts = [l for l in kit.get("TITLE OPTIONS", "").splitlines() if re.match(r"^\s*\d+[.)]", l)]
+    if len(opts) != 3:
+        R.warn(where, f"{len(opts)} title options (expected 3)")
+    d = kit.get("DESCRIPTION", "")
+    if len(d) > 5000:
+        R.err(where, f"description is {len(d)} characters (YouTube maximum 5000)")
+    if not re.search(r"^Sources:", d, re.M):
+        R.err(where, "description has no 'Sources:' line")
+    if "#shorts" not in d.lower():
+        R.warn(where, "description has no #shorts")
+    tags = [x.strip() for x in kit.get("TAGS", "").replace("\n", ",").split(",") if x.strip()]
+    tl = sum(len(x) + (2 if " " in x else 0) for x in tags) + max(0, len(tags) - 1)
+    if tl > 500:
+        R.err(where, f"tags are {tl} characters (YouTube maximum 500)")
+    if not 10 <= len(tags) <= 20:
+        R.warn(where, f"{len(tags)} tags (aim for 12–15)")
+    if lang == "en" and DEVANAGARI.search(title + d + kit.get("PINNED COMMENT", "")):
+        R.err(where, "Devanagari in the English kit")
+    if lang == "hi" and not DEVANAGARI.search(title):
+        R.warn(where, "Hindi title has no Devanagari")
+
+
+def main():
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+    ap = argparse.ArgumentParser(description="Check a bilingual production pack")
+    ap.add_argument("folder", help="videos/<Topic_ID>")
+    ap.add_argument("--scenes-only", action="store_true", help="skip voice scripts and YouTube kits (Stage 3)")
+    ap.add_argument("--no-engine", action="store_true", help="skip render.py --check")
+    ap.add_argument("--no-stills", action="store_true", help="engine check without scene stills")
+    a = ap.parse_args()
+    folder = os.path.abspath(a.folder)
+    topic = os.path.basename(folder.rstrip("\\/"))
+    R = Report()
+    check_research(folder, R)
+    st = read(os.path.join(folder, "script.md"))
+    script = parse_script(st) if st is not None else None
+    if st is None:
+        R.err("script.md", "missing")
+    elif not script:
+        R.err("script.md", "no '## SCENES' with '### 1' … blocks")
+    specs = {lang: check_spec(folder, topic, lang, script, R) for lang in LANGS}
+    if specs["hi"] and specs["en"]:
+        d = diff(strip_text(specs["hi"]), strip_text(specs["en"]))
+        if d:
+            R.err("hi vs en", f"visuals differ ({len(d)}): {', '.join(d[:10])}{' …' if len(d) > 10 else ''}")
+    if not a.no_engine:
+        for lang in LANGS:
+            if specs[lang]:
+                check_engine(folder, lang, not a.no_stills, R)
+    if not a.scenes_only:
+        for lang in LANGS:
+            check_voice(folder, lang, specs[lang], R)
+            check_kit(folder, lang, R)
+    for line in R.errors + R.warns:
+        print(line)
+    if not a.no_engine and not a.no_stills:
+        print(f"LOOK   {os.path.join(folder, 'hi', '_check', 'contact_sheet.jpg')}")
+        print(f"LOOK   {os.path.join(folder, 'en', '_check', 'contact_sheet.jpg')}")
+    print(f"RESULT: {'PASS' if not R.errors else 'FAIL'} ({len(R.errors)} errors, {len(R.warns)} warnings)")
+    sys.exit(1 if R.errors else 0)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,498 @@
+{
+ "meta": {
+  "id": "T-261208-01-en",
+  "title": "Goa 1961: the governor who said no",
+  "format": "short",
+  "lang": "en",
+  "channel": "Time Taped",
+  "captions": true,
+  "look": "diorama",
+  "pace": "calm",
+  "loop": false
+ },
+ "characters": {
+  "gov": {
+   "type": "officer_suit",
+   "coat": "#c2ad78",
+   "legs": "#c2ad78",
+   "hat": "cap",
+   "capColor": "#8a7a4f",
+   "hair": "#cfcfcf",
+   "skin": "european",
+   "label": "Vassalo e Silva"
+  },
+  "salazar": {
+   "type": "officer_suit",
+   "coat": "#3a3d45",
+   "legs": "#3a3d45",
+   "hair": "#9a9a9a",
+   "skin": "european",
+   "label": "Salazar"
+  },
+  "indoff": {
+   "type": "modern_soldier",
+   "hat": "cap",
+   "capColor": "#4a5530",
+   "label": "Indian officer"
+  },
+  "wife": {
+   "type": "woman",
+   "coat": "#c98f6b",
+   "skin": "european"
+  },
+  "kid": {
+   "type": "child",
+   "coat": "#6b8fc9",
+   "skin": "european"
+  }
+ },
+ "thumbnail": {
+  "scene": 1,
+  "text": "Victorious or dead?",
+  "sub": "Goa's last Portuguese governor",
+  "year": 1961,
+  "at": 0.6
+ },
+ "missing_assets": [
+  "Portuguese army uniform of 1961 → modern_soldier / officer_suit with a khaki coat and cap",
+  "steam passenger liner (the ship 'Índia') → sailing ship",
+  "Portuguese flag → plain green flag on the map area",
+  "aircraft and warships of Operation Vijay → named in the narration only"
+ ],
+ "scenes": [
+  {
+   "id": 1,
+   "narration": "December fourteenth, nineteen sixty-one. A message from Lisbon lands on the desk of Goa's Portuguese governor, Vassalo e Silva.",
+   "caption": "December 14, 1961. A message from Lisbon lands on the desk of Goa's Portuguese governor, Vassalo e Silva.",
+   "keyword": "message from Lisbon",
+   "title": "Goa 1961",
+   "title_style": "red",
+   "year": 1961,
+   "name_card": {
+    "name": "Vassalo e Silva",
+    "role": "Portuguese governor of Goa"
+   },
+   "setting": "palace",
+   "time": "day",
+   "camera": "push_in",
+   "focus": "gov",
+   "ambience": "wind",
+   "shots": [
+    {
+     "at": 0,
+     "camera": "push_in",
+     "focus": "gov"
+    },
+    {
+     "at": 0.55,
+     "camera": "static",
+     "focus": "gov",
+     "zoom": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tape",
+     "at": 0.45,
+     "gain": 0.5
+    }
+   ],
+   "elements": [
+    {
+     "type": "prop",
+     "name": "table",
+     "pos": "center"
+    },
+    {
+     "type": "prop",
+     "name": "book",
+     "pos": [
+      1.2,
+      0.2
+     ]
+    },
+    {
+     "type": "character",
+     "character": "gov",
+     "id": "gov",
+     "pos": [
+      0,
+      -1.6
+     ],
+     "face": "camera",
+     "action": "hold_letter"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "narration": "Salazar, Portugal's dictator, spells it out himself: no truce, no prisoners. His soldiers will be victorious, or dead.",
+   "caption": "Salazar, Portugal's dictator, spells it out himself: no truce, no prisoners. His soldiers will be victorious, or dead.",
+   "keyword": [
+    "victorious",
+    "dead"
+   ],
+   "name_card": {
+    "name": "Salazar",
+    "role": "Portugal's dictator"
+   },
+   "setting": "court",
+   "time": "day",
+   "camera": "low_angle",
+   "focus": "salazar",
+   "zoom": 0.75,
+   "shots": [
+    {
+     "at": 0,
+     "camera": "low_angle",
+     "focus": "salazar"
+    },
+    {
+     "at": 0.55,
+     "camera": "static",
+     "focus": "salazar",
+     "zoom": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "name": "impact",
+     "at": 0.72,
+     "gain": 0.6
+    }
+   ],
+   "elements": [
+    {
+     "type": "prop",
+     "name": "table",
+     "pos": "center"
+    },
+    {
+     "type": "prop",
+     "name": "letter",
+     "pos": "center"
+    },
+    {
+     "type": "character",
+     "character": "salazar",
+     "id": "salazar",
+     "pos": [
+      0,
+      -1.8
+     ],
+     "face": "camera",
+     "action": "point"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "narration": "Portugal has ruled Goa for four hundred and fifty-one years. Now India's far bigger army waits at the border.",
+   "caption": "Portugal has ruled Goa for 451 years. Now India's far bigger army waits at the border.",
+   "keyword": "451 years",
+   "setting": "map",
+   "camera": "static",
+   "map": {
+    "base": "india",
+    "zoom": {
+     "lat": 15.6,
+     "lon": 74.3,
+     "span_km": 520
+    },
+    "places": [
+     {
+      "id": "goa",
+      "name": "Goa",
+      "lat": 15.49,
+      "lon": 73.83,
+      "highlight": true
+     }
+    ],
+    "areas": [
+     {
+      "label": "Portuguese Goa",
+      "lat": 15.35,
+      "lon": 74.05,
+      "radius_km": 45,
+      "color": "green"
+     }
+    ],
+    "routes": [
+     {
+      "points": [
+       [
+        15.75,
+        75.1
+       ],
+       [
+        15.6,
+        74.55
+       ],
+       [
+        15.5,
+        74.05
+       ]
+      ],
+      "color": "red",
+      "label": "Indian Army"
+     }
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "narration": "But two days earlier, the governor had already sent his soldiers' wives and children away by ship.",
+   "caption": "But two days earlier, the governor had already sent his soldiers' wives and children away by ship.",
+   "keyword": "wives and children",
+   "setting": "coast",
+   "time": "golden",
+   "camera": "wide",
+   "focus": "wife",
+   "zoom": 0.75,
+   "ambience": "sea",
+   "shots": [
+    {
+     "at": 0,
+     "camera": "wide",
+     "focus": "wife",
+     "zoom": 0.75
+    },
+    {
+     "at": 0.55,
+     "camera": "static",
+     "focus": "wife",
+     "zoom": 0.6
+    }
+   ],
+   "elements": [
+    {
+     "type": "building",
+     "name": "ship",
+     "pos": "back",
+     "scale": 1.3,
+     "flag": "#1f6b2a"
+    },
+    {
+     "type": "crowd",
+     "size": "small",
+     "pos": "left",
+     "colors": [
+      "#c98f6b",
+      "#e0d2b4",
+      "#6b8fc9",
+      "#8b7d55"
+     ]
+    },
+    {
+     "type": "character",
+     "character": "wife",
+     "id": "wife",
+     "pos": [
+      0.5,
+      4.5
+     ],
+     "face": "back",
+     "action": "walk"
+    },
+    {
+     "type": "character",
+     "character": "kid",
+     "pos": [
+      2,
+      4.8
+     ],
+     "face": "back",
+     "action": "walk"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "narration": "Then the Indian Army moves in, by land, sea and air, and he chooses his outnumbered men's lives over that order.",
+   "caption": "Then the Indian Army moves in, by land, sea and air, and he chooses his outnumbered men's lives over that order.",
+   "keyword": "men's lives",
+   "title": "Orders or lives?",
+   "title_style": "red",
+   "setting": "hills",
+   "time": "dawn",
+   "camera": "wide",
+   "focus": "gov",
+   "ambience": "none",
+   "shots": [
+    {
+     "at": 0,
+     "camera": "wide",
+     "focus": "gov"
+    },
+    {
+     "at": 0.5,
+     "camera": "static",
+     "focus": "gov",
+     "zoom": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "name": "drum",
+     "at": 0.4,
+     "gain": 0.5
+    }
+   ],
+   "freeze": {
+    "at": 0.62,
+    "for": 1.0,
+    "label": "Not the order: his men's lives",
+    "target": "gov"
+   },
+   "elements": [
+    {
+     "type": "character",
+     "character": "gov",
+     "id": "gov",
+     "pos": [
+      -3,
+      8
+     ],
+     "face": "right",
+     "action": "think"
+    },
+    {
+     "type": "army",
+     "id": "pt",
+     "faction": "modern_indian",
+     "coat": "#8b7d55",
+     "size": "small",
+     "pos": "left",
+     "motion": "still",
+     "face": "right"
+    },
+    {
+     "type": "army",
+     "id": "india",
+     "faction": "modern_indian",
+     "size": "large",
+     "pos": "far_right",
+     "motion": "advance",
+     "face": "left",
+     "banners": true,
+     "flag": "tricolour"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      24,
+      -6
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "Indian Army",
+     "at": 0.15
+    }
+   ],
+   "fx": [
+    "dust"
+   ]
+  },
+  {
+   "id": 6,
+   "narration": "On the evening of December nineteenth he signs the surrender, and Lisbon court-martials him.",
+   "caption": "On the evening of December 19 he signs the surrender, and Lisbon court-martials him.",
+   "keyword": "court-martials",
+   "title": "Surrender",
+   "setting": "palace",
+   "time": "dusk",
+   "camera": "static",
+   "focus": "center",
+   "zoom": 0.6,
+   "sfx": [
+    {
+     "name": "tape",
+     "at": 0.35,
+     "gain": 0.5
+    }
+   ],
+   "elements": [
+    {
+     "type": "prop",
+     "name": "table",
+     "pos": "center"
+    },
+    {
+     "type": "prop",
+     "name": "letter",
+     "pos": "center"
+    },
+    {
+     "type": "prop",
+     "name": "lamp",
+     "pos": [
+      1.5,
+      0.3
+     ]
+    },
+    {
+     "type": "character",
+     "character": "gov",
+     "id": "gov",
+     "pos": [
+      -1.8,
+      0.8
+     ],
+     "face": "right",
+     "action": "look_down"
+    },
+    {
+     "type": "character",
+     "character": "indoff",
+     "pos": [
+      1.9,
+      0.6
+     ],
+     "face": "left",
+     "action": "stand"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "narration": "In Goa, that date is still celebrated as Liberation Day.",
+   "caption": "In Goa, that date is still celebrated as Liberation Day.",
+   "keyword": "Liberation Day",
+   "setting": "city",
+   "time": "day",
+   "camera": "crane_up",
+   "focus": "center",
+   "elements": [
+    {
+     "type": "crowd",
+     "size": "medium",
+     "pos": "center",
+     "colors": [
+      "#ff9933",
+      "#ffffff",
+      "#138808",
+      "#e0d2b4"
+     ]
+    },
+    {
+     "type": "flag",
+     "style": "tricolour",
+     "pos": "back"
+    },
+    {
+     "type": "character",
+     "character": "kid",
+     "pos": [
+      -2,
+      3
+     ],
+     "face": "camera",
+     "action": "celebrate"
+    }
+   ],
+   "fx": []
+  }
+ ]
+}

@@ -1,5 +1,17 @@
 # History Video Studio — engine v1.1 (Time Taped)
 
+## Automated Shorts, Hindi + English (Claude does research → scene files → upload kits)
+- `prompts/auto/RUN_DAILY.md` — Claude picks the next topic from the tracker and writes `videos/<Topic_ID>/`:
+  `research.md` (facts + sources to approve), `script.md`, and `hi/` + `en/`, each with `spec.json`,
+  `voice_script.txt` (paste into ElevenLabs v4, tags included) and `youtube.txt` (title, description, tags, pinned comment).
+  The tracker gets the topic at "Scene file" and one row per language in the **Videos** sheet ("Ready for voice").
+- `prompts/auto/RUN_TOPICS.md` — refills the tracker with Short topics (lectures in `lectures/` + this week's trends).
+- `prompts/auto/SETTINGS.md` — channel names, audiences, lengths, voice tags. Lines marked CONFIRM need your decision.
+- You: approve facts (Facts_Verified = Y) → record both voices → open `videos/<Topic_ID>/hi` (and `en`) in the engine → render → upload from the Videos sheet.
+- Tools: `python tools/tracker.py summary|next|set|add-topics|add-video|add-asset` (safe Excel edits, backups in `backups/`), `python tools/verify_pack.py videos/<Topic_ID>` (the gate: RESULT: PASS).
+
+## Manual workflow (copy-paste prompts)
+
 New in v1.1: cuts inside scenes, sound effects & ambience, sentence-synced captions with red keywords,
 Time Taped tape titles / REC year counter / name cards, VS cards, freeze-frames, battlefield arrows,
 evidence-board maps, loop endings, a 12 s end screen for long videos, and pacing checks. See the guide.
