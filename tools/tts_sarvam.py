@@ -52,10 +52,12 @@ def silent_wav(seconds, rate=44100):
     return bytes(out)
 
 
-def sentence_starts(text, pcm, ch, rate, sw):
-    """Find where each sentence starts inside one scene clip, using the pauses between sentences."""
-    import re as _re
-    sents = [s for s in _re.split(r"(?<=[।?!…])\s+", text.strip()) if s.strip()]
+def sentence_starts(text, pcm, ch, rate, sw, sents=None):
+    """Find where each sentence starts inside one scene clip, using the pauses between sentences.
+    sents: the scene's sentences (tts.split_sentences, which knows the language); default: split at । ? ! …"""
+    if sents is None:
+        import re as _re
+        sents = [s for s in _re.split(r"(?<=[।?!…])\s+", text.strip()) if s.strip()]
     if len(sents) < 2 or sw != 2:
         return [0.0]
     n = len(pcm) // (2 * ch); hop = int(rate * 0.01)
@@ -171,6 +173,7 @@ def audition(a, folder, texts):
 
 # ------------------------------------------------------------------ main run
 def run(a, folder, spec, scenes, texts, core):
+    lang = spec.get("meta", {}).get("lang") or "hi"
     if a.audition:
         return audition(a, folder, texts)
     if not a.mock and not a.key:
@@ -206,7 +209,7 @@ def run(a, folder, spec, scenes, texts, core):
         ch, rate, sw = fmt
         dur = len(clip_pcm) / (ch * rate * sw)
         starts.append(max(0.0, t - (0.1 if i else 0)))
-        sent_rel = sentence_starts(text, clip_pcm, ch, rate, sw)
+        sent_rel = sentence_starts(text, clip_pcm, ch, rate, sw, core.split_sentences(text, lang))
         sentences.append([round(t + x, 3) for x in sent_rel] if len(sent_rel) > 1 else None)
         gap = b"\x00" * (int(a.gap * rate) * ch * sw) if i < len(texts) - 1 else b"\x00" * (int(0.4 * rate) * ch * sw)
         pcm_parts.append(clip_pcm + gap)
@@ -226,4 +229,4 @@ def run(a, folder, spec, scenes, texts, core):
     starts[0] = 0.0
     if spent:
         print(f"Characters sent this run: {spent:,} (≈ ₹{spent / 10000 * (30 if 'v3' in a.model else 20):.2f})")
-    core.write_outputs(folder, scenes, texts, starts, total, "mock" if a.mock else "sarvam", a.model, a.speaker, sentences)
+    core.write_outputs(folder, scenes, texts, starts, total, "mock" if a.mock else "sarvam", a.model, a.speaker, sentences, lang)

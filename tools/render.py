@@ -16,6 +16,8 @@ Usage
   python render.py VIDEO_FOLDER --from 30 --to 45   # preview a section (seconds)
   python render.py VIDEO_FOLDER --fps 24            # faster render
   python render.py VIDEO_FOLDER --headed            # use a visible window (often faster: real GPU)
+  python render.py VIDEO_FOLDER --check             # no render: warnings + pacing checks + scene stills → VIDEO_FOLDER/_check/
+                                                    # (report.txt, report.json, scene_NN.jpg, contact_sheet.jpg; needs no ffmpeg)
 """
 import argparse, asyncio, base64, json, mimetypes, os, re, shutil, subprocess, sys, time
 
@@ -77,12 +79,68 @@ def duration_of(path):
         return 0.0
 
 
+SHEET_JS = """async ({frames, labels}) => {
+  const imgs = await Promise.all(frames.map(src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = src; })));
+  const w0 = imgs[0].width, h0 = imgs[0].height, k = 480 / Math.max(w0, h0), cw = Math.round(w0 * k), ch = Math.round(h0 * k);
+  const cols = Math.min(imgs.length, h0 > w0 ? 6 : 4), rows = Math.ceil(imgs.length / cols), pad = 8;
+  const cv = document.createElement('canvas'); cv.width = cols * (cw + pad) + pad; cv.height = rows * (ch + pad) + pad;
+  const c = cv.getContext('2d'); c.fillStyle = '#111'; c.fillRect(0, 0, cv.width, cv.height); c.font = '700 22px sans-serif'; c.textBaseline = 'top';
+  imgs.forEach((im, i) => { const x = pad + (i % cols) * (cw + pad), y = pad + Math.floor(i / cols) * (ch + pad); c.drawImage(im, x, y, cw, ch);
+    const t = labels[i], tw = c.measureText(t).width; c.fillStyle = 'rgba(0,0,0,0.7)'; c.fillRect(x, y, tw + 16, 32); c.fillStyle = '#fff'; c.fillText(t, x + 8, y + 5); });
+  return cv.toDataURL('image/jpeg', 0.85);
+}"""
+
+
+async def check_report(a, page, folder, spec, timing, narr, info, errs):
+    """--check: print the engine's warnings and pacing checks and save a still of every scene + a contact sheet,
+    all into VIDEO_FOLDER/_check/ (render.py, tts.py and the engine ignore that folder). Nothing is rendered."""
+    meta, scenes = spec.get("meta", {}), spec["scenes"]
+    starts, end = info["starts"], info["mainEnd"]
+    out_dir = os.path.join(folder, "_check")
+    os.makedirs(out_dir, exist_ok=True)
+    for f in os.listdir(out_dir):
+        if re.match(r"(scene_\d+\.jpg|contact_sheet\.jpg|report\.(txt|json))$", f):
+            os.remove(os.path.join(out_dir, f))
+    stills = []
+    if not a.no_stills:
+        frames, labels = [], []
+        for i in range(len(scenes)):
+            s0, s1 = starts[i], starts[i + 1] if i + 1 < len(starts) else end
+            t = s0 + (s1 - s0) * 0.6  # past the title and name-card animations
+            data = await page.evaluate(f"studioFrame({t:.5f}, 0.88)")
+            path = os.path.join(out_dir, f"scene_{i + 1:02d}.jpg")
+            open(path, "wb").write(base64.b64decode(data.split(",", 1)[1]))
+            stills.append(path)
+            frames.append(data)
+            labels.append(f"{i + 1} · {s0:.1f}s · {scenes[i].get('setting', '')}")
+        sheet = await page.evaluate(SHEET_JS, {"frames": frames, "labels": labels})
+        open(os.path.join(out_dir, "contact_sheet.jpg"), "wb").write(base64.b64decode(sheet.split(",", 1)[1]))
+    timing_src = "timing.json" if timing else (f"estimated from text, stretched to {narr}" if narr else "estimated from text (no audio yet)")
+    report = {
+        "id": meta.get("id"), "lang": meta.get("lang") or "hi", "format": meta.get("format") or "short",
+        "scenes": len(scenes), "length_s": round(end, 1), "timing": timing_src,
+        "warnings": info["warnings"] + [f"engine error: {e}" for e in errs],
+        "checks": info["lints"],
+        "scene_starts": [round(s, 2) for s in starts],
+        "stills": [os.path.relpath(p, folder).replace("\\", "/") for p in stills],
+    }
+    json.dump(report, open(os.path.join(out_dir, "report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    lines = [f"{report['id']} · {report['lang']} · {report['format']} · {report['scenes']} scenes · {report['length_s']} s · timing: {timing_src}"]
+    lines += [f"WARNING  {w}" for w in report["warnings"]] + [f"CHECK    {x}" for x in report["checks"]]
+    if not report["warnings"] and not report["checks"]:
+        lines.append("OK       no warnings, no pacing problems")
+    if stills:
+        lines.append(f"stills   {len(stills)} scene stills + contact_sheet.jpg in {out_dir}")
+    open(os.path.join(out_dir, "report.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
 async def run(a):
     try:
         from playwright.async_api import async_playwright
     except ImportError:
         sys.exit("ERROR: run  pip install playwright  and  python -m playwright install chromium")
-    if not shutil.which("ffmpeg"):
+    if not shutil.which("ffmpeg") and not a.check:
         sys.exit("ERROR: ffmpeg not found. Install it and make sure `ffmpeg -version` works.")
     folder = os.path.abspath(a.folder)
     spec, timing, narr, music, images, sfx = load_folder(folder)
@@ -119,6 +177,10 @@ async def run(a):
                                                          **({"captions": a.captions == "on"} if a.captions else {})})
         if errs:
             sys.exit("ERROR in engine: " + errs[0])
+        if a.check:
+            await check_report(a, page, folder, spec, timing, narr, info, errs)
+            await browser.close()
+            return
         for w in info["warnings"]:
             print("  check:", w)
         total = info["duration"]
@@ -205,8 +267,14 @@ def main():
     ap.add_argument("--captions", choices=["on", "off"], help="override the scene file's captions setting")
     ap.add_argument("--headed", action="store_true", help="show the browser window (uses the real GPU, often faster)")
     ap.add_argument("--no-thumb", action="store_true")
+    ap.add_argument("--check", action="store_true", help="no render: print warnings + pacing checks, save scene stills and a contact sheet to VIDEO_FOLDER/_check/")
+    ap.add_argument("--no-stills", action="store_true", help="with --check: only the report, no stills")
     ap.add_argument("--browser", default="auto", choices=["auto", "chrome", "msedge", "chromium"], help="which installed browser to use")
     ap.add_argument("--gl", default="default", choices=["default", "swiftshader"], help="swiftshader = software 3D (slow, for machines without a GPU)")
+    try:
+        sys.stdout.reconfigure(errors="replace")  # a Windows console that cannot show Hindi prints "?" instead of crashing
+    except Exception:
+        pass
     asyncio.run(run(ap.parse_args()))
 
 

@@ -1340,7 +1340,35 @@ const INDIA_OUTLINES = [
 // =====================================================================
 const BRAND_DEFAULT = { name: 'TIME TAPED', tagline: 'इतिहास — रिकॉर्ड पर', cream: '#EADFC8', ink: '#141414', red: '#C8102E', parch: '#D9C9A3', brass: '#B8893B', hi: '#FF4D5E' };
 const TFONT = "'Khand','Mukta','Nirmala UI','Noto Sans Devanagari',sans-serif";
-const splitSentences = s => (s || '').split(/(?<=[।?!…])\s+/).map(x => x.trim()).filter(Boolean);
+// Sentence ends: । ? ! … in every language; in non-Hindi text also "." (optionally followed by a closing quote/bracket),
+// except after a title, initial or "c." (Mr. Clive, J. Nehru, c. 1757). Keep in step with split_sentences() in tools/tts.py.
+const SENT_ABBR = /(?:^|[\s(])(?:mr|mrs|ms|dr|st|sr|jr|lt|col|gen|capt|maj|sgt|rev|gov|prof|mt|vs|c|ca|approx|e\.g|i\.e|a\.m|p\.m|[a-z])\.$/i;
+const isHindi = lang => (lang || 'hi') === 'hi';
+const splitSentences = (s, lang) => {
+  if (isHindi(lang)) return (s || '').split(/(?<=[।?!…])\s+/).map(x => x.trim()).filter(Boolean);
+  const out = []; let cur = '';
+  for (const p of (s || '').split(/(?:(?<=[।?!….])|(?<=[।?!….]["'”’)]))\s+/)) {
+    cur = cur ? cur + ' ' + p : p;
+    if (/\.["'”’)]?$/.test(p) && SENT_ABBR.test(cur.replace(/["'”’)]+$/, ''))) continue;
+    out.push(cur); cur = '';
+  }
+  if (cur) out.push(cur);
+  return out.map(x => x.trim()).filter(Boolean);
+};
+// Keyword highlighting: whole words (or a whole phrase, word after word), ignoring case and the punctuation around a word.
+// "deal" lights "deal." and "Deal" but never the "a" in another word; "Jafar" also lights "Jafar's".
+const kwNorm = w => String(w).toLocaleLowerCase().replace(/^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu, '').replace(/['’]s$/, '');
+const kwHits = (words, kws) => {
+  const idx = [], nw = []; words.forEach((w, i) => { const n = kwNorm(w); if (n) { idx.push(i); nw.push(n); } });
+  const hot = new Set(), used = [];
+  for (const k of kws) {
+    const t = String(k).split(/\s+/).map(kwNorm).filter(Boolean); if (!t.length) continue; let found = false;
+    for (let i = 0; i + t.length <= nw.length; i++) if (t.every((x, j) => nw[i + j] === x)) { for (let j = 0; j < t.length; j++) hot.add(idx[i + j]); found = true; }
+    if (found) used.push(k);
+  }
+  return { hot, used };
+};
+const TAGLINES = { hi: 'इतिहास — रिकॉर्ड पर', en: 'History — on the record' };
 const NUM_RE = /^([^\d]*)(\d[\d,]*)([^\d]*)$/;
 
 // ---------------------------------------------------------------- art styles ("look")
@@ -2122,7 +2150,9 @@ class Studio {
     for (const cv of [this.out, this.tsCanvas, this.ffCanvas]) { cv.width = this.W; cv.height = this.H; }
     this.gl.setSize(this.W, this.H, false); this.flat.resize(this.W, this.H);
     this.opts.cap = spec.meta.captions ?? this.vertical;
-    this.brand = spec.meta.brand === false ? null : Object.assign({}, BRAND_DEFAULT, typeof spec.meta.brand === 'object' ? spec.meta.brand : {});
+    // the tagline follows the video's language (meta.lang: "hi" default, "en" …); meta.brand {"tagline": …} still overrides it
+    this.brandBase = Object.assign({}, BRAND_DEFAULT, { tagline: isHindi(spec.meta.lang) ? TAGLINES.hi : (TAGLINES[spec.meta.lang] || TAGLINES.en) });
+    this.brand = spec.meta.brand === false ? null : Object.assign({}, this.brandBase, typeof spec.meta.brand === 'object' ? spec.meta.brand : {});
     this.look = spec.meta.look || 'diorama';
     if (!LOOKS.includes(this.look)) { this.warnings.push(`meta.look "${this.look}" is not a known look (${LOOKS.join(' | ')}) → diorama`); this.look = 'diorama'; }
     this.loop = this.vertical && spec.meta.loop !== false;
@@ -2230,7 +2260,7 @@ class Studio {
     const { starts, mainEnd } = this._timing, sc = this.spec.scenes, out = [], calm = this.spec.meta.pace === 'calm', maxc = this.vertical ? (calm ? 34 : 22) : (calm ? 60 : 44);
     sc.forEach((s, i) => {
       const s0 = starts[i], s1 = i + 1 < starts.length ? starts[i + 1] : mainEnd;
-      const capS = splitSentences(s.caption || s.narration), narS = splitSentences(s.narration || s.caption);
+      const lang = this.spec.meta.lang, capS = splitSentences(s.caption || s.narration, lang), narS = splitSentences(s.narration || s.caption, lang);
       const tsent = this.timing?.scenes?.[i]?.sentences;
       let wins;
       if (tsent && tsent.length === narS.length && narS.length === capS.length) wins = capS.map((x, k) => [tsent[k], k + 1 < tsent.length ? tsent[k + 1] : s1 - 0.15]);
@@ -2241,7 +2271,7 @@ class Studio {
         for (const w of words) { cur.push(w); if (cur.join(' ').length > maxc || (/[,—:;]$/.test(w) && (!calm || cur.join(' ').length > maxc * 0.55))) { chunks.push(cur.join(' ')); cur = []; } }
         if (cur.length) chunks.push(cur.join(' '));
         const [a, b] = wins[k], L = chunks.map(c => c.length), T = L.reduce((x, y) => x + y, 0) || 1; let acc = a;
-        chunks.forEach((c, j) => { const d = (b - a) * L[j] / T; out.push({ i, text: c, t0: acc, t1: acc + d, kw: kw.filter(x => c.includes(x)) }); acc += d; });
+        chunks.forEach((c, j) => { const d = (b - a) * L[j] / T, h = kwHits(c.split(/\s+/).filter(Boolean), kw); out.push({ i, text: c, t0: acc, t1: acc + d, kw: h.used, hot: h.hot }); acc += d; });
       });
     });
     return out;
@@ -2259,6 +2289,17 @@ class Studio {
     });
     const h = sc[0]; if (h && ['static', 'wide'].includes(h.camera || 'wide') && !(h.fx || []).length && !(h.shots || []).length) L.push('Scene 1 (hook): add motion — e.g. camera "swoop_down" or fx "flash"');
     if (this.vertical && mainEnd > 62) L.push(`Short is ${mainEnd.toFixed(0)} s — aim for under 60 s`);
+    // caption and narration must have the same number of sentences, or sentence-synced captions fall back to estimates
+    const lang = this.spec.meta.lang;
+    sc.forEach((s, i) => { const c = splitSentences(s.caption || s.narration, lang).length, v = splitSentences(s.narration || s.caption, lang).length;
+      if (c !== v) L.push(`Scene ${i + 1}: caption has ${c} sentence(s) but narration has ${v} — end sentences at the same places in both (${isHindi(lang) ? '। ? ! …' : '. ? ! …'} each end a sentence), or captions lose their sync`); });
+    // a translated video must not keep any Devanagari text (labels, map names, route labels, name cards …)
+    if (!isHindi(lang)) {
+      const bad = [], walk = (o, p) => { if (typeof o === 'string') { if (/[ऀ-ॿ]/.test(o)) bad.push(`${p} "${o.slice(0, 24)}"`); }
+        else if (Array.isArray(o)) o.forEach((v, k) => walk(v, `${p}[${k}]`)); else if (o && typeof o === 'object') for (const k in o) walk(o[k], p ? `${p}.${k}` : k); };
+      walk(this.spec, '');
+      if (bad.length) L.push(`Hindi text left in a "${lang}" video (${bad.length}): ${bad.slice(0, 6).join(', ')}${bad.length > 6 ? ' …' : ''}`);
+    }
     return L;
   }
   // ---------------- drawing helpers
@@ -2301,7 +2342,7 @@ class Studio {
   }
   tape(text, x, y, size, o = {}) {
     // a strip of masking tape with text; returns the strip's width
-    const c = this.ctx2, B = this.brand || BRAND_DEFAULT;
+    const c = this.ctx2, B = this.brand || this.brandBase || BRAND_DEFAULT;
     const font = o.font || TFONT, weight = o.weight || 700, maxW = o.maxW || this.W * 0.86;
     size = this.fitFont(text, size, maxW - size * 0.8, font, weight);
     c.font = `${weight} ${size}px ${font}`;
@@ -2318,14 +2359,15 @@ class Studio {
     c.fillText(text, tx, size * 0.05);
     c.restore(); return w;
   }
-  logo(x, y, size, alpha = 1) { return this.tape((this.brand || BRAND_DEFAULT).name, x, y, size, { icon: 'rewind', angle: -4, alpha, seed: 5 }); }
-  richLine(words, x, y, size, maxW, hiWords, pop) {
-    const c = this.ctx2, B = this.brand || BRAND_DEFAULT; const text = words.join(' ');
+  logo(x, y, size, alpha = 1) { return this.tape((this.brand || this.brandBase || BRAND_DEFAULT).name, x, y, size, { icon: 'rewind', angle: -4, alpha, seed: 5 }); }
+  // hot: Set of word positions in the whole caption chunk to colour red (from kwHits); off: position of this line's first word in it
+  richLine(words, x, y, size, maxW, hot, pop, off = 0) {
+    const c = this.ctx2, B = this.brand || this.brandBase || BRAND_DEFAULT; const text = words.join(' ');
     size = this.fitFont(text, size, maxW); c.font = `800 ${size}px ${FONT}`;
     const sp = c.measureText(' ').width, ws = words.map(w => c.measureText(w).width), total = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
     c.save(); c.translate(x, y); if (pop) c.scale(pop, pop);
     let cx = -total / 2; c.textAlign = 'left'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = Math.max(10, size * 0.18);
-    words.forEach((w, k) => { const hot = hiWords.some(h => w.includes(h) || h.includes(w.replace(/[।?!,…—]/g, ''))); c.strokeStyle = 'rgba(0,0,0,0.92)'; c.strokeText(w, cx, 0); c.fillStyle = hot ? B.hi : '#ffffff'; c.fillText(w, cx, 0); cx += ws[k] + sp; });
+    words.forEach((w, k) => { c.strokeStyle = 'rgba(0,0,0,0.92)'; c.strokeText(w, cx, 0); c.fillStyle = hot && hot.has(off + k) ? B.hi : '#ffffff'; c.fillText(w, cx, 0); cx += ws[k] + sp; });
     c.restore();
   }
   // ---------------- frame
@@ -2477,7 +2519,8 @@ class Studio {
     if (!extra.thumb && cap) {
       const age = t - cap.t0, pop = age < 0.1 ? lerp(1.12, 1, age / 0.1) : 1;
       const cl = this.capLines(cap.text, V2 ? 78 : 58, V2 ? 800 : 1600), cy = V2 ? 1290 : H - 120, lh = (V2 ? 78 : 58) * 1.22;
-      cl.forEach((ln, k) => this.richLine(ln.split(/\s+/), V2 ? 510 : W / 2, cy + (B.overlay === 'card' ? k : k - (cl.length - 1)) * lh, V2 ? 78 : 58, V2 ? 800 : 1600, cap.kw, pop));
+      let off = 0;
+      cl.forEach((ln, k) => { const ws = ln.split(/\s+/).filter(Boolean); this.richLine(ws, V2 ? 510 : W / 2, cy + (B.overlay === 'card' ? k : k - (cl.length - 1)) * lh, V2 ? 78 : 58, V2 ? 800 : 1600, cap.hot, pop, off); off += ws.length; });
     }
     // ---- end card (Shorts → long video)
     const T2 = this.getTiming();
@@ -2521,7 +2564,7 @@ class Studio {
     return m[1] + s + m[3];
   }
   drawCard(cd, lt, dur) {
-    const c = this.ctx2, W = this.W, H = this.H, V2 = this.vertical, BR = this.brand || BRAND_DEFAULT;
+    const c = this.ctx2, W = this.W, H = this.H, V2 = this.vertical, BR = this.brand || this.brandBase || BRAND_DEFAULT;
     const k = easeOut(clamp((lt - 0.1) / 0.9)), a = clamp(lt / 0.15), count = cd.count !== false;
     if (Array.isArray(cd.vs) && cd.vs.length === 2) {
       const labels = cd.vs_labels || [];
@@ -2548,7 +2591,7 @@ class Studio {
     if (cd.sub) { c.save(); c.globalAlpha = clamp((lt - 0.4) / 0.2); this.tape(cd.sub, W / 2, H * (V2 ? 0.46 : 0.44) + (V2 ? 190 : 165), V2 ? 64 : 58, { angle: -2, maxW: W * 0.9, seed: 51 }); c.restore(); }
   }
   drawEndScreen(lt) {
-    const c = this.ctx2, W = this.W, H = this.H, BR = this.brand || BRAND_DEFAULT;
+    const c = this.ctx2, W = this.W, H = this.H, BR = this.brand || this.brandBase || BRAND_DEFAULT;
     c.fillStyle = BR.ink; c.fillRect(0, 0, W, H);
     c.save(); c.globalAlpha = 0.07; c.fillStyle = c.createPattern(this.grain, 'repeat'); c.fillRect(0, 0, W, H); c.restore();
     const a = clamp(lt / 0.4); c.save(); c.globalAlpha = a; this.logo(W / 2, 170, 64); c.restore();
@@ -2689,7 +2732,8 @@ function mergeSpec(parts) {
 const readText = f => f.text();
 const readImg = f => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(f); });
 async function loadFiles(files) {
-  files = [...files]; const base = f => (f.webkitRelativePath || f.name).split('/').pop();
+  files = [...files].filter(f => !/(^|\/)_check\//.test(f.webkitRelativePath || ''));  // render.py --check output is not part of the video
+  const base = f => (f.webkitRelativePath || f.name).split('/').pop();
   const jsons = files.filter(f => /\.json$/i.test(f.name));
   const timingF = jsons.find(f => /timing/i.test(base(f)));
   const specFs = jsons.filter(f => f !== timingF);
@@ -2824,7 +2868,8 @@ window.studioLoad = async (o) => {
   for (const [k, v] of Object.entries(o.images || {})) { await new Promise(res => { const i = new Image(); i.onload = () => { studio.images[k] = i; res(); }; i.onerror = res; i.src = v; }); }
   for (const [k, v] of Object.entries(o.sfx || {})) studio.sfxOverrides[k] = v;
   studio.timing = o.timing || null; studio.narrDur = o.narrDur || 0; applySpec(o.spec); if (o.captions !== undefined) studio.opts.cap = o.captions; studio.retime();
-  return { duration: studio.getTiming().end, W: studio.W, H: studio.H, warnings: studio.warnings };
+  const T = studio.getTiming();
+  return { duration: T.end, mainEnd: T.mainEnd, starts: T.starts, W: studio.W, H: studio.H, warnings: studio.warnings, lints: studio.lints };
 };
 window.studioFrame = (t, q = 0.92) => { studio.renderFrame(t, { noPrefetch: false }); return $('out').toDataURL('image/jpeg', q); };
 window.studioSfxWav = async () => { studio.retime(); return await studio.sfxWavBase64(); };

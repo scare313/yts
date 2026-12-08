@@ -63,6 +63,35 @@ def load_spec(folder):
     return spec
 
 
+# ------------------------------------------------------------------ sentences (same rules as splitSentences() in studio_engine.html)
+SENT_ABBR = re.compile(r"(?:^|[\s(])(?:mr|mrs|ms|dr|st|sr|jr|lt|col|gen|capt|maj|sgt|rev|gov|prof|mt|vs|c|ca|approx|e\.g|i\.e|a\.m|p\.m|[a-z])\.$", re.I)
+_SPLIT_HI = re.compile(r"(?<=[।?!…])\s+")
+_SPLIT_OTHER = re.compile(r"(?:(?<=[।?!….])|(?<=[।?!….][\"'”’)]))\s+")
+
+
+def is_hindi(lang):
+    return (lang or "hi") == "hi"
+
+
+def sentence_spans(text, lang="hi"):
+    """(start, end) of every sentence in text. Hindi ends sentences at । ? ! …; other languages also at "."
+    (not after a title, an initial or "c.": Mr. Clive, J. Nehru, c. 1757)."""
+    hi, spans, start = is_hindi(lang), [], 0
+    for m in (_SPLIT_HI if hi else _SPLIT_OTHER).finditer(text):
+        piece = text[start:m.start()]
+        if not hi and re.search(r"\.[\"'”’)]?$", piece) and SENT_ABBR.search(re.sub(r"[\"'”’)]+$", "", piece)):
+            continue
+        spans.append((start, m.start()))
+        start = m.end()
+    spans.append((start, len(text)))
+    return [(a, b) for a, b in spans if text[a:b].strip()]
+
+
+def split_sentences(text, lang="hi"):
+    text = text or ""
+    return [text[a:b].strip() for a, b in sentence_spans(text, lang)]
+
+
 # ------------------------------------------------------------------ helpers
 def have(cmd):
     return shutil.which(cmd) is not None
@@ -149,7 +178,7 @@ def main():
     ap.add_argument("--sample-rate", type=int, default=44100, help="Sarvam sample rate (44100 default)")
     ap.add_argument("--gap", type=float, default=0.3, help="Sarvam: seconds of silence between scenes")
     ap.add_argument("--dict-id", help="Sarvam pronunciation dictionary ID (fix names like सिराजुद्दौला)")
-    ap.add_argument("--lang", default="hi-IN", help="Sarvam language code (hi-IN default)")
+    ap.add_argument("--lang", help="Sarvam language code (default from the scene file's meta.lang: hi → hi-IN, en → en-IN)")
     ap.add_argument("--audition", nargs="?", const="all", help="Sarvam: make one sample per voice (all, male, female, or a comma list)")
     ap.add_argument("--audition-text", help="text for --audition (default: the first scene's narration)")
     ap.add_argument("--stability", type=float, default=0.45)
@@ -169,6 +198,9 @@ def main():
     folder = os.path.abspath(a.folder)
     spec = load_spec(folder)
     scenes = spec["scenes"]
+    lang = spec.get("meta", {}).get("lang") or "hi"
+    if not a.lang:
+        a.lang = lang if "-" in lang else f"{lang}-IN"
     texts = [(s.get("narration") or s.get("caption") or "").strip() for s in scenes]
     empty = [i + 1 for i, t in enumerate(texts) if not t]
     if empty:
@@ -240,10 +272,9 @@ def main():
         exact = len(chars) == len(text)
         for i, pos in zip(idxs, positions):
             if exact:
-                sents, sp = [], 0
-                for snt in re.split(r"(?<=[।?!…])\s+", texts[i].strip()):
-                    if not snt.strip(): continue
-                    q = pos + texts[i].find(snt, sp); sp = texts[i].find(snt, sp) + len(snt)
+                sents = []
+                for s0, _ in sentence_spans(texts[i], lang):
+                    q = pos + s0
                     sents.append(round(offset + max(0.0, starts[min(q, len(starts) - 1)] - 0.08), 3))
                 scene_sent[i] = sents
                 q = pos
@@ -275,7 +306,7 @@ def main():
             for c in chunk_files:
                 o.write(open(c, "rb").read())
     total_dur = probe_duration(out_mp3) or offset
-    write_outputs(folder, scenes, texts, scene_start, total_dur, "mock" if a.mock else "elevenlabs", a.model, a.voice, scene_sent)
+    write_outputs(folder, scenes, texts, scene_start, total_dur, "mock" if a.mock else "elevenlabs", a.model, a.voice, scene_sent, lang)
 
 
 def remove_old_audio(folder, keep):
@@ -284,7 +315,7 @@ def remove_old_audio(folder, keep):
             os.remove(os.path.join(folder, f))
 
 
-def write_outputs(folder, scenes, texts, scene_start, total_dur, source, model, voice, sentences=None):
+def write_outputs(folder, scenes, texts, scene_start, total_dur, source, model, voice, sentences=None, lang="hi"):
     timing = {"duration": round(total_dur, 3), "source": source, "model": model, "voice": voice,
               "scenes": [{"id": s.get("id", i + 1), "start": round(t, 3)} for i, (s, t) in enumerate(zip(scenes, scene_start))]}
     for i, sc in enumerate(timing["scenes"]):
@@ -301,7 +332,7 @@ def write_outputs(folder, scenes, texts, scene_start, total_dur, source, model, 
             last = c
     if chap:
         if chap[0][0] > 0.5:
-            chap.insert(0, (0.0, "शुरुआत"))
+            chap.insert(0, (0.0, "शुरुआत" if is_hindi(lang) else "Intro"))
         else:
             chap[0] = (0.0, chap[0][1])
         open(os.path.join(folder, "chapters.txt"), "w", encoding="utf-8").write("\n".join(f"{fmt_ts(t)} {c}" for t, c in chap) + "\n")
