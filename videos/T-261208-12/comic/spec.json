@@ -1,0 +1,544 @@
+{
+ "sheets": {},
+ "map": "india",
+ "text": {
+  "sea": {
+   "en": "ARABIAN SEA",
+   "hi": "अरब सागर"
+  }
+ },
+ "title": {
+  "en": {
+   "main": "THE SECRET CAPITAL MOVE",
+   "sub": "DELHI · 12 DECEMBER 1911"
+  },
+  "hi": {
+   "main": "गुप्त राजधानी",
+   "sub": "दिल्ली · 12 दिसंबर 1911"
+  }
+ },
+ "new_puppets": {
+  "king": {
+   "sheet": "king",
+   "prompt": "Character design sheet for a paper puppet (cut-out paper doll) that will be animated with code. A monarch personifying a crown, in a white-and-gold coronation uniform with a red-and-ermine robe over the shoulders (the robe attached to the torso piece), medals on the chest, a neat short beard. Our own original cartoon design, not a portrait of any real person: oversized round head, simple dot eyes, bold expressive eyebrows, tiny body. Match the attached reference sheet exactly in style (flat-coloured paper cut-out pieces with slightly rough hand-cut edges, subtle paper texture, brass split-pin rivets at every joint, same oversized round head and tiny body proportions, same layout with clear gaps) on a pure flat chroma-green background (#00B140). Pieces, every one separated with clear gaps: four head variants in a row at the top (calm, shouting angry, smug, worried and tired), then below: torso, left upper arm, left forearm with hand, right upper arm, right forearm with hand, left leg with boot, right leg with boot, a jewelled gold crown as its own piece, a folded plain cream letter (no writing) as its own piece, a pen as its own piece. A small brass split-pin dot marks each joint position on each piece (a rivet at the chin of every head). No text, no labels, no cast shadows on the green background, nothing overlapping."
+  },
+  "viceroy": {
+   "sheet": "viceroy",
+   "prompt": "Character design sheet for a paper puppet (cut-out paper doll) that will be animated with code. A senior colonial official of 1911 in a dark court uniform with gold braid, a sash across the chest and a plumed cocked hat, grey whiskers. Our own original cartoon design, not a portrait of any real person: oversized round head, simple dot eyes, bold expressive eyebrows, tiny body. Match the attached reference sheet exactly in style (flat-coloured paper cut-out pieces with slightly rough hand-cut edges, subtle paper texture, brass split-pin rivets at every joint, same oversized round head and tiny body proportions, same layout with clear gaps) on a pure flat chroma-green background (#00B140). Pieces, every one separated with clear gaps: four head variants in a row at the top (calm, shouting angry, smug, worried and tired), then below: torso, left upper arm, left forearm with hand, right upper arm, right forearm with hand, left leg with boot, right leg with boot, the plumed cocked hat as its own piece, a folded plain cream letter (no writing) as its own piece, a pen as its own piece. A small brass split-pin dot marks each joint position on each piece (a rivet at the chin of every head). No text, no labels, no cast shadows on the green background, nothing overlapping."
+  }
+ },
+ "scenes": [
+  {
+   "panel": "stage",
+   "slot": "A0",
+   "params": {
+    "bg": {
+     "type": "hall"
+    },
+    "cues": {
+     "ev": [
+      {
+       "s": 0.3,
+       "type": "slide"
+      },
+      {
+       "f": 0.45,
+       "type": "land"
+      }
+     ],
+     "sh": [
+      {
+       "f": 0.45,
+       "amp": 9
+      }
+     ]
+    },
+    "items": [
+     {
+      "type": "tag",
+      "x": 40,
+      "y": 36,
+      "text": "1911",
+      "sub": {
+       "en": "12 DECEMBER",
+       "hi": "12 दिसंबर"
+      }
+     },
+     {
+      "type": "label",
+      "x": 800,
+      "y": 90,
+      "text": {
+       "en": "DELHI DURBAR",
+       "hi": "दिल्ली दरबार"
+      },
+      "size": 52,
+      "align": "center",
+      "color": "#5A1F1B"
+     },
+     {
+      "type": "crowd",
+      "keys": [
+       "viceroy"
+      ],
+      "n": 14,
+      "cols": 7,
+      "x": 800,
+      "y": 700,
+      "s": 0.13,
+      "dx": 190,
+      "dy": 60,
+      "seed": 4,
+      "f": 0.0
+     },
+     {
+      "type": "throne",
+      "x": 800,
+      "y": 560,
+      "s": 0.95,
+      "in": "pop",
+      "f": 0.05
+     },
+     {
+      "type": "puppet",
+      "key": "king",
+      "x": 800,
+      "y": 610,
+      "s": 0.27,
+      "head": 0,
+      "idle": true,
+      "f": 0.2,
+      "in": "rise",
+      "pose": {
+       "shA": 6,
+       "shB": 6
+      }
+     }
+    ]
+   },
+   "text": {}
+  },
+  {
+   "panel": "stage",
+   "slot": "B0",
+   "params": {
+    "bg": {
+     "type": "dark"
+    },
+    "cues": {
+     "ev": [
+      {
+       "s": 0.4,
+       "type": "pin"
+      }
+     ]
+    },
+    "items": [
+     {
+      "type": "label",
+      "x": 350,
+      "y": 100,
+      "text": {
+       "en": "THE NEW CROWN",
+       "hi": "नया ताज"
+      },
+      "size": 40,
+      "align": "center",
+      "color": "#D9C9A0"
+     },
+     {
+      "type": "crown",
+      "x": 350,
+      "y": 400,
+      "s": 1.5,
+      "in": "pop",
+      "f": 0.02
+     },
+     {
+      "type": "label",
+      "x": 350,
+      "y": 690,
+      "text": {
+       "en": "6,000+ DIAMONDS",
+       "hi": "6,000 से ज़्यादा हीरे"
+      },
+      "size": 40,
+      "align": "center",
+      "color": "#F6EBA8",
+      "f": 0.35,
+      "in": "fade"
+     }
+    ]
+   },
+   "text": {}
+  },
+  {
+   "panel": "stage",
+   "slot": "A1",
+   "params": {
+    "bg": {
+     "type": "hall",
+     "color": "#DCC892"
+    },
+    "cues": {
+     "ev": [
+      {
+       "f": 0.55,
+       "type": "land"
+      }
+     ]
+    },
+    "items": [
+     {
+      "type": "crowd",
+      "keys": [
+       "viceroy"
+      ],
+      "n": 18,
+      "cols": 6,
+      "x": 800,
+      "y": 380,
+      "s": 0.19,
+      "dx": 230,
+      "dy": 130,
+      "seed": 9
+     },
+     {
+      "type": "label",
+      "x": 800,
+      "y": 120,
+      "text": {
+       "en": "MOST OF THEM DON'T KNOW",
+       "hi": "ज़्यादातर को नहीं पता"
+      },
+      "size": 54,
+      "align": "center",
+      "color": "#5A1F1B",
+      "f": 0.45,
+      "in": "pop"
+     }
+    ]
+   },
+   "text": {}
+  },
+  {
+   "panel": "stage",
+   "slot": "A2",
+   "params": {
+    "bg": {
+     "type": "map"
+    },
+    "focus": {
+     "lat": 25.5,
+     "lon": 82,
+     "span": 28
+    },
+    "cues": {
+     "ev": [
+      {
+       "f": 0.25,
+       "type": "slide"
+      },
+      {
+       "f": 0.68,
+       "type": "pin"
+      }
+     ],
+     "sh": [
+      {
+       "f": 0.68,
+       "amp": 12
+      }
+     ]
+    },
+    "items": [
+     {
+      "type": "tag",
+      "x": 40,
+      "y": 36,
+      "text": "1911",
+      "sub": {
+       "en": "THE CAPITAL MOVES",
+       "hi": "राजधानी बदली"
+      }
+     },
+     {
+      "type": "pin",
+      "from": [
+       22.57,
+       88.36
+      ],
+      "to": [
+       28.61,
+       77.2
+      ],
+      "travel": {
+       "a": 0.2,
+       "b": 0.68
+      },
+      "route": true
+     }
+    ]
+   },
+   "text": {}
+  },
+  {
+   "panel": "stage",
+   "slot": "B2",
+   "params": {
+    "bg": {
+     "type": "dark"
+    },
+    "cues": {
+     "ev": [
+      {
+       "s": 0.5,
+       "type": "slide"
+      },
+      {
+       "f": 0.3,
+       "type": "land"
+      }
+     ]
+    },
+    "items": [
+     {
+      "type": "label",
+      "x": 350,
+      "y": 100,
+      "text": {
+       "en": "AUGUST 1911",
+       "hi": "अगस्त 1911"
+      },
+      "size": 40,
+      "align": "center",
+      "color": "#D9C9A0"
+     },
+     {
+      "type": "prop",
+      "key": "viceroy",
+      "prop": "slip",
+      "x": 350,
+      "y": 400,
+      "s": 1.1,
+      "rot": -3,
+      "shadow": 26,
+      "in": "drop",
+      "f": 0.02
+     },
+     {
+      "type": "label",
+      "x": 300,
+      "y": 655,
+      "text": {
+       "en": "A SECRET LETTER",
+       "hi": "एक गुप्त चिट्ठी"
+      },
+      "size": 34,
+      "align": "center",
+      "color": "#F6EBA8",
+      "f": 0.4,
+      "in": "fade"
+     },
+     {
+      "type": "puppet",
+      "key": "viceroy",
+      "x": 585,
+      "y": 790,
+      "s": 0.2,
+      "flip": true,
+      "head": 2,
+      "f": 0.5,
+      "in": "pop"
+     }
+    ]
+   },
+   "text": {}
+  },
+  {
+   "panel": "stage",
+   "slot": "B3",
+   "params": {
+    "bg": {
+     "type": "color",
+     "color": "#F1E8D2"
+    },
+    "cues": {
+     "ev": [
+      {
+       "s": 0.6,
+       "type": "pen"
+      }
+     ]
+    },
+    "items": [
+     {
+      "type": "label",
+      "x": 350,
+      "y": 90,
+      "text": {
+       "en": "THE KING'S DIARY",
+       "hi": "राजा की डायरी"
+      },
+      "size": 40,
+      "align": "center"
+     },
+     {
+      "type": "slipcard",
+      "x": 70,
+      "y": 140,
+      "w": 560,
+      "h": 330,
+      "rot": -2,
+      "s": 0.5,
+      "lines": [
+       {
+        "en": "Rather tired,",
+        "hi": "थक गया था,"
+       },
+       {
+        "en": "three and a half hours",
+        "hi": "साढ़े तीन घंटे"
+       },
+       {
+        "en": "in the crown.",
+        "hi": "ताज पहने।"
+       }
+      ]
+     },
+     {
+      "type": "puppet",
+      "key": "king",
+      "x": 350,
+      "y": 860,
+      "s": 0.27,
+      "head": 0,
+      "headAt": [
+       [
+        0.45,
+        3
+       ]
+      ],
+      "idle": true,
+      "pose": {
+       "shA": 4,
+       "shB": 4
+      }
+     }
+    ]
+   },
+   "text": {}
+  }
+ ],
+ "music": {
+  "bpm": 80,
+  "layers": [
+   {
+    "k": "wind",
+    "scenes": [
+     0,
+     5
+    ]
+   },
+   {
+    "k": "drone",
+    "scenes": [
+     0,
+     1
+    ],
+    "notes": [
+     "D2",
+     "A2"
+    ],
+    "g": 0.5
+   },
+   {
+    "k": "pluck",
+    "scene": 1,
+    "at": 0.6,
+    "note": "A4",
+    "g": 0.5
+   },
+   {
+    "k": "arp",
+    "scenes": [
+     2,
+     3
+    ],
+    "chords": [
+     [
+      "D3",
+      "F3",
+      "A3",
+      "F4"
+     ],
+     [
+      "Bb3",
+      "F3",
+      "D4",
+      "F3"
+     ]
+    ],
+    "g": 0.5
+   },
+   {
+    "k": "tabla",
+    "scenes": [
+     2,
+     3
+    ],
+    "from": 0.3,
+    "every": 2,
+    "g": 0.7
+   },
+   {
+    "k": "drone",
+    "scenes": [
+     4,
+     4
+    ],
+    "notes": [
+     "D2",
+     "A2"
+    ],
+    "g": 0.6
+   },
+   {
+    "k": "silence",
+    "scene": 4,
+    "from": 0.55,
+    "to": 0.7
+   },
+   {
+    "k": "melody",
+    "scenes": [
+     5,
+     5
+    ],
+    "phrase": [
+     [
+      0.4,
+      "D4",
+      1.2
+     ],
+     [
+      1.8,
+      "F4",
+      0.8
+     ],
+     [
+      2.8,
+      "E4",
+      0.8
+     ],
+     [
+      3.8,
+      "D4",
+      3.0
+     ]
+    ],
+    "g": 0.7
+   }
+  ]
+ }
+}

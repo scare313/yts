@@ -1,0 +1,473 @@
+{
+ "meta": {
+  "id": "T-261208-12-en",
+  "title": "Delhi Durbar 1911: The Secret Capital Move",
+  "format": "short",
+  "lang": "en",
+  "channel": "Time Taped",
+  "captions": true,
+  "look": "diorama",
+  "pace": "calm",
+  "loop": false
+ },
+ "characters": {
+  "king": {
+   "type": "king",
+   "skin": "european",
+   "hat": "crown",
+   "coat": "#8b1a2b",
+   "robe": true,
+   "sash": "#d4a017",
+   "beard": "#6b4a2b",
+   "hair": "#6b4a2b",
+   "label": "King George V"
+  },
+  "vic": {
+   "type": "british_official",
+   "coat": "#1f2a44",
+   "label": "Viceroy"
+  },
+  "off": {
+   "type": "british_official",
+   "coat": "#3a3a3a",
+   "label": "British official"
+  },
+  "p1": {
+   "type": "noble",
+   "turban": "#d4a017",
+   "coat": "#f3e6c8",
+   "sash": "#b22222",
+   "label": "Maharaja"
+  },
+  "p2": {
+   "type": "noble",
+   "turban": "#2e7d4f",
+   "coat": "#7a3b8f",
+   "label": "Nawab"
+  }
+ },
+ "thumbnail": {
+  "scene": 1,
+  "text": "Capital Moved in Secret",
+  "sub": "Delhi Durbar, 1911",
+  "year": 1911,
+  "at": 0.6
+ },
+ "missing_assets": [
+  "Durbar amphitheatre and domed royal pavilion at Coronation Park → palace setting with a throne prop and Union flags"
+ ],
+ "scenes": [
+  {
+   "id": 1,
+   "narration": "December twelfth, nineteen eleven. At the Delhi Durbar, King George the Fifth sits on a throne in his full coronation robes.",
+   "caption": "December 12th, 1911. At the Delhi Durbar, King George the Fifth sits on a throne in his full coronation robes.",
+   "keyword": "Delhi Durbar",
+   "title": "Delhi Durbar 1911",
+   "title_style": "red",
+   "year": 1911,
+   "name_card": {
+    "name": "King George V",
+    "role": "King of Britain"
+   },
+   "setting": "court",
+   "time": "day",
+   "camera": "static",
+   "focus": "king",
+   "zoom": 0.7,
+   "shots": [
+    {
+     "at": 0,
+     "camera": "static",
+     "focus": "king",
+     "zoom": 0.7
+    },
+    {
+     "at": 0.55,
+     "camera": "static",
+     "focus": "king",
+     "zoom": 0.5
+    }
+   ],
+   "elements": [
+    {
+     "type": "prop",
+     "name": "throne",
+     "pos": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "character",
+     "character": "king",
+     "id": "king",
+     "pos": [
+      0,
+      1
+     ],
+     "action": "sit",
+     "face": "camera"
+    },
+    {
+     "type": "flag",
+     "style": "union",
+     "pos": [
+      -3,
+      -1
+     ]
+    },
+    {
+     "type": "flag",
+     "style": "union",
+     "pos": [
+      3,
+      -1
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "narration": "His new crown, made just for this day, holds more than six thousand diamonds, and before him sit princes, officials and soldiers.",
+   "caption": "His new crown, made just for this day, holds more than 6,000 diamonds, and before him sit princes, officials and soldiers.",
+   "keyword": "6,000",
+   "setting": "palace",
+   "time": "golden",
+   "camera": "static",
+   "focus": "king",
+   "zoom": 0.55,
+   "shots": [
+    {
+     "at": 0,
+     "camera": "static",
+     "focus": "king",
+     "zoom": 0.55
+    },
+    {
+     "at": 0.5,
+     "camera": "wide",
+     "focus": "center",
+     "zoom": 0.85
+    }
+   ],
+   "sfx": [
+    {
+     "name": "impact",
+     "at": 0.45,
+     "gain": 0.5
+    }
+   ],
+   "labels": true,
+   "elements": [
+    {
+     "type": "prop",
+     "name": "throne",
+     "pos": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "character",
+     "character": "king",
+     "id": "king",
+     "pos": [
+      0,
+      1
+     ],
+     "action": "sit",
+     "face": "camera"
+    },
+    {
+     "type": "character",
+     "character": "p1",
+     "pos": [
+      -4,
+      4
+     ],
+     "action": "bow",
+     "face": "king"
+    },
+    {
+     "type": "character",
+     "character": "p2",
+     "pos": [
+      -1.5,
+      4.5
+     ],
+     "action": "stand",
+     "face": "king"
+    },
+    {
+     "type": "character",
+     "character": "off",
+     "pos": [
+      3,
+      4
+     ],
+     "action": "stand",
+     "face": "king"
+    },
+    {
+     "type": "army",
+     "faction": "sepoy",
+     "size": "tiny",
+     "pos": [
+      6,
+      -1
+     ],
+     "motion": "still",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "narration": "Most of them don't know that before the ceremony ends, the King himself will announce something.",
+   "caption": "Most of them don't know that before the ceremony ends, the King himself will announce something.",
+   "keyword": "announce",
+   "setting": "field",
+   "time": "day",
+   "camera": "static",
+   "focus": "center",
+   "zoom": 0.6,
+   "shots": "none",
+   "ambience": "crowd",
+   "elements": [
+    {
+     "type": "character",
+     "character": "p1",
+     "id": "a",
+     "pos": [
+      -1.6,
+      4.5
+     ],
+     "action": "talk",
+     "face": "camera"
+    },
+    {
+     "type": "character",
+     "character": "p2",
+     "id": "b",
+     "pos": [
+      1.6,
+      4.5
+     ],
+     "action": "think",
+     "face": "camera"
+    },
+    {
+     "type": "crowd",
+     "size": "medium",
+     "pos": [
+      0,
+      -5
+     ],
+     "colors": [
+      "#f3e6c8",
+      "#d4a017",
+      "#2e7d4f",
+      "#7a3b8f"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "narration": "The seat of India's government, he says, will move from Calcutta to the ancient capital, Delhi.",
+   "caption": "The seat of India's government, he says, will move from Calcutta to the ancient capital, Delhi.",
+   "keyword": "ancient capital, Delhi",
+   "title": "Calcutta to Delhi",
+   "title_style": "red",
+   "setting": "court",
+   "time": "day",
+   "camera": "push_in",
+   "focus": "k",
+   "zoom": 0.65,
+   "shots": "none",
+   "ambience": "none",
+   "sfx": [
+    {
+     "name": "drum",
+     "at": 0.15,
+     "gain": 0.5
+    }
+   ],
+   "freeze": {
+    "at": 0.5,
+    "for": 1.0,
+    "label": "Capital moves to Delhi",
+    "target": "k"
+   },
+   "elements": [
+    {
+     "type": "prop",
+     "name": "throne",
+     "pos": "back"
+    },
+    {
+     "type": "character",
+     "character": "king",
+     "id": "k",
+     "pos": [
+      0,
+      1
+     ],
+     "action": "gesture",
+     "face": "camera"
+    },
+    {
+     "type": "flag",
+     "style": "union",
+     "pos": [
+      -3,
+      -2
+     ]
+    },
+    {
+     "type": "flag",
+     "style": "union",
+     "pos": [
+      3,
+      -2
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "narration": "The decision was made months earlier in a letter from the Viceroy, Britain's top man in India, and only a handful of officials knew.",
+   "caption": "The decision was made months earlier in a letter from the Viceroy, Britain's top man in India, and only a handful of officials knew.",
+   "keyword": [
+    "letter",
+    "a handful of officials"
+   ],
+   "title": "The secret letter",
+   "setting": "fort",
+   "time": "golden",
+   "camera": "static",
+   "focus": "vic",
+   "zoom": 0.75,
+   "shots": [
+    {
+     "at": 0,
+     "camera": "static",
+     "focus": "vic",
+     "zoom": 0.75
+    },
+    {
+     "at": 0.55,
+     "camera": "static",
+     "focus": "vic",
+     "zoom": 0.55
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tape",
+     "at": 0.3,
+     "gain": 0.5
+    }
+   ],
+   "elements": [
+    {
+     "type": "prop",
+     "name": "table",
+     "pos": [
+      0.5,
+      4.5
+     ]
+    },
+    {
+     "type": "prop",
+     "name": "letter",
+     "pos": [
+      0.5,
+      4.5
+     ]
+    },
+    {
+     "type": "character",
+     "character": "vic",
+     "id": "vic",
+     "pos": [
+      -1.2,
+      3
+     ],
+     "action": "hold_letter",
+     "face": "camera"
+    },
+    {
+     "type": "character",
+     "character": "off",
+     "pos": [
+      2.2,
+      3
+     ],
+     "action": "nod",
+     "face": "vic"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "narration": "Later, the King wrote in his diary that he was rather tired, after three and a half hours in the crown.",
+   "caption": "Later, the King wrote in his diary that he was rather tired, after 3½ hours in the crown.",
+   "keyword": "3½ hours",
+   "title": "The crown's weight",
+   "look": "shadowplay",
+   "setting": "tent",
+   "time": "night",
+   "camera": "static",
+   "focus": "king",
+   "zoom": 0.7,
+   "shots": "none",
+   "ambience": "night",
+   "elements": [
+    {
+     "type": "prop",
+     "name": "table",
+     "pos": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "type": "prop",
+     "name": "crown",
+     "pos": [
+      0.8,
+      0.5
+     ]
+    },
+    {
+     "type": "prop",
+     "name": "book",
+     "pos": [
+      -0.8,
+      0.5
+     ]
+    },
+    {
+     "type": "prop",
+     "name": "candle",
+     "pos": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "type": "character",
+     "character": "king",
+     "id": "king",
+     "pos": [
+      0,
+      2
+     ],
+     "action": "read",
+     "face": "camera"
+    }
+   ]
+  }
+ ]
+}

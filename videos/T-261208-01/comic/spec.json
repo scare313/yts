@@ -1,0 +1,361 @@
+{
+ "sheets": {
+  "pt": 14,
+  "in": 13,
+  "fam": 22
+ },
+ "map": "goa",
+ "text": {
+  "Panaji": {
+   "en": "Panaji",
+   "hi": "पणजी"
+  },
+  "Mormugao": {
+   "en": "Mormugao",
+   "hi": "मोरमुगाओ"
+  },
+  "sea": {
+   "en": "ARABIAN SEA",
+   "hi": "अरब सागर"
+  }
+ },
+ "title": {
+  "en": {
+   "main": "VICTORIOUS OR DEAD",
+   "sub": "GOA · 14–19 DECEMBER 1961"
+  },
+  "hi": {
+   "main": "जीत या मौत",
+   "sub": "गोवा · 14–19 दिसंबर 1961"
+  }
+ },
+ "scenes": [
+  {
+   "panel": "map_desk",
+   "slot": "A0",
+   "params": {
+    "puppet": "gov",
+    "rise": 0.33,
+    "worry": 0.6
+   },
+   "text": {
+    "year": "1961",
+    "sub": {
+     "en": "14 DECEMBER",
+     "hi": "14 दिसंबर"
+    },
+    "desk": {
+     "en": "LISBON → GOA",
+     "hi": "लिस्बन → गोवा"
+    }
+   }
+  },
+  {
+   "panel": "hand_slip",
+   "slot": "B0",
+   "params": {
+    "puppet": "gov",
+    "burst": 0.88
+   },
+   "text": {
+    "place": {
+     "en": "LISBOA",
+     "hi": "लिस्बन"
+    },
+    "date": {
+     "en": "14 · XII · 1961",
+     "hi": "14 · दिसंबर · 1961"
+    }
+   }
+  },
+  {
+   "panel": "map_patch",
+   "slot": "A1",
+   "params": {
+    "general": "gen",
+    "flag": "tricolour",
+    "patchColor": "#E0903C"
+   },
+   "text": {
+    "year": "451",
+    "sub": {
+     "en": "YEARS · 1510–1961",
+     "hi": "साल · 1510–1961"
+    },
+    "label": {
+     "en": "GOA",
+     "hi": "गोवा"
+    }
+   }
+  },
+  {
+   "panel": "quay_ship",
+   "slot": "B1",
+   "params": {
+    "puppet": "gov",
+    "wife": "wife",
+    "girl": "girl"
+   },
+   "text": {
+    "quay": {
+     "en": "QUAY",
+     "hi": "घाट"
+    }
+   }
+  },
+  {
+   "panel": "choice",
+   "slot": "A2",
+   "params": {
+    "puppet": "gov",
+    "flag": "tricolour"
+   }
+  },
+  {
+   "panel": "sign_stamp",
+   "slot": "B2",
+   "params": {
+    "puppet": "gov"
+   },
+   "text": {
+    "header": {
+     "en": "19 DECEMBER · EVENING",
+     "hi": "19 दिसंबर · शाम"
+    },
+    "year": "1961",
+    "doc": {
+     "en": "SURRENDER",
+     "hi": "आत्मसमर्पण"
+    },
+    "stamp": {
+     "en": "COURT-MARTIAL",
+     "hi": "कोर्ट-मार्शल"
+    }
+   }
+  },
+  {
+   "panel": "map_pin_title",
+   "slot": "A3",
+   "params": {
+    "pin": 0.8,
+    "title": 2.1,
+    "pinAt": [
+     15.5,
+     73.83
+    ],
+    "ghost": true,
+    "scraps": true,
+    "pinFlag": "tricolour"
+   }
+  }
+ ],
+ "music": {
+  "bpm": 96,
+  "layers": [
+   {
+    "k": "wind",
+    "scenes": [
+     0,
+     6
+    ]
+   },
+   {
+    "k": "clock",
+    "scenes": [
+     0,
+     0
+    ]
+   },
+   {
+    "k": "pluck",
+    "scene": 0,
+    "at": 1.3,
+    "note": "D4",
+    "g": 0.55
+   },
+   {
+    "k": "drone",
+    "scenes": [
+     1,
+     1
+    ],
+    "notes": [
+     "D2",
+     "A2"
+    ],
+    "g": 0.55,
+    "lead": 0.3
+   },
+   {
+    "k": "arp",
+    "scenes": [
+     2,
+     3
+    ],
+    "chords": [
+     [
+      "D3",
+      "F3",
+      "A3",
+      "F4"
+     ],
+     [
+      "C4",
+      "G3",
+      "D4",
+      "G3"
+     ]
+    ],
+    "g": 0.5,
+    "lead": 0.1
+   },
+   {
+    "k": "drone",
+    "scenes": [
+     2,
+     3
+    ],
+    "notes": [
+     "D2"
+    ],
+    "g": 0.4
+   },
+   {
+    "k": "tabla",
+    "scenes": [
+     2,
+     3
+    ],
+    "from": 0.45,
+    "every": 2,
+    "g": 0.8
+   },
+   {
+    "k": "drone",
+    "scenes": [
+     4,
+     4
+    ],
+    "notes": [
+     "D2",
+     "A2"
+    ],
+    "g": 0.8
+   },
+   {
+    "k": "timp",
+    "scenes": [
+     4,
+     4
+    ],
+    "every": 2,
+    "until": 0.62,
+    "g": 0.7
+   },
+   {
+    "k": "silence",
+    "scene": 4,
+    "from": 0.62,
+    "to": 0.72
+   },
+   {
+    "k": "drone",
+    "scene": 4,
+    "scenes": [
+     4,
+     4
+    ],
+    "notes": [
+     "Eb2",
+     "A2"
+    ],
+    "from": 0.72,
+    "g": 0.6
+   },
+   {
+    "k": "melody",
+    "scenes": [
+     5,
+     6
+    ],
+    "phrase": [
+     [
+      0.3,
+      "D4",
+      1.2
+     ],
+     [
+      1.6,
+      "F4",
+      0.6
+     ],
+     [
+      2.2,
+      "E4",
+      0.6
+     ],
+     [
+      2.9,
+      "D4",
+      1.2
+     ],
+     [
+      4.5,
+      "A4",
+      1.0
+     ],
+     [
+      5.6,
+      "G4",
+      0.6
+     ],
+     [
+      6.3,
+      "F4",
+      0.6
+     ],
+     [
+      7.0,
+      "E4",
+      0.8
+     ],
+     [
+      7.9,
+      "D4",
+      4.0
+     ]
+    ],
+    "g": 0.8
+   },
+   {
+    "k": "drone",
+    "scenes": [
+     5,
+     6
+    ],
+    "notes": [
+     "D2",
+     "A2",
+     "F3"
+    ],
+    "g": 0.5
+   },
+   {
+    "k": "tabla",
+    "scenes": [
+     5,
+     5
+    ],
+    "every": 2,
+    "g": 0.5
+   },
+   {
+    "k": "pluck",
+    "scene": 6,
+    "at": 1.4,
+    "note": "D3",
+    "g": 0.7
+   }
+  ]
+ }
+}

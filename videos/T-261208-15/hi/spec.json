@@ -1,0 +1,453 @@
+{
+ "meta": {
+  "id": "T-261208-15-hi",
+  "title": "31 दिसंबर 1600: कंपनी को मिला एक काग़ज़",
+  "format": "short",
+  "lang": "hi",
+  "channel": "Time Taped",
+  "captions": true,
+  "look": "diorama",
+  "pace": "calm",
+  "loop": false
+ },
+ "characters": {
+  "queen": {
+   "type": "queen",
+   "skin": "european",
+   "hat": "crown",
+   "coat": "#8b1a2b",
+   "robe": true,
+   "sash": "#d4a017",
+   "hair": "#b5651d",
+   "label": "महारानी एलिज़ाबेथ"
+  },
+  "m1": {
+   "type": "european_merchant",
+   "coat": "#2b2b3a",
+   "hat": "tophat",
+   "label": "व्यापारी"
+  },
+  "m2": {
+   "type": "european_merchant",
+   "coat": "#2e5d3a",
+   "hat": "tricorne",
+   "label": "व्यापारी"
+  },
+  "gov": {
+   "type": "british_official",
+   "coat": "#7a1f1f",
+   "hat": "tricorne",
+   "label": "कंपनी का गवर्नर"
+  }
+ },
+ "thumbnail": {
+  "scene": 1,
+  "text": "एक काग़ज़, एक कंपनी",
+  "sub": "31 दिसंबर 1600",
+  "year": 1600,
+  "at": 0.6
+ },
+ "missing_assets": [
+  "Elizabethan ship and period dress → generic ship (white flag) and queen/merchant types with colour overrides",
+  "The actual charter parchment and seal → scroll held by the queen"
+ ],
+ "scenes": [
+  {
+   "id": 1,
+   "narration": "सोलह सौ का आख़िरी दिन है, और लंदन में महारानी एलिज़ाबेथ प्रथम व्यापारियों के एक समूह को शाही चार्टर दे रही हैं।",
+   "caption": "1600 का आख़िरी दिन है, और लंदन में महारानी एलिज़ाबेथ प्रथम व्यापारियों के एक समूह को शाही चार्टर दे रही हैं।",
+   "keyword": "1600",
+   "title": "चार्टर 1600",
+   "title_style": "red",
+   "year": 1600,
+   "name_card": {
+    "name": "महारानी एलिज़ाबेथ प्रथम",
+    "role": "इंग्लैंड की महारानी"
+   },
+   "setting": "palace",
+   "time": "golden",
+   "camera": "swoop_down",
+   "focus": "center",
+   "zoom": 1.2,
+   "fx": [
+    "flash"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "camera": "swoop_down",
+     "focus": "queen",
+     "zoom": 1.2
+    },
+    {
+     "at": 0.55,
+     "camera": "static",
+     "focus": "queen",
+     "zoom": 0.8
+    }
+   ],
+   "elements": [
+    {
+     "type": "character",
+     "character": "queen",
+     "id": "queen",
+     "pos": [
+      -1.5,
+      3.5
+     ],
+     "action": "hold_scroll",
+     "face": "camera"
+    },
+    {
+     "type": "character",
+     "character": "m1",
+     "pos": [
+      1.2,
+      4.5
+     ],
+     "action": "bow",
+     "face": "queen"
+    },
+    {
+     "type": "character",
+     "character": "m2",
+     "pos": [
+      3.4,
+      4.2
+     ],
+     "action": "stand",
+     "face": "queen"
+    },
+    {
+     "type": "building",
+     "name": "ship",
+     "pos": [
+      6,
+      -3
+     ],
+     "flag": "white"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tape",
+     "at": 0.5,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "narration": "वो एकाधिकार माँगते हैं, यानी केप ऑफ़ गुड होप से पूरब की तरफ़ कोई दूसरा अंग्रेज़ व्यापार नहीं कर सकता।",
+   "caption": "वो एकाधिकार माँगते हैं, यानी केप ऑफ़ गुड होप से पूरब की तरफ़ कोई दूसरा अंग्रेज़ व्यापार नहीं कर सकता।",
+   "keyword": "एकाधिकार",
+   "title": "पूरब पर एकाधिकार",
+   "setting": "coast",
+   "time": "day",
+   "camera": "push_in",
+   "focus": "m1",
+   "zoom": 0.7,
+   "shots": [
+    {
+     "at": 0,
+     "camera": "push_in",
+     "focus": "m1",
+     "zoom": 1.0
+    },
+    {
+     "at": 0.55,
+     "camera": "static",
+     "focus": "m1",
+     "zoom": 0.8
+    }
+   ],
+   "elements": [
+    {
+     "type": "character",
+     "character": "m1",
+     "id": "m1",
+     "pos": [
+      -2,
+      4
+     ],
+     "action": "point",
+     "face": "camera"
+    },
+    {
+     "type": "character",
+     "character": "m2",
+     "pos": [
+      2,
+      4.5
+     ],
+     "action": "talk",
+     "face": "camera"
+    },
+    {
+     "type": "building",
+     "name": "ship",
+     "pos": [
+      8,
+      -4
+     ],
+     "flag": "white"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -6,
+      -3
+     ],
+     "to": [
+      16,
+      -6
+     ],
+     "label": "पूरब",
+     "color": "red",
+     "at": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "impact",
+     "at": 0.55,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "narration": "बदले में, इतिहासकार बताते हैं, ताज को पैसों की सख़्त ज़रूरत थी, और उसे रकम मिलनी तय थी।",
+   "caption": "बदले में, इतिहासकार बताते हैं, ताज को पैसों की सख़्त ज़रूरत थी, और उसे रकम मिलनी तय थी।",
+   "keyword": "पैसों की सख़्त ज़रूरत",
+   "setting": "court",
+   "time": "day",
+   "camera": "static",
+   "focus": "queen",
+   "zoom": 0.6,
+   "elements": [
+    {
+     "type": "prop",
+     "name": "throne",
+     "pos": [
+      0,
+      -1
+     ]
+    },
+    {
+     "type": "character",
+     "character": "queen",
+     "id": "queen",
+     "pos": [
+      0,
+      0.5
+     ],
+     "action": "sit",
+     "face": "camera"
+    },
+    {
+     "type": "prop",
+     "name": "table",
+     "pos": [
+      3.5,
+      3
+     ]
+    },
+    {
+     "type": "prop",
+     "name": "coins",
+     "pos": [
+      3.5,
+      3
+     ]
+    },
+    {
+     "type": "character",
+     "character": "m1",
+     "pos": [
+      -4,
+      4
+     ],
+     "action": "bow",
+     "face": "queen"
+    }
+   ],
+   "ambience": "room"
+  },
+  {
+   "id": 4,
+   "narration": "काग़ज़ पर यह बस लंदन के व्यापारियों की एक कंपनी थी, जिसे ईस्ट इंडीज़ में व्यापार करना था।",
+   "caption": "काग़ज़ पर यह बस लंदन के व्यापारियों की एक कंपनी थी, जिसे ईस्ट इंडीज़ में व्यापार करना था।",
+   "keyword": "ईस्ट इंडीज़",
+   "setting": "city",
+   "time": "dusk",
+   "camera": "pull_out",
+   "focus": "m1",
+   "zoom": 0.7,
+   "shots": [
+    {
+     "at": 0,
+     "camera": "static",
+     "focus": "m1",
+     "zoom": 0.8
+    },
+    {
+     "at": 0.5,
+     "camera": "pull_out",
+     "focus": "m1",
+     "zoom": 1.0
+    }
+   ],
+   "elements": [
+    {
+     "type": "character",
+     "character": "m1",
+     "id": "m1",
+     "pos": [
+      0,
+      3.5
+     ],
+     "action": "hold_scroll",
+     "face": "camera"
+    },
+    {
+     "type": "character",
+     "character": "m2",
+     "pos": [
+      4,
+      3
+     ],
+     "action": "read",
+     "face": "m1"
+    },
+    {
+     "type": "building",
+     "name": "ship",
+     "pos": [
+      -6,
+      -3
+     ],
+     "flag": "white"
+    },
+    {
+     "type": "building",
+     "name": "house",
+     "pos": [
+      8,
+      -6
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tape",
+     "at": 0.4,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "narration": "पर सत्रह सौ सत्तावन में उसने बंगाल पर क़ब्ज़ा कर लिया, और वहाँ उसका गवर्नर टैक्स वसूलने लगा।",
+   "caption": "पर 1757 में उसने बंगाल पर क़ब्ज़ा कर लिया, और वहाँ उसका गवर्नर टैक्स वसूलने लगा।",
+   "keyword": "बंगाल",
+   "year": 1757,
+   "setting": "map",
+   "time": "day",
+   "camera": "static",
+   "map": {
+    "base": "india",
+    "places": [
+     {
+      "id": "cal",
+      "name": "कलकत्ता",
+      "lat": 22.57,
+      "lon": 88.36,
+      "highlight": true
+     }
+    ],
+    "areas": [
+     {
+      "label": "बंगाल",
+      "lat": 23.5,
+      "lon": 88.0,
+      "radius_km": 300,
+      "color": "red"
+     }
+    ],
+    "tokens": [
+     {
+      "at": "cal",
+      "faction": "british"
+     }
+    ],
+    "focus": "cal"
+   },
+   "sfx": [
+    {
+     "name": "impact",
+     "at": 0.5,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "narration": "अट्ठारह सौ अट्ठावन में, बड़े विद्रोह के बाद, ब्रिटिश सरकार ने भारत में कंपनी का राज ख़त्म किया। शुरुआत एक चार्टर से हुई थी।",
+   "caption": "1858 में, बड़े विद्रोह के बाद, ब्रिटिश सरकार ने भारत में कंपनी का राज ख़त्म किया। शुरुआत एक चार्टर से हुई थी।",
+   "keyword": "1858",
+   "year": 1858,
+   "title": "कंपनी राज का अंत",
+   "title_style": "red",
+   "setting": "fort",
+   "time": "dusk",
+   "camera": "pull_out",
+   "focus": "gov",
+   "zoom": 0.75,
+   "shots": [
+    {
+     "at": 0,
+     "camera": "static",
+     "focus": "gov",
+     "zoom": 0.6
+    },
+    {
+     "at": 0.5,
+     "camera": "pull_out",
+     "focus": "gov",
+     "zoom": 0.85
+    }
+   ],
+   "elements": [
+    {
+     "type": "character",
+     "character": "gov",
+     "id": "gov",
+     "pos": [
+      -1,
+      4
+     ],
+     "action": "defeated",
+     "face": "camera"
+    },
+    {
+     "type": "flag",
+     "style": "eic",
+     "pos": [
+      -5,
+      0
+     ]
+    },
+    {
+     "type": "flag",
+     "style": "union",
+     "pos": [
+      5,
+      0
+     ]
+    }
+   ],
+   "ambience": "wind"
+  }
+ ]
+}

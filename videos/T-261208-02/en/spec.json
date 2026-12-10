@@ -1,0 +1,412 @@
+{
+ "meta": {
+  "id": "T-261208-02-en",
+  "title": "Kakori 1927: Bismil and Ashfaq's Last Pages",
+  "format": "short",
+  "lang": "en",
+  "channel": "Time Taped",
+  "captions": true,
+  "look": "diorama",
+  "pace": "calm",
+  "loop": false
+ },
+ "characters": {
+  "bis": {
+   "type": "freedom_fighter",
+   "coat": "#f2efe6",
+   "legs": "#f2efe6",
+   "hat": "none",
+   "hair": "#1d1a17",
+   "label": "Bismil"
+  },
+  "ash": {
+   "type": "freedom_fighter",
+   "coat": "#2f5d50",
+   "legs": "#e8e1cf",
+   "hat": "cap",
+   "capColor": "#1d1a17",
+   "hair": "#1d1a17",
+   "label": "Ashfaq"
+  },
+  "reader": {
+   "type": "villager",
+   "coat": "#c98f2b"
+  }
+ },
+ "thumbnail": {
+  "scene": 1,
+  "text": "The Last Pages",
+  "sub": "Bismil and Ashfaq",
+  "year": 1927,
+  "at": 0.6
+ },
+ "missing_assets": [
+  "prison cell / jail bars → fort wall setting (day) with a table",
+  "the Kakori train → named in narration only (no train asset)"
+ ],
+ "scenes": [
+  {
+   "id": 1,
+   "narration": "December, nineteen twenty-seven. In a prison cell, Ram Prasad Bismil is writing his life story on scraps of paper, only days before his hanging.",
+   "caption": "December, 1927. In a prison cell, Ram Prasad Bismil is writing his life story on scraps of paper, only days before his hanging.",
+   "keyword": "scraps of paper",
+   "title": "Kakori 1927",
+   "title_style": "red",
+   "year": 1927,
+   "name_card": {
+    "name": "Ram Prasad Bismil",
+    "role": "Kakori revolutionary",
+    "years": "1897–1927"
+   },
+   "setting": "fort",
+   "time": "day",
+   "camera": "push_in",
+   "focus": "bis",
+   "ambience": "wind",
+   "shots": [
+    {
+     "at": 0,
+     "camera": "push_in",
+     "focus": "bis"
+    },
+    {
+     "at": 0.55,
+     "camera": "static",
+     "focus": "bis",
+     "zoom": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tape",
+     "at": 0.5,
+     "gain": 0.5
+    }
+   ],
+   "elements": [
+    {
+     "type": "prop",
+     "name": "table",
+     "pos": "center"
+    },
+    {
+     "type": "prop",
+     "name": "letter",
+     "pos": "center"
+    },
+    {
+     "type": "prop",
+     "name": "scroll",
+     "pos": [
+      1.2,
+      0.2
+     ]
+    },
+    {
+     "type": "character",
+     "character": "bis",
+     "id": "bis",
+     "pos": [
+      0,
+      -1.6
+     ],
+     "face": "camera",
+     "action": "hold_letter"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "narration": "Everyone remembers the Kakori train robbery. But in these pages, one name keeps coming back, his friend Ashfaqulla Khan.",
+   "caption": "Everyone remembers the Kakori train robbery. But in these pages, one name keeps coming back, his friend Ashfaqulla Khan.",
+   "keyword": "Ashfaqulla Khan",
+   "name_card": {
+    "name": "Ashfaqulla Khan",
+    "role": "Bismil's friend",
+    "years": "1900–1927"
+   },
+   "setting": "village",
+   "time": "day",
+   "camera": "static",
+   "focus": "ash",
+   "zoom": 0.6,
+   "shots": [
+    {
+     "at": 0,
+     "camera": "static",
+     "focus": "ash",
+     "zoom": 0.5
+    },
+    {
+     "at": 0.55,
+     "camera": "static",
+     "focus": "ash",
+     "zoom": 0.4
+    }
+   ],
+   "elements": [
+    {
+     "type": "character",
+     "character": "ash",
+     "id": "ash",
+     "pos": [
+      0,
+      5
+     ],
+     "face": "camera",
+     "action": "stand"
+    },
+    {
+     "type": "building",
+     "name": "hut",
+     "pos": [
+      -6,
+      -4
+     ]
+    },
+    {
+     "type": "building",
+     "name": "house",
+     "pos": [
+      6,
+      -5
+     ]
+    },
+    {
+     "type": "trees",
+     "kind": "mango",
+     "pos": "back",
+     "count": 5,
+     "spread": 8
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "narration": "Bismil wrote himself that Ashfaq, a devoted Muslim, was the right-hand man of an Arya Samaji like him.",
+   "caption": "Bismil wrote himself that Ashfaq, a devoted Muslim, was the right-hand man of an Arya Samaji like him.",
+   "keyword": "right-hand man",
+   "setting": "city",
+   "time": "day",
+   "camera": "static",
+   "focus": "center",
+   "zoom": 0.75,
+   "sfx": [
+    {
+     "name": "impact",
+     "at": 0.75,
+     "gain": 0.5
+    }
+   ],
+   "elements": [
+    {
+     "type": "character",
+     "character": "bis",
+     "id": "bis",
+     "pos": [
+      -1.6,
+      2
+     ],
+     "face": "camera",
+     "action": "talk"
+    },
+    {
+     "type": "character",
+     "character": "ash",
+     "id": "ash",
+     "pos": [
+      1.6,
+      2
+     ],
+     "face": "camera",
+     "action": "nod"
+    },
+    {
+     "type": "building",
+     "name": "temple",
+     "pos": [
+      -5,
+      -4
+     ]
+    },
+    {
+     "type": "building",
+     "name": "dome",
+     "pos": [
+      5,
+      -4
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "narration": "From another jail, Ashfaq's last message is smuggled out. Whatever their religion, he asks, Indians must not fight each other.",
+   "caption": "From another jail, Ashfaq's last message is smuggled out. Whatever their religion, he asks, Indians must not fight each other.",
+   "keyword": "must not fight",
+   "title": "The last message",
+   "setting": "fort",
+   "time": "dusk",
+   "camera": "static",
+   "focus": "ash",
+   "zoom": 0.6,
+   "shots": [
+    {
+     "at": 0,
+     "camera": "static",
+     "focus": "ash",
+     "zoom": 0.7
+    },
+    {
+     "at": 0.5,
+     "camera": "static",
+     "focus": "ash",
+     "zoom": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tape",
+     "at": 0.3,
+     "gain": 0.5
+    }
+   ],
+   "elements": [
+    {
+     "type": "character",
+     "character": "ash",
+     "id": "ash",
+     "pos": [
+      0,
+      5
+     ],
+     "face": "camera",
+     "action": "hold_letter"
+    },
+    {
+     "type": "crowd",
+     "size": "small",
+     "pos": [
+      0,
+      -7
+     ],
+     "colors": [
+      "#f2efe6",
+      "#2f5d50",
+      "#c98f2b",
+      "#7a4b2a",
+      "#e8e1cf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "narration": "On the same morning, December nineteenth, nineteen twenty-seven, both friends are hanged, in jails in two different cities.",
+   "caption": "On the same morning, December 19, 1927, both friends are hanged, in jails in two different cities.",
+   "keyword": "same morning",
+   "title": "The same morning",
+   "title_style": "red",
+   "year": 1927,
+   "setting": "map",
+   "ambience": "none",
+   "sfx": [
+    {
+     "name": "drum",
+     "at": 0.35,
+     "gain": 0.5
+    }
+   ],
+   "map": {
+    "base": "india",
+    "places": [
+     {
+      "id": "gkp",
+      "name": "Gorakhpur Jail",
+      "lat": 26.76,
+      "lon": 83.37,
+      "highlight": true
+     },
+     {
+      "id": "fzd",
+      "name": "Faizabad Jail",
+      "lat": 26.78,
+      "lon": 82.14,
+      "highlight": true
+     },
+     {
+      "id": "lko",
+      "name": "Lucknow",
+      "lat": 26.85,
+      "lon": 80.95
+     }
+    ],
+    "zoom": {
+     "lat": 26.8,
+     "lon": 82.2,
+     "span_km": 520
+    }
+   }
+  },
+  {
+   "id": 6,
+   "narration": "Bismil's scraps of paper got out too, and after his death, they were printed as a book.",
+   "caption": "Bismil's scraps of paper got out too, and after his death, they were printed as a book.",
+   "keyword": "printed as a book",
+   "title": "Printed as a book",
+   "setting": "temple",
+   "time": "golden",
+   "camera": "static",
+   "focus": "center",
+   "zoom": 0.6,
+   "elements": [
+    {
+     "type": "prop",
+     "name": "table",
+     "pos": "center"
+    },
+    {
+     "type": "prop",
+     "name": "book",
+     "pos": "center"
+    },
+    {
+     "type": "character",
+     "character": "reader",
+     "id": "reader",
+     "pos": [
+      0,
+      -1.6
+     ],
+     "face": "camera",
+     "action": "read"
+    },
+    {
+     "type": "crowd",
+     "size": "tiny",
+     "pos": [
+      -6,
+      -7
+     ],
+     "colors": [
+      "#f2efe6",
+      "#c98f2b",
+      "#2f5d50"
+     ]
+    },
+    {
+     "type": "crowd",
+     "size": "tiny",
+     "pos": [
+      6,
+      -7
+     ],
+     "colors": [
+      "#e8e1cf",
+      "#7a4b2a"
+     ]
+    }
+   ]
+  }
+ ]
+}

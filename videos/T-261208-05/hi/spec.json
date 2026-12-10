@@ -1,0 +1,491 @@
+{
+ "meta": {
+  "id": "T-261208-05-hi",
+  "title": "पोर्ट ब्लेयर 1943: नेताजी का तिरंगा, जापान का टापू",
+  "format": "short",
+  "lang": "hi",
+  "channel": "Time Taped",
+  "captions": true,
+  "look": "diorama",
+  "pace": "calm",
+  "loop": false
+ },
+ "characters": {
+  "bose": {
+   "type": "freedom_fighter",
+   "coat": "#b39b62",
+   "legs": "#b39b62",
+   "hat": "cap",
+   "capColor": "#b39b62",
+   "hair": "#1d1a17",
+   "label": "नेताजी"
+  },
+  "jp": {
+   "type": "officer_suit",
+   "coat": "#6f6a3c",
+   "legs": "#6f6a3c",
+   "hat": "cap",
+   "capColor": "#6f6a3c",
+   "sword": true,
+   "skin": "east_asian",
+   "label": "जापानी अफ़सर"
+  },
+  "jp2": {
+   "type": "modern_soldier",
+   "coat": "#6f6a3c",
+   "legs": "#6f6a3c",
+   "hat": "cap",
+   "capColor": "#6f6a3c",
+   "skin": "east_asian",
+   "label": "जापानी अफ़सर"
+  },
+  "local": {
+   "type": "villager",
+   "coat": "#e8e1cf",
+   "label": "स्थानीय"
+  }
+ },
+ "thumbnail": {
+  "scene": 1,
+  "text": "पहला तिरंगा, पर…",
+  "sub": "टापू जापान के हाथ",
+  "year": 1943,
+  "at": 0.6
+ },
+ "missing_assets": [
+  "Japanese officers and guards of 1943 → officer_suit / modern_soldier and a generic army with olive-khaki coat and cap overrides (no Japanese faction or flag)",
+  "Cellular Jail → fort setting at dusk",
+  "Japanese warship in the bay → sailing ship with a white flag"
+ ],
+ "scenes": [
+  {
+   "id": 1,
+   "narration": "तीस दिसंबर उन्नीस सौ तैंतालीस। पोर्ट ब्लेयर में नेताजी तिरंगा फहरा रहे हैं, जिसे भारतीय ज़मीन पर पहला तिरंगा कहा जाता है।",
+   "caption": "30 दिसंबर 1943। पोर्ट ब्लेयर में नेताजी तिरंगा फहरा रहे हैं, जिसे भारतीय ज़मीन पर पहला तिरंगा कहा जाता है।",
+   "keyword": "पहला तिरंगा",
+   "title": "पोर्ट ब्लेयर 1943",
+   "title_style": "red",
+   "year": 1943,
+   "name_card": {
+    "name": "सुभाष चंद्र बोस",
+    "role": "आज़ाद हिंद फ़ौज के नेता"
+   },
+   "setting": "coast",
+   "time": "day",
+   "camera": "push_in",
+   "focus": "bose",
+   "zoom": 0.7,
+   "shots": [
+    {
+     "at": 0,
+     "camera": "push_in",
+     "focus": "bose",
+     "zoom": 0.7
+    },
+    {
+     "at": 0.55,
+     "camera": "static",
+     "focus": "bose",
+     "zoom": 0.55
+    }
+   ],
+   "elements": [
+    {
+     "type": "flag",
+     "style": "tricolour",
+     "pos": [
+      1.2,
+      -4.5
+     ]
+    },
+    {
+     "type": "character",
+     "character": "bose",
+     "id": "bose",
+     "pos": [
+      0,
+      -3
+     ],
+     "face": "camera",
+     "action": "salute"
+    },
+    {
+     "type": "character",
+     "character": "jp",
+     "id": "jp",
+     "pos": [
+      -1.9,
+      -3.5
+     ],
+     "face": "camera",
+     "action": "stand"
+    },
+    {
+     "type": "crowd",
+     "size": "tiny",
+     "pos": [
+      -1,
+      -12
+     ],
+     "colors": [
+      "#e8e1cf",
+      "#b39b62",
+      "#6f6a3c"
+     ]
+    },
+    {
+     "type": "building",
+     "name": "ship",
+     "pos": [
+      8,
+      -12
+     ],
+     "flag": "white"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "narration": "पर ये टापू उन्नीस सौ बयालीस से जापान के क़ब्ज़े में थे, और नेताजी जापान के न्योते पर आए थे।",
+   "caption": "पर ये टापू 1942 से जापान के क़ब्ज़े में थे, और नेताजी जापान के न्योते पर आए थे।",
+   "keyword": "जापान के क़ब्ज़े",
+   "year": 1942,
+   "setting": "map",
+   "camera": "static",
+   "sfx": [
+    {
+     "name": "impact",
+     "at": 0.45,
+     "gain": 0.5
+    }
+   ],
+   "map": {
+    "base": "india",
+    "places": [
+     {
+      "id": "pb",
+      "name": "पोर्ट ब्लेयर",
+      "lat": 11.62,
+      "lon": 92.73,
+      "highlight": true
+     }
+    ],
+    "areas": [
+     {
+      "label": "जापान का क़ब्ज़ा",
+      "lat": 11.9,
+      "lon": 92.75,
+      "radius_km": 230,
+      "color": "red"
+     }
+    ],
+    "zoom": {
+     "lat": 13.5,
+     "lon": 91.5,
+     "span_km": 1300
+    }
+   }
+  },
+  {
+   "id": 3,
+   "narration": "वो तीन दिन रुके, और तीनों दिन जापानी अफ़सर उन्हें घेरे रहे, यहाँ के लोगों से दूर।",
+   "caption": "वो 3 दिन रुके, और तीनों दिन जापानी अफ़सर उन्हें घेरे रहे, यहाँ के लोगों से दूर।",
+   "keyword": "जापानी अफ़सर",
+   "setting": "city",
+   "time": "day",
+   "camera": "static",
+   "focus": "bose",
+   "zoom": 0.6,
+   "shots": [
+    {
+     "at": 0,
+     "camera": "static",
+     "focus": "bose",
+     "zoom": 0.65
+    },
+    {
+     "at": 0.5,
+     "camera": "static",
+     "focus": "bose",
+     "zoom": 0.5
+    }
+   ],
+   "ambience": "crowd",
+   "elements": [
+    {
+     "type": "character",
+     "character": "jp",
+     "id": "jp",
+     "pos": [
+      -2.4,
+      0.5
+     ],
+     "face": "camera",
+     "action": "walk"
+    },
+    {
+     "type": "character",
+     "character": "bose",
+     "id": "bose",
+     "pos": [
+      0,
+      0.8
+     ],
+     "face": "camera",
+     "action": "walk"
+    },
+    {
+     "type": "character",
+     "character": "jp2",
+     "id": "jp2",
+     "pos": [
+      2.4,
+      0.5
+     ],
+     "face": "camera",
+     "action": "walk"
+    },
+    {
+     "type": "crowd",
+     "size": "tiny",
+     "pos": [
+      7,
+      -4
+     ],
+     "colors": [
+      "#e8e1cf",
+      "#c98f2b",
+      "#7a5c3a"
+     ]
+    },
+    {
+     "type": "building",
+     "name": "house",
+     "pos": [
+      -7,
+      -5
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "narration": "जापान ने टापू काग़ज़ पर सौंप दिए थे, पर कह दिया था कि जंग चलते पूरा राज नहीं मिलेगा।",
+   "caption": "जापान ने टापू काग़ज़ पर सौंप दिए थे, पर कह दिया था कि जंग चलते पूरा राज नहीं मिलेगा।",
+   "keyword": [
+    "काग़ज़ पर",
+    "पूरा राज नहीं"
+   ],
+   "setting": "palace",
+   "time": "golden",
+   "camera": "low_angle",
+   "focus": "jp",
+   "zoom": 0.7,
+   "shots": [
+    {
+     "at": 0,
+     "camera": "low_angle",
+     "focus": "jp",
+     "zoom": 0.75
+    },
+    {
+     "at": 0.45,
+     "camera": "static",
+     "focus": "jp",
+     "zoom": 0.55
+    }
+   ],
+   "ambience": "night",
+   "sfx": [
+    {
+     "name": "tape",
+     "at": 0.15,
+     "gain": 0.5
+    }
+   ],
+   "freeze": {
+    "at": 0.55,
+    "for": 1.0,
+    "label": "जंग चलते: पूरा राज नहीं",
+    "target": "jp"
+   },
+   "elements": [
+    {
+     "type": "prop",
+     "name": "table",
+     "pos": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "type": "prop",
+     "name": "letter",
+     "pos": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "type": "character",
+     "character": "bose",
+     "id": "bose",
+     "pos": [
+      -2.4,
+      -0.5
+     ],
+     "face": "camera",
+     "action": "think"
+    },
+    {
+     "type": "character",
+     "character": "jp",
+     "id": "jp",
+     "pos": [
+      2.4,
+      -0.5
+     ],
+     "face": "camera",
+     "action": "gesture"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "narration": "नेताजी वहाँ की जेल भी गए, पर बाद में संसद को बताया गया कि तब भी वहाँ जापानी यातना दे रहे थे।",
+   "caption": "नेताजी वहाँ की जेल भी गए, पर बाद में संसद को बताया गया कि तब भी वहाँ जापानी यातना दे रहे थे।",
+   "keyword": "यातना",
+   "title": "जेल के भीतर",
+   "title_style": "red",
+   "setting": "fort",
+   "time": "dusk",
+   "camera": "wide",
+   "focus": "center",
+   "zoom": 0.75,
+   "shots": [
+    {
+     "at": 0,
+     "camera": "wide",
+     "focus": "center",
+     "zoom": 0.75
+    },
+    {
+     "at": 0.5,
+     "camera": "static",
+     "focus": "local",
+     "zoom": 0.55
+    }
+   ],
+   "ambience": "none",
+   "sfx": [
+    {
+     "name": "drum",
+     "at": 0.35,
+     "gain": 0.5
+    },
+    {
+     "name": "impact",
+     "at": 0.8,
+     "gain": 0.5
+    }
+   ],
+   "fx": [
+    "desaturate"
+   ],
+   "elements": [
+    {
+     "type": "character",
+     "character": "bose",
+     "id": "bose",
+     "pos": [
+      -3.5,
+      0.5
+     ],
+     "face": "right",
+     "action": "look_down"
+    },
+    {
+     "type": "character",
+     "character": "local",
+     "id": "local",
+     "pos": [
+      1.5,
+      -1
+     ],
+     "face": "camera",
+     "action": "kneel"
+    },
+    {
+     "type": "army",
+     "id": "guards",
+     "faction": "generic",
+     "size": "tiny",
+     "pos": [
+      4.5,
+      -4.5
+     ],
+     "motion": "still",
+     "face": "camera",
+     "coat": "#6f6a3c"
+    },
+    {
+     "type": "prop",
+     "name": "torch",
+     "pos": [
+      -1,
+      -2
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "narration": "फिर भी नेताजी ने इन टापुओं को नाम दिए, शहीद और स्वराज, जो आज दो छोटे द्वीपों के नाम हैं।",
+   "caption": "फिर भी नेताजी ने इन टापुओं को नाम दिए, शहीद और स्वराज, जो आज दो छोटे द्वीपों के नाम हैं।",
+   "keyword": "शहीद और स्वराज",
+   "setting": "coast",
+   "time": "golden",
+   "camera": "pull_out",
+   "focus": "bose",
+   "zoom": 0.75,
+   "ambience": "sea",
+   "elements": [
+    {
+     "type": "flag",
+     "style": "tricolour",
+     "pos": [
+      1.5,
+      -5
+     ]
+    },
+    {
+     "type": "character",
+     "character": "bose",
+     "id": "bose",
+     "pos": [
+      -0.3,
+      -3
+     ],
+     "face": "camera",
+     "action": "think"
+    },
+    {
+     "type": "building",
+     "name": "boat",
+     "pos": [
+      -7,
+      -8
+     ]
+    },
+    {
+     "type": "building",
+     "name": "boat",
+     "pos": [
+      7,
+      -10
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+{
+ "sheets": {
+  "pt": 14,
+  "in": 13,
+  "fam": 22
+ },
+ "map": "india",
+ "text": {
+  "Calcutta": {
+   "en": "Calcutta",
+   "hi": "कलकत्ता"
+  },
+  "Bengal": {
+   "en": "BENGAL",
+   "hi": "बंगाल"
+  }
+ },
+ "title": {
+  "en": {
+   "main": "ONE CHARTER",
+   "sub": "LONDON · 31 DECEMBER 1600"
+  },
+  "hi": {
+   "main": "एक चार्टर",
+   "sub": "लंदन · 31 दिसंबर 1600"
+  }
+ },
+ "new_puppets": {
+  "queen": {
+   "sheet": "queen",
+   "prompt": "Paper puppet of an English queen of 1600 in a red-and-gold gown with a stiff white ruff collar and a small gold crown. Character design sheet for a paper puppet (cut-out paper doll) that will be animated with code. Match the attached reference sheet exactly in style: flat-coloured paper cut-out pieces with slightly rough hand-cut edges, subtle paper texture, brass split-pin rivets at every joint, oversized round head and tiny body, every piece separated with clear gaps on a pure flat chroma-green background (#00B140). It personifies a side, it is not a portrait of any real person. Pieces: head, torso, left upper arm, left forearm with hand, right upper arm, right forearm with hand, left leg with shoe, right leg with shoe, the hat/crown as its own piece, a rolled scroll tied with a ribbon as its own piece; plus three extra head variants (calm, worried, smug). A small brass split-pin dot marks each joint position on each piece. No text, no labels, no cast shadows on the green background, nothing overlapping."
+  },
+  "merchant": {
+   "sheet": "merchant",
+   "prompt": "Paper puppet of an English London merchant of 1600 in a dark doublet, white collar and a tall dark hat, a purse at the belt. Character design sheet for a paper puppet (cut-out paper doll) that will be animated with code. Match the attached reference sheet exactly in style: flat-coloured paper cut-out pieces with slightly rough hand-cut edges, subtle paper texture, brass split-pin rivets at every joint, oversized round head and tiny body, every piece separated with clear gaps on a pure flat chroma-green background (#00B140). It personifies a side, it is not a portrait of any real person. Pieces: head, torso, left upper arm, left forearm with hand, right upper arm, right forearm with hand, left leg with shoe, right leg with shoe, the hat/crown as its own piece, a rolled scroll and a small coin purse as its own piece; plus three extra head variants (calm, worried, smug). A small brass split-pin dot marks each joint position on each piece. No text, no labels, no cast shadows on the green background, nothing overlapping."
+  },
+  "cgov": {
+   "sheet": "cgov",
+   "prompt": "Paper puppet of a stern Company governor of the 1700s in a red coat with gold buttons, white wig and a black tricorne hat. Character design sheet for a paper puppet (cut-out paper doll) that will be animated with code. Match the attached reference sheet exactly in style: flat-coloured paper cut-out pieces with slightly rough hand-cut edges, subtle paper texture, brass split-pin rivets at every joint, oversized round head and tiny body, every piece separated with clear gaps on a pure flat chroma-green background (#00B140). It personifies a side, it is not a portrait of any real person. Pieces: head, torso, left upper arm, left forearm with hand, right upper arm, right forearm with hand, left leg with shoe, right leg with shoe, the hat/crown as its own piece, a ledger book as its own piece; plus three extra head variants (calm, worried, smug). A small brass split-pin dot marks each joint position on each piece. No text, no labels, no cast shadows on the green background, nothing overlapping."
+  }
+ },
+ "scenes": [
+  {
+   "panel": "map_desk",
+   "slot": "A0",
+   "params": {
+    "puppet": "queen",
+    "rise": 0.33,
+    "worry": 0.2,
+    "bg": "hall"
+   },
+   "text": {
+    "year": "1600",
+    "sub": {
+     "en": "31 DECEMBER",
+     "hi": "31 दिसंबर"
+    },
+    "desk": {
+     "en": "LONDON → THE EAST",
+     "hi": "लंदन → पूरब"
+    }
+   }
+  },
+  {
+   "panel": "sign_stamp",
+   "slot": "B0",
+   "params": {
+    "puppet": "queen"
+   },
+   "text": {
+    "header": {
+     "en": "31 DECEMBER · LONDON",
+     "hi": "31 दिसंबर · लंदन"
+    },
+    "year": "1600",
+    "doc": {
+     "en": "CHARTER",
+     "hi": "चार्टर"
+    },
+    "stamp": {
+     "en": "MONOPOLY",
+     "hi": "एकाधिकार"
+    }
+   }
+  },
+  {
+   "panel": "hand_slip",
+   "slot": "B1",
+   "params": {
+    "puppet": "merchant",
+    "burst": 0.88
+   },
+   "text": {
+    "place": {
+     "en": "LONDON",
+     "hi": "लंदन"
+    },
+    "date": {
+     "en": "31 · XII · 1600",
+     "hi": "31 · दिसंबर · 1600"
+    }
+   }
+  },
+  {
+   "panel": "map_desk",
+   "slot": "A1",
+   "params": {
+    "puppet": "merchant",
+    "rise": 0.4,
+    "worry": 0.1,
+    "bg": "hall"
+   },
+   "text": {
+    "year": "1600",
+    "sub": {
+     "en": "TRADING FIRM",
+     "hi": "व्यापारी कंपनी"
+    },
+    "desk": {
+     "en": "LONDON → EAST INDIES",
+     "hi": "लंदन → ईस्ट इंडीज़"
+    }
+   }
+  },
+  {
+   "panel": "map_patch",
+   "slot": "A2",
+   "params": {
+    "general": "cgov",
+    "flag": "eic",
+    "patchColor": "#B8473B",
+    "areaColor": "#5E9461",
+    "area": "bengal",
+    "focus": {
+     "lat": 24,
+     "lon": 84,
+     "span": 18
+    }
+   },
+   "text": {
+    "year": "1757",
+    "sub": {
+     "en": "YEARS · 1757–1858",
+     "hi": "साल · 1757–1858"
+    },
+    "label": {
+     "en": "BENGAL",
+     "hi": "बंगाल"
+    }
+   }
+  },
+  {
+   "panel": "map_pin_title",
+   "slot": "A3",
+   "params": {
+    "pin": 0.8,
+    "title": 2.1,
+    "pinAt": [
+     22.57,
+     88.36
+    ],
+    "ghost": false,
+    "scraps": false,
+    "pinFlag": "none"
+   }
+  }
+ ],
+ "music": {
+  "bpm": 96,
+  "layers": [
+   {
+    "k": "wind",
+    "scenes": [
+     0,
+     5
+    ]
+   },
+   {
+    "k": "clock",
+    "scenes": [
+     0,
+     0
+    ]
+   },
+   {
+    "k": "pluck",
+    "scene": 0,
+    "at": 1.3,
+    "note": "D4",
+    "g": 0.55
+   },
+   {
+    "k": "drone",
+    "scenes": [
+     1,
+     2
+    ],
+    "notes": [
+     "D2",
+     "A2"
+    ],
+    "g": 0.5
+   },
+   {
+    "k": "arp",
+    "scenes": [
+     3,
+     4
+    ],
+    "chords": [
+     [
+      "D3",
+      "F3",
+      "A3",
+      "F4"
+     ],
+     [
+      "C4",
+      "G3",
+      "D4",
+      "G3"
+     ]
+    ],
+    "g": 0.5,
+    "lead": 0.1
+   },
+   {
+    "k": "tabla",
+    "scenes": [
+     4,
+     4
+    ],
+    "from": 0.45,
+    "every": 2,
+    "g": 0.7
+   },
+   {
+    "k": "melody",
+    "scenes": [
+     5,
+     5
+    ],
+    "phrase": [
+     [
+      0.3,
+      "D4",
+      1.2
+     ],
+     [
+      1.6,
+      "F4",
+      0.6
+     ],
+     [
+      2.2,
+      "E4",
+      0.6
+     ],
+     [
+      2.9,
+      "D4",
+      1.2
+     ],
+     [
+      4.5,
+      "A4",
+      1.0
+     ],
+     [
+      5.6,
+      "G4",
+      0.6
+     ]
+    ],
+    "g": 0.8
+   },
+   {
+    "k": "pluck",
+    "scene": 5,
+    "at": 1.4,
+    "note": "D3",
+    "g": 0.7
+   }
+  ]
+ }
+}

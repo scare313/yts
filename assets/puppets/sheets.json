@@ -1,0 +1,43 @@
+{
+ "_about": "Gemini part sheets (flat green background). badge = where a crowned cap badge is repainted as a plain brass button; grow = how far pieces are joined when cutting. Parts are cut into assets/puppets/parts/ by tools/comic/extract.py.",
+ "pt": {
+  "file": "sheet-pt.png",
+  "badge": [
+   368,
+   848
+  ],
+  "grow": 7
+ },
+ "in": {
+  "file": "sheet-in.png",
+  "badge": [
+   368,
+   848
+  ],
+  "grow": 7
+ },
+ "fam": {
+  "file": "sheet-fam.png",
+  "grow": 4
+ },
+ "king": {
+  "file": "sheet-king.png",
+  "grow": 7
+ },
+ "viceroy": {
+  "file": "sheet-viceroy.png",
+  "grow": 7
+ },
+ "queen": {
+  "file": "sheet-queen.png",
+  "grow": 7
+ },
+ "merchant": {
+  "file": "sheet-merchant.png",
+  "grow": 7
+ },
+ "cgov": {
+  "file": "sheet-cgov.png",
+  "grow": 7
+ }
+}
