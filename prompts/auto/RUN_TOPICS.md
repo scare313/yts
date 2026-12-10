@@ -26,8 +26,9 @@ the Content sheet (check the IDs in `python tools/tracker.py summary`), follow
 with these changes:
 - Produce 5–10 ideas, not a fixed 10. Prefer evergreen ideas; a timely idea must put its last publish date in
   Story_Beats.
-- Every idea must also work for an English audience abroad (does the story need no Indian background to
-  enjoy? if it does, can one line give it?). Note in Story_Beats: `EN: <the one line of context needed>`.
+- Both channels speak to the same young Indian audience, so one idea serves both. Score search interest
+  for the Hindi AND the English title (what people type in each language). Note in Story_Beats:
+  `EN: <the English search keyword>`.
 - Keep its DROP rules exactly (no current political or religious disputes, no recent tragedies, no unverified
   claims).
 
@@ -43,7 +44,8 @@ Topic_ID,Lecture_ID,Type,Parent_ID,Working_Title,Hook_Angle,Story_Beats,Era,Key_
   unquoted Hindi hook shifts every column after it (tracker.py rejects such rows).
 - Type is always `Short`. Est_Length `50`.
 - Topic_ID: lectures `L03-S01`…; trends `T-YYMMDD-01`… (today's date).
-- Story_Beats: `SPINE: X wanted Y, but Z | setup | turn | payoff | MONEY SHOT: <frame-one image> | EN: <context line>`
+- Story_Beats: `SPINE: X wanted Y, but Z | setup | turn | payoff | MONEY SHOT: <frame-one image> | EN: <English search keyword>`
+- Series: add `| SERIES: comic` at the end of Story_Beats for map-and-decision stories (a person's choice under orders, land changing hands, a paper that travels; see STAGE_3C_COMIC.md). Never for massacres, persecution or partition. At most 1 in 3 topics.
 - Score 1–10 = story strength × visual fit (only assets in the ASSET LIBRARY of
   `prompts/SCENE_FILE_REFERENCE.md`) × search interest in BOTH languages.
 - Never a topic that repeats one in `_topics_used.txt`; put the overlapping title in Duplicate_Of if close.

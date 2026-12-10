@@ -189,6 +189,9 @@ async def run(a):
         frames = int((t1 - t0) * a.fps)
         W, H = info["W"], info["H"]
         print(f"{vid}: {W}x{H} · {t1 - t0:.1f}s · {frames} frames @ {a.fps}fps · timing from {'timing.json' if timing else 'estimates'}")
+        if narr and not timing:
+            print(f"  NOTE: {narr} has no timing.json, so scene changes and captions are estimated and may drift.\n"
+                  f"        For exact timing, stop (Ctrl+C) and run first:  python tools/align.py \"{a.folder}\"")
 
         tmp = out[:-4] + ".video_only.mp4"
         enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(a.fps), "-c:v", "mjpeg", "-i", "-",

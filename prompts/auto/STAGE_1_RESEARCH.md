@@ -26,8 +26,9 @@ approve the facts before spending voice credits. Read `prompts/auto/SETTINGS.md`
    indirectly.
 5. **Sensory details**: collect two or three physical details the sources support (an object, a sound,
    weather, a number you can picture). These carry the emotion in the script. Never invent one.
-6. **Think about both audiences.** What does an English viewer abroad need to be told that a Hindi viewer
-   already knows (who the Nawab was, where Bengal is)? Note the shortest way to say it.
+6. **Think about the viewer.** Both channels speak to the same young Indian audience. Which people and
+   places in this story will they NOT know (a foreign governor, a minor general, a small town)? Note the
+   shortest way to say who or where each one is, for both languages.
 7. **Think about the picture.** Read the ASSET LIBRARY in `prompts/SCENE_FILE_REFERENCE.md`. Confirm the
    money shot can be built from assets that exist; if not, choose a moment that can.
 
@@ -64,8 +65,8 @@ VERDICT: GO            (or: VERDICT: DROP — reason)
 ## SENSORY DETAILS (sourced)
 - <detail> — <source>
 
-## CONTEXT FOR ENGLISH VIEWERS
-- <name/place> → "<the few words that explain it>"
+## CONTEXT LINES
+- <name/place> → HI: "<few words>" · EN: "<few words>"
 
 ## SOURCES
 1. <title> — <publisher/author> — <url> — <date if known>

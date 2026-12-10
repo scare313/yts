@@ -50,6 +50,7 @@ python tools/tracker.py set <Topic_ID> Status=Scripted Folder=videos/<Topic_ID> 
    take the next topic (at most twice per run).
 2. `prompts/auto/STAGE_2_SCRIPT.md` → `script.md`
 3. `prompts/auto/STAGE_3_SCENES.md` → `hi/spec.json`, `en/spec.json`, checked and repaired
+3b. Only if the topic row's Story_Beats contain `SERIES: comic`: `prompts/auto/STAGE_3C_COMIC.md` → `comic/spec.json` + `comic/needs.md`
 4. `prompts/auto/STAGE_4_VOICE_YOUTUBE.md` → voice scripts and YouTube kits
 
 ## 3. Final gate

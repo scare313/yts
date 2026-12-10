@@ -6,8 +6,12 @@
   `voice_script.txt` (paste into ElevenLabs v4, tags included) and `youtube.txt` (title, description, tags, pinned comment).
   The tracker gets the topic at "Scene file" and one row per language in the **Videos** sheet ("Ready for voice").
 - `prompts/auto/RUN_TOPICS.md` — refills the tracker with Short topics (lectures in `lectures/` + this week's trends).
-- `prompts/auto/SETTINGS.md` — channel names, audiences, lengths, voice tags. Lines marked CONFIRM need your decision.
-- You: approve facts (Facts_Verified = Y) → record both voices → open `videos/<Topic_ID>/hi` (and `en`) in the engine → render → upload from the Videos sheet.
+- **Comic History Cartoon series** (`SERIES: comic` topics): the daily run also writes `comic/spec.json` (`STAGE_3C_COMIC.md`). After you record the voices,
+  `python tools/comic_finish.py videos/<Topic_ID>` (or the scheduled `RUN_FINISH.md`) aligns the voice, builds the comic page, mixes sound and renders
+  `<lang>/<Topic_ID>-<lang>-comic-9x16.mp4`. `--needs` lists what is missing. Needs Node, ffmpeg and the Lemo-Opuscar renderer (see CREDITS.md).
+- `prompts/auto/SETTINGS.md` — channel names, audiences, lengths, voice tags.
+- You: approve facts (Facts_Verified = Y) → record both voices (save as `audio.mp3` in `hi/` and `en/`) → `python tools/align.py videos/<Topic_ID>/hi` (and `/en`) for exact scene + caption timing → preview in the engine → `python tools/render.py videos/<Topic_ID>/hi` (and `/en`) → upload from the Videos sheet.
+- `tools/align.py` finds the pauses in your recording and matches them to the script. If the recording doesn't fit (a scene missing, words changed), it says where and writes nothing; `--force` writes anyway.
 - Tools: `python tools/tracker.py summary|next|set|add-topics|add-video|add-asset` (safe Excel edits, backups in `backups/`), `python tools/verify_pack.py videos/<Topic_ID>` (the gate: RESULT: PASS).
 
 ## Manual workflow (copy-paste prompts)

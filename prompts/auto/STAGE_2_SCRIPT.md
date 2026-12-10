@@ -16,9 +16,9 @@ and use it.
 ## Step B — tell it, English
 
 Same, in English (95–120 words), following THE VOICE and the English notes. Start from the same moment as
-the Hindi version (so the opening scene's picture works for both). English viewers know less: give each
-person a few words of who they are the first time ("Mir Jafar, the Nawab's own general"), and say where a
-place is if it matters ("Plassey, a mango grove in Bengal"). Take these from CONTEXT FOR ENGLISH VIEWERS in
+the Hindi version (so the opening scene's picture works for both). Both channels have the same Indian
+audience: the big names need no introduction, but a lesser-known person gets a few words of who they are
+the first time ("Mir Jafar, the Nawab's own general"), in both languages. Take these from CONTEXT LINES in
 the research.
 
 ## THE VOICE (both languages — this matters more than any other rule)
@@ -102,7 +102,7 @@ Answer yes/no, quoting the failing line, and rewrite until all are yes:
 5. Does it name where the story comes from at least once?
 6. At most 4 names and 3 dates or figures?
 7. Does it stop when the story stops?
-8. English only: would a viewer abroad who has never heard these names follow it?
+8. Would a viewer who has never heard of the lesser-known people in it still follow it?
 
 ## Output — write `videos/<Topic_ID>/script.md` in exactly this shape
 

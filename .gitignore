@@ -4,3 +4,10 @@ __pycache__/
 ~$*.xlsx
 _check/
 backups/
+videos/*/comic/_build/
+videos/*/comic/_check/
+assets/puppets/parts/
+*.mp4
+review/
+*_thumbnail.png
+HistoryStudio/

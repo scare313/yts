@@ -343,6 +343,69 @@ def check_kit(folder, lang, R):
         R.warn(where, "Hindi title has no Devanagari")
 
 
+COMIC_KINDS = {"map_desk": ("wide", ["year", "sub", "desk"]), "hand_slip": ("narrow", ["place", "date"]), "map_patch": ("wide", ["year", "sub", "label"]),
+               "quay_ship": ("narrow", ["quay"]), "choice": ("wide", []), "sign_stamp": ("narrow", ["header", "year", "doc", "stamp"]), "map_pin_title": ("wide", []), "stage": ("any", [])}
+STAGE_ITEMS = {"puppet", "crowd", "prop", "desk", "throne", "crown", "tag", "label", "slipcard", "patch", "flag", "ship", "pin", "stamp", "title"}
+STAGE_BG = {"map", "dark", "quay", "hall", "color"}
+COMIC_LAYERS = {"wind", "clock", "pluck", "drone", "arp", "tabla", "timp", "melody", "silence"}
+
+
+def check_comic(folder, nscenes, R):
+    p = os.path.join(folder, "comic", "spec.json")
+    if not os.path.exists(p):
+        return
+    where = "comic/spec.json"
+    try:
+        cs = json.load(open(p, encoding="utf-8-sig"))
+    except json.JSONDecodeError as e:
+        return R.err(where, f"invalid JSON (line {e.lineno}): {e.msg}")
+    rigs = json.load(open(os.path.join(HERE, "comic", "rigs.json"), encoding="utf-8"))
+    sc = cs.get("scenes", [])
+    if len(sc) != nscenes:
+        R.err(where, f"{len(sc)} panels but {nscenes} script scenes")
+    used = {"A": set(), "B": set()}
+    def walk_text(o, path):
+        if isinstance(o, dict) and ("en" in o or "hi" in o) and not isinstance(o.get("en", o.get("hi")), dict):
+            for l in ("en", "hi"):
+                if not o.get(l): R.err(where, f"{path}: missing {l} text")
+            if DEVANAGARI.search(o.get("en", "")): R.err(where, f"{path}: Devanagari in the English text")
+        elif isinstance(o, dict):
+            for k, v in o.items():
+                if k == "en" and isinstance(v, dict) and any(DEVANAGARI.search(str(x)) for x in v.values()): R.err(where, f"{path}.en: Devanagari in the English text")
+                walk_text(v, f"{path}.{k}")
+    walk_text(cs.get("text", {}), "text"); walk_text(cs.get("title", {}), "title")
+    for i, s in enumerate(sc):
+        n = i + 1; kind = COMIC_KINDS.get(s.get("panel"))
+        if not kind:
+            R.err(where, f"panel {n}: unknown panel kind {s.get('panel')!r} (allowed: {', '.join(COMIC_KINDS)})"); continue
+        slot = s.get("slot", "")
+        if not re.fullmatch(r"[AB]\d", slot) or (kind[0] != "any" and (slot[0] == "A") != (kind[0] == "wide")):
+            R.err(where, f"panel {n}: slot {slot!r} does not fit a {kind[0]} panel (wide = A0.., narrow = B0..)")
+        elif slot in used[slot[0]]:
+            R.err(where, f"panel {n}: slot {slot} is used twice")
+        else:
+            used[slot[0]].add(slot)
+        for k, v in (s.get("params") or {}).items():
+            if isinstance(v, str) and k in ("puppet", "general", "wife", "girl") and v not in rigs:
+                if v in (cs.get("new_puppets") or {}) and (cs["new_puppets"][v] or {}).get("prompt"):
+                    R.warn(where, f"panel {n}: puppet {v!r} is new: the owner must make its sheet before the finishing run")
+                else:
+                    R.err(where, f"panel {n}: puppet {v!r} is neither in tools/comic/rigs.json nor declared (with a prompt) in new_puppets")
+        if s.get("panel") == "stage":
+            bg = (s.get("params") or {}).get("bg") or {}
+            if bg and bg.get("type") not in STAGE_BG: R.err(where, f"panel {n}: stage background {bg.get('type')!r} unknown (allowed: {', '.join(sorted(STAGE_BG))})")
+            for j, it in enumerate((s.get("params") or {}).get("items", []), 1):
+                if it.get("type") not in STAGE_ITEMS: R.err(where, f"panel {n} item {j}: unknown type {it.get('type')!r} (allowed: {', '.join(sorted(STAGE_ITEMS))})")
+                for k2 in ([it.get("key")] if it.get("type") in ("puppet", "prop") else it.get("keys", [])):
+                    if k2 and k2 not in rigs and k2 not in (cs.get("new_puppets") or {}): R.err(where, f"panel {n} item {j}: puppet {k2!r} is not in rigs.json or new_puppets")
+        for key in kind[1]:
+            if key not in (s.get("text") or {}): R.err(where, f"panel {n} ({s['panel']}): missing text '{key}'")
+        walk_text(s.get("text", {}), f"panel {n}")
+    for L in (cs.get("music") or {}).get("layers", []):
+        if L.get("k") not in COMIC_LAYERS: R.err(where, f"music layer {L.get('k')!r} unknown (allowed: {', '.join(sorted(COMIC_LAYERS))})")
+    if not (cs.get("music") or {}).get("bpm"): R.err(where, "music.bpm missing")
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -369,6 +432,8 @@ def main():
         d = diff(strip_text(specs["hi"]), strip_text(specs["en"]))
         if d:
             R.err("hi vs en", f"visuals differ ({len(d)}): {', '.join(d[:10])}{' …' if len(d) > 10 else ''}")
+    if script:
+        check_comic(folder, len(script), R)
     if not a.no_engine:
         for lang in LANGS:
             if specs[lang]:

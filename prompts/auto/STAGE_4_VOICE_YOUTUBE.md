@@ -18,7 +18,8 @@ says other words, the captions will not match what is heard. You add only perfor
 - **Emphasis**: you may write ONE key word per scene in CAPITALS (English only — capitals mean nothing in
   Devanagari; in Hindi use a `[pause]` before the word instead).
 - Punctuation may change (commas, "…", "—") for rhythm; words may not. Numbers stay written as words.
-- One scene per paragraph, separated by ONE blank line, in scene order. No headings, numbers, notes or
+- One scene per paragraph, separated by ONE blank line, in scene order. The blank line makes ElevenLabs pause
+  between scenes; `tools/align.py` finds those pauses in the owner's recording to time the scene changes. No headings, numbers, notes or
   stage directions outside square brackets — everything in the file is pasted into ElevenLabs.
 - Plan the arc: calm and close at the opening (`[hushed]`, `[slowly]`), tension rising to the turn
   (`[anxious]`), weight on the reveal (`[pause]` … `[powerful]` or `[despair]`), quiet on the last line

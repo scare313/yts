@@ -9,10 +9,12 @@ History Video Studio — safe edits to History_Studio_Tracker.xlsx (used by the 
   python tools/tracker.py add-topics FILE.csv          append topic rows (skips duplicates)
   python tools/tracker.py add-video videos/ID/hi       add/refresh a row in the Videos sheet from spec.json + youtube.txt
   python tools/tracker.py add-asset TOPIC_ID "asset" "substitute"   add a row to Asset Requests
+  python tools/tracker.py set-video VIDEO_ID Field=Value …   change cells of a row in the Videos sheet
   python tools/tracker.py init                         add the Videos sheet and the automated-workflow notes (once)
+  python tools/tracker.py repair                       re-save so Excel can open it (moves cell notes to Start Here)
 
 Every write: refuses while the workbook is open in Excel (~$ lock file; --wait SECONDS to wait for it),
-keeps a backup in backups/tracker/ (last 30), and saves atomically. Formulas and dropdowns are kept.
+keeps at most one backup per hour in backups/tracker/ (newest 30), and saves atomically. Formulas and dropdowns are kept.
 Needs: pip install openpyxl
 """
 import argparse, copy, csv, datetime, glob, json, os, re, shutil, sys, tempfile, time
@@ -60,10 +62,18 @@ def load(book, wait=0):
 def save(wb, book):
     wait_unlocked(book, 0)
     os.makedirs(BACKUPS, exist_ok=True)
-    stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-    shutil.copy2(book, os.path.join(BACKUPS, f"{os.path.splitext(os.path.basename(book))[0]}_{stamp}.xlsx"))
-    for old in sorted(glob.glob(os.path.join(BACKUPS, "*.xlsx")))[:-30]:
-        os.remove(old)
+    # one backup per hour at most (a run edits the tracker several times; one copy from before it is enough)
+    mine = sorted(f for f in glob.glob(os.path.join(BACKUPS, "*.xlsx")) if not os.path.basename(f).startswith("~$"))
+    if not mine or time.time() - os.path.getmtime(max(mine, key=os.path.getmtime)) > 3600:
+        stamp = datetime.datetime.now().strftime("%Y-%m-%d_%H%M")
+        shutil.copy2(book, os.path.join(BACKUPS, f"BACKUP_{stamp}_{os.path.basename(book)}"))
+        mine = sorted(f for f in glob.glob(os.path.join(BACKUPS, "*.xlsx")) if not os.path.basename(f).startswith("~$"))
+    for old in sorted(mine, key=os.path.getmtime)[:-30]:   # keep the newest 30
+        try:
+            os.remove(old)
+        except OSError:
+            pass   # a backup open in Excel stays until it is closed
+    notes_to_start_here(wb)
     fd, tmp = tempfile.mkstemp(suffix=".xlsx", dir=os.path.dirname(book))
     os.close(fd)
     try:
@@ -72,6 +82,31 @@ def save(wb, book):
     finally:
         if os.path.exists(tmp):
             os.remove(tmp)
+
+
+def notes_to_start_here(wb):
+    """Cell notes (comments) saved by openpyxl make this workbook impossible for Excel to open.
+    Move every note's text into a COLUMN NOTES block on Start Here, then remove the note."""
+    found = []
+    for ws in wb:
+        for row in ws.iter_rows():
+            for c in row:
+                if c.comment is not None:
+                    found.append((f"{ws.title}!{c.coordinate}", " ".join(str(c.comment.text).split())))
+                    c.comment = None
+    if not found or "Start Here" not in wb.sheetnames:
+        return
+    sh = wb["Start Here"]
+    have = {s(sh.cell(r, 3).value) for r in range(1, sh.max_row + 1)}
+    if not any(s(sh.cell(r, 2).value) == "COLUMN NOTES" for r in range(1, sh.max_row + 1)):
+        head = next((sh.cell(r, 2) for r in range(1, sh.max_row + 1) if s(sh.cell(r, 2).value) == "WORKFLOW"), sh["B2"])
+        cell = sh.cell(sh.max_row + 2, 2, "COLUMN NOTES")
+        cell.font, cell.fill = copy.copy(head.font), copy.copy(head.fill)
+    for where, text in found:
+        if text not in have:
+            r = sh.max_row + 1
+            sh.cell(r, 2, where)
+            sh.cell(r, 3, text)
 
 
 def headers(ws):
@@ -160,7 +195,7 @@ def add_start_here_notes(wb):
         ("AUTOMATED (Hindi + English)", None),
         ("What Claude does", "prompts/auto/RUN_TOPICS.md keeps Content stocked with Short topics. prompts/auto/RUN_DAILY.md picks the next one and writes videos/<Topic_ID>/: research.md, script.md, and hi/ + en/ each with spec.json, voice_script.txt, youtube.txt. Topic → Status 'Scene file'; one row per language in the Videos sheet → 'Ready for voice'."),
         ("1. Approve facts", "Read videos/<Topic_ID>/research.md (OWNER CHECK lists the claims to look at). Content: Facts_Verified = Y."),
-        ("2. Voice", "Paste hi/voice_script.txt and en/voice_script.txt into ElevenLabs (Eleven v4). Save each as audio.mp3 in its folder. Videos: Voice_Done = Y, Status = Voiced."),
+        ("2. Voice", "Paste hi/voice_script.txt and en/voice_script.txt into ElevenLabs (Eleven v4). Save each as audio.mp3 in its folder, then run python tools/align.py videos/<Topic_ID>/hi (and /en) for exact timing. Videos: Voice_Done = Y, Status = Voiced."),
         ("3. Preview + render", "studio_engine.html → Open video folder → videos/<Topic_ID>/hi (then en). Render with tools/render.py. Videos: Render_Done = Y, Status = Rendered."),
         ("4. Upload", "Copy Title, Description, Tags and Pinned_Comment from the Videos sheet (or from youtube.txt). Fill Upload_Date + Video_URL, Status = Uploaded."),
         ("Tracker edits", "The automation edits this file only with tools/tracker.py: close Excel before a run, or the run waits. Backups: backups/tracker/."),
@@ -266,6 +301,28 @@ def cmd_set(a):
         cell.value = coerce(v) if v != "" else None
     save(wb, a.book)
     out(f"{a.topic}: " + ", ".join(a.pairs))
+
+
+def cmd_set_video(a):
+    wb = load(a.book, a.wait)
+    if "Videos" not in wb.sheetnames:
+        sys.exit("ERROR: no Videos sheet (run: python tools/tracker.py init)")
+    ws = wb["Videos"]; h = headers(ws)
+    r = next((rr for rr, d in rows(ws) if s(d.get("Video_ID")) == a.video), None)
+    if not r:
+        sys.exit(f"ERROR: Video_ID {a.video} not found in Videos")
+    for kv in a.pairs:
+        if "=" not in kv:
+            sys.exit(f"ERROR: expected Field=Value, got {kv!r}")
+        k, v = kv.split("=", 1)
+        if k not in h:
+            sys.exit(f"ERROR: no column {k!r} in Videos (columns: {', '.join(h)})")
+        cell = ws.cell(r, h[k])
+        if isinstance(cell.value, str) and cell.value.startswith("="):
+            sys.exit(f"ERROR: {k} is a formula column")
+        cell.value = coerce(v) if v != "" else None
+    save(wb, a.book)
+    out(f"{a.video}: " + ", ".join(a.pairs))
 
 
 def cmd_used(a):
@@ -390,6 +447,13 @@ def cmd_init(a):
     out(f"Videos sheet: {'added' if made else 'already there'} · Start Here notes: {'added' if noted else 'already there'}")
 
 
+def cmd_repair(a):
+    """Re-save the tracker so Excel can open it (moves cell notes to Start Here)."""
+    wb = load(a.book, a.wait)
+    save(wb, a.book)
+    out("tracker re-saved; cell notes (if any) moved to Start Here → COLUMN NOTES")
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -399,9 +463,10 @@ def main():
     ap.add_argument("--book", default=BOOK, help="path to the tracker .xlsx")
     ap.add_argument("--wait", type=int, default=0, help="seconds to wait while the workbook is open in Excel")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("summary", "next", "used", "init"):
+    for name in ("summary", "next", "used", "init", "repair"):
         sub.add_parser(name)
     p = sub.add_parser("set"); p.add_argument("topic"); p.add_argument("pairs", nargs="+")
+    p = sub.add_parser("set-video"); p.add_argument("video"); p.add_argument("pairs", nargs="+")
     p = sub.add_parser("add-topics"); p.add_argument("csv")
     p = sub.add_parser("add-video"); p.add_argument("folder")
     p = sub.add_parser("add-asset"); p.add_argument("topic"); p.add_argument("asset"); p.add_argument("substitute", nargs="?", default="")
@@ -415,7 +480,7 @@ def main():
             del argv[i:i + 2]
     a = ap.parse_args(glob_args + argv)
     {"summary": cmd_summary, "next": cmd_next, "set": cmd_set, "used": cmd_used, "add-topics": cmd_add_topics,
-     "add-video": cmd_add_video, "add-asset": cmd_add_asset, "init": cmd_init}[a.cmd](a)
+     "add-video": cmd_add_video, "add-asset": cmd_add_asset, "init": cmd_init, "repair": cmd_repair, "set-video": cmd_set_video}[a.cmd](a)
 
 
 if __name__ == "__main__":
