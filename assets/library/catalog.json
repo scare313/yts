@@ -1,0 +1,298 @@
+{
+ "puppets": {
+  "gov": {
+   "who": "Portuguese colonial governor-general in khaki officer's uniform and peaked cap, grey moustache",
+   "region": "Portugal / Portuguese Goa",
+   "era": [
+    1950,
+    1965
+   ],
+   "side": "Portuguese colonial authority",
+   "look": "khaki uniform, peaked cap, grey moustache",
+   "tags": [
+    "officer",
+    "colonial",
+    "governor"
+   ],
+   "used_in": [
+    "T-261208-01"
+   ],
+   "status": "rigged"
+  },
+  "gen": {
+   "who": "Indian Army general in olive uniform with tricolour sash, black moustache",
+   "region": "India",
+   "era": [
+    1947,
+    1975
+   ],
+   "side": "Indian armed forces (post-independence)",
+   "look": "olive uniform, tricolour sash, moustache",
+   "tags": [
+    "army",
+    "general",
+    "officer"
+   ],
+   "used_in": [
+    "T-261208-01"
+   ],
+   "status": "rigged"
+  },
+  "wife": {
+   "who": "An officer's wife in a blue dress, hair in a bun",
+   "region": "Portugal / colonial families",
+   "era": [
+    1945,
+    1965
+   ],
+   "side": "civilian family of an official",
+   "look": "blue dress, anxious face",
+   "tags": [
+    "woman",
+    "family"
+   ],
+   "used_in": [
+    "T-261208-01"
+   ],
+   "status": "rigged"
+  },
+  "girl": {
+   "who": "A young daughter in a yellow dress with plaits",
+   "region": "Portugal / colonial families",
+   "era": [
+    1945,
+    1965
+   ],
+   "side": "civilian family of an official",
+   "look": "yellow dress, plaits",
+   "tags": [
+    "child",
+    "girl",
+    "family"
+   ],
+   "used_in": [
+    "T-261208-01"
+   ],
+   "status": "rigged"
+  },
+  "king": {
+   "who": "A King-Emperor in coronation robes and crown, short beard",
+   "region": "Britain / British Raj",
+   "era": [
+    1900,
+    1936
+   ],
+   "side": "the British Crown",
+   "look": "red-and-ermine robe, gold crown",
+   "tags": [
+    "monarch",
+    "crown"
+   ],
+   "used_in": [
+    "T-261208-12"
+   ],
+   "status": "rigged"
+  },
+  "viceroy": {
+   "who": "A British viceroy / senior official in dark court uniform, plumed cocked hat, grey whiskers; also the Durbar crowd",
+   "region": "British India",
+   "era": [
+    1900,
+    1936
+   ],
+   "side": "the British Raj",
+   "look": "dark court uniform, gold braid, sash, plumed hat",
+   "tags": [
+    "viceroy",
+    "official",
+    "court",
+    "crowd"
+   ],
+   "used_in": [
+    "T-261208-12",
+    "T-261208-13"
+   ],
+   "status": "rigged"
+  },
+  "queen": {
+   "who": "An Elizabethan queen with crown, ruff and red gown",
+   "region": "England",
+   "era": [
+    1558,
+    1603
+   ],
+   "side": "the English Crown",
+   "look": "red gown, white ruff, crown",
+   "tags": [
+    "monarch",
+    "queen",
+    "tudor"
+   ],
+   "used_in": [
+    "T-261208-15"
+   ],
+   "status": "rigged"
+  },
+  "merchant": {
+   "who": "A London merchant with a tall black hat, beard and ruff",
+   "region": "England / London trade",
+   "era": [
+    1590,
+    1700
+   ],
+   "side": "the London merchant company",
+   "look": "tall hat, doublet, beard",
+   "tags": [
+    "merchant",
+    "trader"
+   ],
+   "used_in": [
+    "T-261208-15"
+   ],
+   "status": "rigged"
+  },
+  "cgov": {
+   "who": "An East India Company governor in a red coat and tricorne",
+   "region": "Company India (Bengal, Madras, Bombay)",
+   "era": [
+    1700,
+    1800
+   ],
+   "side": "the East India Company",
+   "look": "red coat, tricorne, powdered look",
+   "tags": [
+    "company",
+    "governor",
+    "officer"
+   ],
+   "used_in": [
+    "T-261208-15"
+   ],
+   "status": "rigged"
+  },
+  "lady": {
+   "who": "An Edwardian lady in a long pale dress and wide feathered hat",
+   "region": "British India / Britain",
+   "era": [
+    1900,
+    1920
+   ],
+   "side": "a British official's wife",
+   "look": "pale dress, lace collar, feathered hat",
+   "tags": [
+    "woman",
+    "edwardian",
+    "wife"
+   ],
+   "used_in": [
+    "T-261208-13"
+   ],
+   "status": "rigged",
+   "sheet": "lady",
+   "file": "sheet-lady.png",
+   "prompt": "Character design sheet for a paper puppet (cut-out paper doll) that will be animated with code. An Edwardian lady of 1912 in a long pale dress with a high lace collar and a wide-brimmed feathered hat, hair pinned up, a calm composed face. Our own original cartoon design, not a portrait of any real person: oversized round head, simple dot eyes, bold expressive eyebrows, tiny body. Match the attached reference sheet exactly in style (flat-coloured paper cut-out pieces with slightly rough hand-cut edges, subtle paper texture, brass split-pin rivets at every joint, same oversized round head and tiny body proportions, same layout with clear gaps) on a pure flat chroma-green background (#00B140). Pieces, every one separated with clear gaps: four head variants in a row at the top (calm, shouting angry, smug, worried and tired), then below: torso, left upper arm, left forearm with hand, right upper arm, right forearm with hand, left leg with boot, right leg with boot, the wide-brimmed feathered hat as its own piece, a folded plain cream letter (no writing) as its own piece, a pen as its own piece. A small brass split-pin dot marks each joint position on each piece (a rivet at the chin of every head). No text, no labels, no cast shadows on the green background, nothing overlapping.",
+   "props": [
+    "pen",
+    "slip"
+   ],
+   "first_used": "T-261208-13",
+   "added": "2026-12-11"
+  },
+  "servant": {
+   "who": "A palace attendant in a white long coat, red sash and big white turban",
+   "region": "North India / Delhi",
+   "era": [
+    1850,
+    1930
+   ],
+   "side": "household staff of a ruler or official",
+   "look": "white coat, red sash, turban",
+   "tags": [
+    "attendant",
+    "servant"
+   ],
+   "used_in": [
+    "T-261208-13"
+   ],
+   "status": "rigged",
+   "sheet": "servant",
+   "file": "sheet-servant.png",
+   "prompt": "Character design sheet for a paper puppet (cut-out paper doll) that will be animated with code. A loyal palace attendant of 1912 in a white long coat with a red sash and a large white turban, neat moustache, alert eyes. Our own original cartoon design, not a portrait of any real person: oversized round head, simple dot eyes, bold expressive eyebrows, tiny body. Match the attached reference sheet exactly in style (flat-coloured paper cut-out pieces with slightly rough hand-cut edges, subtle paper texture, brass split-pin rivets at every joint, same oversized round head and tiny body proportions, same layout with clear gaps) on a pure flat chroma-green background (#00B140). Pieces, every one separated with clear gaps: four head variants in a row at the top (calm, shouting angry, smug, worried and tired), then below: torso, left upper arm, left forearm with hand, right upper arm, right forearm with hand, left leg with boot, right leg with boot, the white turban as its own piece, a folded plain cream letter (no writing) as its own piece, a pen as its own piece. A small brass split-pin dot marks each joint position on each piece (a rivet at the chin of every head). No text, no labels, no cast shadows on the green background, nothing overlapping.",
+   "props": [
+    "pen",
+    "slip"
+   ],
+   "first_used": "T-261208-13",
+   "added": "2026-12-11"
+  },
+  "revolutionary": {
+   "who": "A young Bengali revolutionary in white dhoti, kurta and shawl, round spectacles",
+   "region": "Bengal / Delhi",
+   "era": [
+    1905,
+    1925
+   ],
+   "side": "the Indian freedom movement (revolutionary wing)",
+   "look": "white dhoti and kurta, shawl, spectacles",
+   "tags": [
+    "revolutionary",
+    "young man",
+    "freedom struggle"
+   ],
+   "used_in": [
+    "T-261208-13"
+   ],
+   "status": "rigged",
+   "sheet": "revolutionary",
+   "file": "sheet-revolutionary.png",
+   "prompt": "Character design sheet for a paper puppet (cut-out paper doll) that will be animated with code. A young Bengali revolutionary of 1912 in a plain white dhoti and a simple kurta with a shawl over one shoulder, round spectacles, thin and determined, bare head with short dark hair. Our own original cartoon design, not a portrait of any real person: oversized round head, simple dot eyes, bold expressive eyebrows, tiny body. Match the attached reference sheet exactly in style (flat-coloured paper cut-out pieces with slightly rough hand-cut edges, subtle paper texture, brass split-pin rivets at every joint, same oversized round head and tiny body proportions, same layout with clear gaps) on a pure flat chroma-green background (#00B140). Pieces, every one separated with clear gaps: four head variants in a row at the top (calm, shouting angry, smug, worried and tired), then below: torso, left upper arm, left forearm with hand, right upper arm, right forearm with hand, left leg with boot, right leg with boot, a rolled cloth shoulder-bag as its own piece, a folded plain cream letter (no writing) as its own piece, a pen as its own piece. A small brass split-pin dot marks each joint position on each piece (a rivet at the chin of every head). No text, no labels, no cast shadows on the green background, nothing overlapping.",
+   "props": [
+    "pen",
+    "slip"
+   ],
+   "first_used": "T-261208-13",
+   "added": "2026-12-11"
+  }
+ },
+ "maps": {
+  "goa": {
+   "what": "A detailed coast of Goa (Arabian Sea on the left)",
+   "note": "Use for Goa-only stories; params.focus zooms"
+  },
+  "india": {
+   "what": "A coarse subcontinent outline with Surat, Bombay, Calcutta, Madras, Delhi, Goa; named areas surat bengal madras bombay",
+   "note": "Crude when zoomed: fine only when 12 or more degrees of latitude show; focus {lat,lon,span}"
+  }
+ },
+ "panels": {
+  "map_desk": {
+   "what": "printed map, a desk, a paper lands, a puppet rises behind it"
+  },
+  "hand_slip": {
+   "what": "dark panel: a faceless paper hand holds an order; ink burst"
+  },
+  "map_patch": {
+   "what": "the old patch on the map, a bigger one creeping in with its general"
+  },
+  "quay_ship": {
+   "what": "a card ship, a family walking toward it, a puppet waving them aboard"
+  },
+  "choice": {
+   "what": "the other side advances; the puppet holds the order and lays it down"
+  },
+  "sign_stamp": {
+   "what": "a puppet signs; a stamp from the other authority lands"
+  },
+  "map_pin_title": {
+   "what": "the place after it all; a pin drops; the title card slaps in"
+  },
+  "stage": {
+   "what": "anything else: a background (map/dark/quay/hall/color) plus timed items (puppet, crowd, prop, throne, crown, desk, slipcard, patch, pin, flag, label, tag, stamp, title, ship)"
+  }
+ },
+ "wanted": [
+  "An elephant (with howdah) item for the stage panel: T-261208-13 uses a howdah on a stand",
+  "A street / bazaar background (Chandni Chowk): T-261208-13 uses a plain colour",
+  "Indian civilians crowd (turbans, dhotis): crowds are currently one puppet repeated"
+ ]
+}

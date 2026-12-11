@@ -16,6 +16,8 @@ pack that is ready and say clearly what is not.
    hidden behind the caption box, captions readable, no wrong-language text, puppets not overlapping, the map showing the place the narration names (a pin or area off-screen is a fix: `params.focus`), the title card visible at the end.
    If something is wrong that you can fix by changing `comic/spec.json` (a position, a text, a param), fix it and re-run with `--force`
    for that language, at most twice. Never edit the page, rigs, other tools or the engine.
+   The run also files every newly rigged puppet into the asset library (`assets/library/catalog.json`, readable version `CATALOG.md`).
+   After the videos, run `python tools/library.py sync` once more (it refreshes the "used in" lists and CATALOG.md), and mention in the report which puppets were added.
 3. Update the tracker for each finished language video:
    `python tools/tracker.py set-video <Video_ID> Status=Rendered Render_Done=Y Notes="auto-finished <date>"`
    (Video_ID is `<Topic_ID>-hi` / `<Topic_ID>-en`). Videos where align.py was unsure: `Notes="needs a look: <reason>"`, Status unchanged.

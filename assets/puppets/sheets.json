@@ -39,5 +39,17 @@
  "cgov": {
   "file": "sheet-cgov.png",
   "grow": 7
+ },
+ "lady": {
+  "file": "sheet-lady.png",
+  "grow": 7
+ },
+ "servant": {
+  "file": "sheet-servant.png",
+  "grow": 7
+ },
+ "revolutionary": {
+  "file": "sheet-revolutionary.png",
+  "grow": 7
  }
 }

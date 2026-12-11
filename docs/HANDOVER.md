@@ -24,6 +24,7 @@ Two looks exist:
 |---|---|---|---|
 | `T-261208-01` Goa 1961 (Salazar's order, the governor who surrendered) | complete, voices hi+en recorded | yes | comic videos re-rendered portrait full-bleed 2026-12-10, ready to upload |
 | `T-261208-12` Delhi Durbar 1911 | complete (diorama pack) + comic plan | yes | comic videos re-rendered portrait full-bleed 2026-12-10; puppets `king`, `viceroy` rigged |
+| `T-261208-13` Delhi 1912 bomb on the Viceroy's elephant | complete | yes (written + tested by hand as a Phase 1 trial) | **finished hi+en in portrait**; puppets `lady`, `servant`, `revolutionary` are the first the library registered |
 | `T-261208-15` East India Company charter 1600 | complete, comic plan written by the daily run | yes | **waiting for the owner's voice files** (`hi/audio.mp3`, `en/audio.mp3`); puppets `queen`, `merchant`, `cgov` rigged |
 | `T-261208-02` Kakori, `-05` Port Blair | complete diorama packs | no | waiting for voice |
 | 14 more topics | tracker backlog (`History_Studio_Tracker.xlsx`, Content sheet) | — | not started |
@@ -150,6 +151,16 @@ or needs a look; the output says exactly which file is missing. `python tools/co
   plus foley from the page's event list; the voice is the owner's recording; music sits ~8 dB under the voice, mastered −14 LUFS.
 - **Cell of known limits:** diary/charter text types in live (a still can show half a line); crowds are one puppet repeated; the India
   outline is crude when zoomed; no panel for ceremonies beyond `stage`; maps exist only for Goa and India.
+
+## 6b. The asset library (reuse before you create)
+
+`assets/library/catalog.json` (data) and `assets/library/CATALOG.md` (generated, what Phase 1 reads) list every puppet, map and panel kind:
+who it is, era `[from,to]`, region, side it personifies, look, sheet/rig, Gemini prompt, and the packs that used it. Tool: `tools/library.py`
+(`find --era 1912 --region Delhi --text servant`, `list`, `sync`, `register`). **Phase 1 searches it before declaring a `new_puppets` entry**
+(Stage 3C); `verify_pack.py` warns when a plan re-declares a catalogued puppet or omits `who/era/region/side/look`. **Phase 2 files every newly
+rigged puppet into it** (`comic_finish.py` → `library.register`) and re-syncs "used in"; new sheets are re-saved losslessly smaller.
+`catalog.json` also has a `wanted` list (things plans needed that do not exist yet: elephant item, street background, Indian crowd).
+Entries for the first nine puppets were written by hand; edit their descriptions in `catalog.json` if they are wrong, then `sync`.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 ## 7. Bugs and traps already hit (so you do not repeat them)

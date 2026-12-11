@@ -438,6 +438,16 @@ def check_comic(folder, nscenes, R):
                 if k == "en" and isinstance(v, dict) and any(DEVANAGARI.search(str(x)) for x in v.values()): R.err(where, f"{path}.en: Devanagari in the English text")
                 walk_text(v, f"{path}.{k}")
     walk_text(cs.get("text", {}), "text"); walk_text(cs.get("title", {}), "title")
+    lib = {}
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "library", "catalog.json"), encoding="utf-8") as fh: lib = (json.load(fh).get("puppets") or {})
+    except Exception: pass
+    for nk, ni in (cs.get("new_puppets") or {}).items():
+        if nk in lib and nk in rigs and not str(where).endswith("library"):
+            R.warn(where, f"new_puppets {nk!r} is already in the library (assets/library/CATALOG.md): reuse it instead of declaring it again")
+        elif nk not in rigs:
+            missing = [f for f in ("who", "era", "region", "side", "look") if not (ni or {}).get(f)]
+            if missing: R.warn(where, f"new_puppets {nk!r}: add {', '.join(missing)} so the library can catalogue it for later Shorts")
     for i, s in enumerate(sc):
         n = i + 1; kind = COMIC_KINDS.get(s.get("panel"))
         if not kind:
@@ -468,6 +478,17 @@ def check_comic(folder, nscenes, R):
         check_comic_view(cs, s, n, where, R)
     for L in (cs.get("music") or {}).get("layers", []):
         if L.get("k") not in COMIC_LAYERS: R.err(where, f"music layer {L.get('k')!r} unknown (allowed: {', '.join(sorted(COMIC_LAYERS))})")
+        else:
+            need = ["scene"] if L["k"] in ("silence", "pluck") else ["scenes"]
+            if L["k"] == "silence": need += ["from", "to"]
+            if L["k"] == "pluck": need += ["at", "note"]
+            if L["k"] in ("drone",): need += ["notes"]
+            if L["k"] == "arp": need += ["chords"]
+            if L["k"] == "melody": need += ["phrase"]
+            for f in need:
+                if f not in L: R.err(where, f"music layer {L['k']!r} needs {f!r} (the finishing run's mixer stops without it)")
+            if "scenes" in need and isinstance(L.get("scenes"), list) and (len(L["scenes"]) != 2 or max(L["scenes"]) >= len(sc)):
+                R.err(where, f"music layer {L['k']!r}: scenes must be [first, last] scene index (0-based, below {len(sc)})")
     if not (cs.get("music") or {}).get("bpm"): R.err(where, "music.bpm missing")
 
 

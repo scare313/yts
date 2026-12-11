@@ -1,0 +1,704 @@
+{
+ "sheets": {},
+ "map": "india",
+ "text": {},
+ "title": {
+  "en": {
+   "main": "THE DELHI BOMB",
+   "sub": "DELHI · 23 DECEMBER 1912"
+  },
+  "hi": {
+   "main": "दिल्ली का बम",
+   "sub": "दिल्ली · 23 दिसंबर 1912"
+  }
+ },
+ "new_puppets": {
+  "lady": {
+   "sheet": "lady",
+   "preview_as": "wife",
+   "prompt": "Character design sheet for a paper puppet (cut-out paper doll) that will be animated with code. An Edwardian lady of 1912 in a long pale dress with a high lace collar and a wide-brimmed feathered hat, hair pinned up, a calm composed face. Our own original cartoon design, not a portrait of any real person: oversized round head, simple dot eyes, bold expressive eyebrows, tiny body. Match the attached reference sheet exactly in style (flat-coloured paper cut-out pieces with slightly rough hand-cut edges, subtle paper texture, brass split-pin rivets at every joint, same oversized round head and tiny body proportions, same layout with clear gaps) on a pure flat chroma-green background (#00B140). Pieces, every one separated with clear gaps: four head variants in a row at the top (calm, shouting angry, smug, worried and tired), then below: torso, left upper arm, left forearm with hand, right upper arm, right forearm with hand, left leg with boot, right leg with boot, the wide-brimmed feathered hat as its own piece, a folded plain cream letter (no writing) as its own piece, a pen as its own piece. A small brass split-pin dot marks each joint position on each piece (a rivet at the chin of every head). No text, no labels, no cast shadows on the green background, nothing overlapping.",
+   "who": "An Edwardian lady in a long pale dress and wide feathered hat",
+   "era": [
+    1900,
+    1920
+   ],
+   "region": "British India / Britain",
+   "side": "a British official's wife",
+   "look": "pale dress, lace collar, feathered hat"
+  },
+  "servant": {
+   "sheet": "servant",
+   "preview_as": "gen",
+   "prompt": "Character design sheet for a paper puppet (cut-out paper doll) that will be animated with code. A loyal palace attendant of 1912 in a white long coat with a red sash and a large white turban, neat moustache, alert eyes. Our own original cartoon design, not a portrait of any real person: oversized round head, simple dot eyes, bold expressive eyebrows, tiny body. Match the attached reference sheet exactly in style (flat-coloured paper cut-out pieces with slightly rough hand-cut edges, subtle paper texture, brass split-pin rivets at every joint, same oversized round head and tiny body proportions, same layout with clear gaps) on a pure flat chroma-green background (#00B140). Pieces, every one separated with clear gaps: four head variants in a row at the top (calm, shouting angry, smug, worried and tired), then below: torso, left upper arm, left forearm with hand, right upper arm, right forearm with hand, left leg with boot, right leg with boot, the white turban as its own piece, a folded plain cream letter (no writing) as its own piece, a pen as its own piece. A small brass split-pin dot marks each joint position on each piece (a rivet at the chin of every head). No text, no labels, no cast shadows on the green background, nothing overlapping.",
+   "who": "A palace attendant in a white long coat, red sash and big white turban",
+   "era": [
+    1850,
+    1930
+   ],
+   "region": "North India / Delhi",
+   "side": "household staff of a ruler or official",
+   "look": "white coat, red sash, turban"
+  },
+  "revolutionary": {
+   "sheet": "revolutionary",
+   "preview_as": "gen",
+   "prompt": "Character design sheet for a paper puppet (cut-out paper doll) that will be animated with code. A young Bengali revolutionary of 1912 in a plain white dhoti and a simple kurta with a shawl over one shoulder, round spectacles, thin and determined, bare head with short dark hair. Our own original cartoon design, not a portrait of any real person: oversized round head, simple dot eyes, bold expressive eyebrows, tiny body. Match the attached reference sheet exactly in style (flat-coloured paper cut-out pieces with slightly rough hand-cut edges, subtle paper texture, brass split-pin rivets at every joint, same oversized round head and tiny body proportions, same layout with clear gaps) on a pure flat chroma-green background (#00B140). Pieces, every one separated with clear gaps: four head variants in a row at the top (calm, shouting angry, smug, worried and tired), then below: torso, left upper arm, left forearm with hand, right upper arm, right forearm with hand, left leg with boot, right leg with boot, a rolled cloth shoulder-bag as its own piece, a folded plain cream letter (no writing) as its own piece, a pen as its own piece. A small brass split-pin dot marks each joint position on each piece (a rivet at the chin of every head). No text, no labels, no cast shadows on the green background, nothing overlapping.",
+   "who": "A young Bengali revolutionary in white dhoti, kurta and shawl, round spectacles",
+   "era": [
+    1905,
+    1925
+   ],
+   "region": "Bengal / Delhi",
+   "side": "the Indian freedom movement (revolutionary wing)",
+   "look": "white dhoti and kurta, shawl, spectacles"
+  }
+ },
+ "scenes": [
+  {
+   "panel": "stage",
+   "slot": "A0",
+   "params": {
+    "bg": {
+     "type": "color",
+     "color": "#E4CC95"
+    },
+    "cues": {
+     "ev": [
+      {
+       "s": 0.3,
+       "type": "slide"
+      },
+      {
+       "f": 0.45,
+       "type": "land"
+      }
+     ]
+    },
+    "items": [
+     {
+      "type": "tag",
+      "x": 40,
+      "y": 36,
+      "text": "1912",
+      "sub": {
+       "en": "23 DECEMBER",
+       "hi": "23 दिसंबर"
+      }
+     },
+     {
+      "type": "label",
+      "x": 800,
+      "y": 230,
+      "text": {
+       "en": "CHANDNI CHOWK, DELHI",
+       "hi": "चाँदनी चौक, दिल्ली"
+      },
+      "size": 46,
+      "align": "center",
+      "color": "#5A1F1B"
+     },
+     {
+      "type": "crowd",
+      "keys": [
+       "servant"
+      ],
+      "n": 12,
+      "cols": 6,
+      "x": 800,
+      "y": 700,
+      "s": 0.1,
+      "dx": 190,
+      "dy": 50,
+      "seed": 3,
+      "f": 0
+     },
+     {
+      "type": "throne",
+      "x": 800,
+      "y": 520,
+      "s": 0.9,
+      "in": "pop",
+      "f": 0.05
+     },
+     {
+      "type": "puppet",
+      "key": "viceroy",
+      "x": 800,
+      "y": 560,
+      "s": 0.26,
+      "head": 0,
+      "idle": true,
+      "f": 0.2,
+      "in": "rise",
+      "pose": {
+       "shA": 6,
+       "shB": 6
+      }
+     }
+    ]
+   },
+   "text": {}
+  },
+  {
+   "panel": "stage",
+   "slot": "A1",
+   "params": {
+    "bg": {
+     "type": "color",
+     "color": "#E4CC95"
+    },
+    "cues": {
+     "ev": [
+      {
+       "f": 0.3,
+       "type": "hop"
+      }
+     ]
+    },
+    "items": [
+     {
+      "type": "tag",
+      "x": 40,
+      "y": 36,
+      "text": "1912",
+      "sub": {
+       "en": "THE HOWDAH",
+       "hi": "हौदा"
+      }
+     },
+     {
+      "type": "throne",
+      "x": 700,
+      "y": 560,
+      "s": 0.95,
+      "in": "pop",
+      "f": 0.0
+     },
+     {
+      "type": "puppet",
+      "key": "viceroy",
+      "x": 630,
+      "y": 610,
+      "s": 0.25,
+      "head": 0,
+      "idle": true,
+      "f": 0.05,
+      "in": "rise"
+     },
+     {
+      "type": "puppet",
+      "key": "lady",
+      "x": 790,
+      "y": 610,
+      "s": 0.25,
+      "head": 0,
+      "idle": true,
+      "f": 0.3,
+      "in": "rise"
+     },
+     {
+      "type": "puppet",
+      "key": "servant",
+      "x": 1150,
+      "y": 780,
+      "s": 0.22,
+      "head": 0,
+      "flip": true,
+      "idle": true,
+      "f": 0.55,
+      "in": "slide_r"
+     },
+     {
+      "type": "label",
+      "x": 1300,
+      "y": 560,
+      "text": {
+       "en": "ATTENDANT",
+       "hi": "सेवक"
+      },
+      "size": 32,
+      "align": "center",
+      "color": "#2B2219",
+      "f": 0.6,
+      "in": "fade"
+     }
+    ]
+   },
+   "text": {}
+  },
+  {
+   "panel": "stage",
+   "slot": "B0",
+   "params": {
+    "bg": {
+     "type": "dark"
+    },
+    "cues": {
+     "ev": [
+      {
+       "f": 0.3,
+       "type": "thud"
+      },
+      {
+       "f": 0.3,
+       "type": "slap"
+      }
+     ],
+     "sh": [
+      {
+       "f": 0.3,
+       "amp": 22
+      }
+     ]
+    },
+    "items": [
+     {
+      "type": "label",
+      "x": 350,
+      "y": 110,
+      "text": {
+       "en": "FROM THE ROOFTOP",
+       "hi": "छत से"
+      },
+      "size": 40,
+      "align": "center",
+      "color": "#D9C9A0"
+     },
+     {
+      "type": "patch",
+      "poly": [
+       [
+        500,
+        460
+       ],
+       [
+        570,
+        540
+       ],
+       [
+        690,
+        500
+       ],
+       [
+        620,
+        620
+       ],
+       [
+        730,
+        700
+       ],
+       [
+        600,
+        700
+       ],
+       [
+        630,
+        820
+       ],
+       [
+        500,
+        730
+       ],
+       [
+        390,
+        820
+       ],
+       [
+        420,
+        700
+       ],
+       [
+        280,
+        720
+       ],
+       [
+        380,
+        620
+       ],
+       [
+        310,
+        500
+       ],
+       [
+        430,
+        540
+       ]
+      ],
+      "color": "#B8473B",
+      "f": 0.3,
+      "in": "pop"
+     },
+     {
+      "type": "puppet",
+      "key": "viceroy",
+      "x": 350,
+      "y": 880,
+      "s": 0.28,
+      "head": 3,
+      "f": 0.0,
+      "idle": true
+     },
+     {
+      "type": "label",
+      "x": 350,
+      "y": 470,
+      "text": {
+       "en": "BANG",
+       "hi": "धमाका"
+      },
+      "size": 80,
+      "align": "center",
+      "color": "#F6EBA8",
+      "f": 0.32,
+      "in": "pop"
+     }
+    ]
+   },
+   "text": {}
+  },
+  {
+   "panel": "stage",
+   "slot": "A2",
+   "params": {
+    "bg": {
+     "type": "color",
+     "color": "#D9C9A0"
+    },
+    "items": [
+     {
+      "type": "tag",
+      "x": 40,
+      "y": 36,
+      "text": "1912",
+      "sub": {
+       "en": "THE VICEROY LIVES",
+       "hi": "वायसराय बच गए"
+      }
+     },
+     {
+      "type": "puppet",
+      "key": "viceroy",
+      "x": 800,
+      "y": 640,
+      "s": 0.36,
+      "head": 3,
+      "headAt": [
+       [
+        0.0,
+        3
+       ],
+       [
+        0.6,
+        0
+       ]
+      ],
+      "f": 0.0,
+      "idle": true,
+      "pose": {
+       "shA": 10,
+       "shB": 10,
+       "neck": -4
+      }
+     }
+    ]
+   },
+   "text": {}
+  },
+  {
+   "panel": "stage",
+   "slot": "B1",
+   "params": {
+    "bg": {
+     "type": "dark"
+    },
+    "items": [
+     {
+      "type": "label",
+      "x": 350,
+      "y": 110,
+      "text": {
+       "en": "WHO THREW IT?",
+       "hi": "किसने फेंका?"
+      },
+      "size": 42,
+      "align": "center",
+      "color": "#D9C9A0"
+     },
+     {
+      "type": "puppet",
+      "key": "revolutionary",
+      "x": 350,
+      "y": 800,
+      "s": 0.36,
+      "head": 3,
+      "idle": true,
+      "f": 0.05,
+      "in": "rise"
+     },
+     {
+      "type": "label",
+      "x": 350,
+      "y": 240,
+      "text": {
+       "en": "NOT CLEAR",
+       "hi": "साफ़ नहीं"
+      },
+      "size": 60,
+      "align": "center",
+      "color": "#F6EBA8",
+      "f": 0.4,
+      "in": "pop"
+     }
+    ]
+   },
+   "text": {}
+  },
+  {
+   "panel": "stage",
+   "slot": "A3",
+   "params": {
+    "bg": {
+     "type": "color",
+     "color": "#E9DDBE"
+    },
+    "cues": {
+     "ev": [
+      {
+       "f": 0.3,
+       "type": "pen"
+      }
+     ]
+    },
+    "items": [
+     {
+      "type": "tag",
+      "x": 40,
+      "y": 36,
+      "text": "1912",
+      "sub": {
+       "en": "THE PLOT",
+       "hi": "साज़िश"
+      }
+     },
+     {
+      "type": "puppet",
+      "key": "revolutionary",
+      "x": 560,
+      "y": 700,
+      "s": 0.36,
+      "head": 2,
+      "headAt": [
+       [
+        0.0,
+        0
+       ],
+       [
+        0.5,
+        2
+       ]
+      ],
+      "idle": true,
+      "f": 0.0
+     },
+     {
+      "type": "slipcard",
+      "w": 560,
+      "h": 330,
+      "rot": 2,
+      "s": 0.5,
+      "f": 0.3,
+      "lines": [
+       {
+        "en": "The plot's leader.",
+        "hi": "साज़िश का मुखिया।"
+       },
+       {
+        "en": "Some sources name",
+        "hi": "कुछ स्रोत उसे भी"
+       },
+       {
+        "en": "him as a thrower too.",
+        "hi": "फेंकने वाला मानते हैं।"
+       }
+      ],
+      "v": {
+       "x": 240,
+       "y": 260,
+       "w": 760,
+       "h": 300
+      },
+      "x": 0,
+      "y": 0
+     }
+    ]
+   },
+   "text": {}
+  },
+  {
+   "panel": "stage",
+   "slot": "A4",
+   "params": {
+    "bg": {
+     "type": "quay"
+    },
+    "cues": {
+     "ev": [
+      {
+       "s": 0.4,
+       "type": "slide"
+      },
+      {
+       "f": 0.8,
+       "type": "horn"
+      }
+     ]
+    },
+    "items": [
+     {
+      "type": "tag",
+      "x": 40,
+      "y": 36,
+      "text": "1915",
+      "sub": {
+       "en": "TO JAPAN",
+       "hi": "जापान"
+      }
+     },
+     {
+      "type": "label",
+      "x": 800,
+      "y": 90,
+      "text": {
+       "en": "HE LEAVES INDIA",
+       "hi": "भारत से दूर"
+      },
+      "size": 46,
+      "align": "center",
+      "color": "#5A1F1B"
+     },
+     {
+      "type": "ship",
+      "x": 560,
+      "y": 120,
+      "s": 0.9,
+      "f": 0.0
+     },
+     {
+      "type": "puppet",
+      "key": "revolutionary",
+      "x": 320,
+      "y": 780,
+      "s": 0.3,
+      "head": 0,
+      "walk": {
+       "from": [
+        260,
+        780
+       ],
+       "to": [
+        760,
+        780
+       ],
+       "a": 0.1,
+       "b": 0.8
+      },
+      "f": 0.0
+     }
+    ]
+   },
+   "text": {}
+  }
+ ],
+ "music": {
+  "bpm": 84,
+  "layers": [
+   {
+    "k": "wind",
+    "scenes": [
+     0,
+     0
+    ]
+   },
+   {
+    "k": "drone",
+    "scenes": [
+     0,
+     1
+    ],
+    "notes": [
+     "D2",
+     "A2"
+    ],
+    "g": 0.5
+   },
+   {
+    "k": "tabla",
+    "scenes": [
+     0,
+     1
+    ],
+    "from": 0.3,
+    "every": 2,
+    "g": 0.6
+   },
+   {
+    "k": "timp",
+    "scenes": [
+     2,
+     2
+    ],
+    "from": 0.25,
+    "every": 40,
+    "g": 0.9
+   },
+   {
+    "k": "silence",
+    "scene": 2,
+    "from": 0.5,
+    "to": 0.7
+   },
+   {
+    "k": "drone",
+    "scenes": [
+     3,
+     4
+    ],
+    "notes": [
+     "D2",
+     "A2"
+    ],
+    "g": 0.6
+   },
+   {
+    "k": "melody",
+    "scenes": [
+     6,
+     6
+    ],
+    "phrase": [
+     [
+      0.4,
+      "D4",
+      1.2
+     ],
+     [
+      1.8,
+      "F4",
+      0.8
+     ],
+     [
+      2.8,
+      "E4",
+      0.8
+     ],
+     [
+      3.8,
+      "D4",
+      3.0
+     ]
+    ],
+    "g": 0.7
+   }
+  ]
+ }
+}

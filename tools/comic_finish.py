@@ -88,7 +88,19 @@ def prepare_puppets(folder, log=None):
         r = run([VPY, os.path.join(COMIC, "autorig.py"), sh, key], log=log)
         if r.returncode != 0:
             problems[key] = ((r.stdout + r.stderr).strip().splitlines() or ["rigging failed"])[-1]
+        else:
+            register_in_library(key, folder, info)
     return problems
+
+
+def register_in_library(key, folder, info):
+    """Add a freshly rigged puppet to assets/library (tools/library.py) so later packs can reuse it. Never stops a run."""
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "tools")); import library
+        library.register(key, os.path.basename(os.path.normpath(folder)), info); library.sync()
+        out(f"   library: {key} added to assets/library/catalog.json")
+    except Exception as ex:
+        out(f"   library: could not register {key} ({ex}); run python tools/library.py sync later")
 
 
 def needs_for(folder, lang):

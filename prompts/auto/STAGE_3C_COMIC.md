@@ -26,6 +26,8 @@ Worked examples: `videos/T-261208-01/comic/spec.json` (Goa 1961, named panels), 
     with the story, each used once). In portrait every panel is full-bleed; the letter still matters: it picks the panel's
     variant and tells `stage` how to re-lay items written in wide (1600×900) or narrow (700×900) coordinates.
   - `params.puppet` / `general` / `wife` / `girl`: keys of `tools/comic/rigs.json` (the existing puppets) **or** keys you declare in `new_puppets`.
+- **Library first.** Before planning, read `assets/library/CATALOG.md` (the generated catalog of every puppet, map and panel kind the series has) and run
+  `python tools/library.py find --era <year> --region <place> --text "<who you need>"`. Reuse an entry whose era AND region honestly fit; the list below is a shortcut, the catalog is the truth.
 - Puppets that exist (each personifies a side; match the era):
   | key | who | era |
   |---|---|---|
@@ -37,7 +39,7 @@ Worked examples: `videos/T-261208-01/comic/spec.json` (Goa 1961, named panels), 
   | `queen` | an Elizabethan queen with crown and ruff | 1550s–1600s |
   | `merchant` | a London merchant in a tall hat | 1600s |
   | `cgov` | an East India Company governor, red coat, tricorne | 1700s |
-- `new_puppets`: for every side the story needs that has no puppet yet (a Mughal officer, a Maratha chief …):
+- `new_puppets` (only after the library has nothing that fits; each entry also carries `who`, `era` [from,to], `region`, `side`, `look`: the finishing run files them into the library for later Shorts): for every side the story needs that has no puppet yet (a Mughal officer, a Maratha chief …):
   `{"mughal": {"sheet": "mughal", "preview_as": "cgov", "prompt": "<full Gemini prompt, same format as prompts/comic/GEMINI_PROMPTS.md: flat green #00B140, separated pieces; top row four heads (calm, angry, smug, worried); then torso, hat/crown, two upper arms, two forearms+hands, two legs, a folded letter and a pen; brass pin dots; no text>"}}`.
   The piece order matters: `tools/comic/autorig.py` rigs a sheet automatically only when it follows it. `preview_as` (optional)
   is the existing puppet the preview draws in its place until the sheet exists (default `gov`): pick the nearest in size and pose.

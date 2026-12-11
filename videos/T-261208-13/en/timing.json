@@ -1,0 +1,48 @@
+{
+ "duration": 43.389,
+ "source": "align",
+ "model": null,
+ "voice": "audio.mp3",
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "sentences": [
+    0.0,
+    3.18
+   ]
+  },
+  {
+   "id": 2,
+   "start": 10.02
+  },
+  {
+   "id": 3,
+   "start": 15.44
+  },
+  {
+   "id": 4,
+   "start": 19.49,
+   "sentences": [
+    19.49,
+    24.37
+   ]
+  },
+  {
+   "id": 5,
+   "start": 26.8,
+   "sentences": [
+    26.8,
+    29.0
+   ]
+  },
+  {
+   "id": 6,
+   "start": 33.63
+  },
+  {
+   "id": 7,
+   "start": 38.54
+  }
+ ]
+}
