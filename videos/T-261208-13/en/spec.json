@@ -1,0 +1,439 @@
+{
+ "meta": {
+  "id": "T-261208-13-en",
+  "title": "Delhi 1912: The Bomb on the Viceroy's Elephant",
+  "format": "short",
+  "lang": "en",
+  "channel": "Time Taped",
+  "captions": true,
+  "look": "diorama",
+  "pace": "calm",
+  "loop": false
+ },
+ "characters": {
+  "hard": {
+   "type": "british_official",
+   "coat": "#c9a227",
+   "hat": "tophat",
+   "label": "Lord Hardinge"
+  },
+  "wife": {
+   "type": "woman",
+   "coat": "#f0e0f0",
+   "skin": "european",
+   "label": "Lady Hardinge"
+  },
+  "att": {
+   "type": "villager",
+   "coat": "#2e7d32",
+   "hat": "turban",
+   "label": "Attendant"
+  },
+  "bis": {
+   "type": "freedom_fighter",
+   "coat": "#b5651d",
+   "label": "Biswas"
+  },
+  "bose": {
+   "type": "leader",
+   "coat": "#f5f5dc",
+   "label": "Rash Behari Bose"
+  }
+ },
+ "thumbnail": {
+  "scene": 3,
+  "text": "Bomb on the Viceroy",
+  "sub": "Chandni Chowk 1912",
+  "year": 1912,
+  "at": 0.6
+ },
+ "missing_assets": [
+  "Period costume of the Viceroy (1912) → british_official with gold coat and tophat",
+  "Howdah → elephant prop with the Viceroy standing on it"
+ ],
+ "scenes": [
+  {
+   "id": 1,
+   "narration": "December twenty-third, nineteen twelve. In the crowds of Chandni Chowk, the Viceroy, Lord Hardinge, rides an elephant in the procession for the new capital.",
+   "caption": "December 23, 1912. In the crowds of Chandni Chowk, the Viceroy, Lord Hardinge, rides an elephant in the procession for the new capital.",
+   "keyword": "Viceroy",
+   "title": "Chandni Chowk 1912",
+   "title_style": "red",
+   "year": 1912,
+   "name_card": {
+    "name": "Lord Hardinge",
+    "role": "Viceroy of India"
+   },
+   "setting": "city",
+   "time": "day",
+   "camera": "crane_up",
+   "focus": "hard",
+   "zoom": 0.9,
+   "elements": [
+    {
+     "type": "building",
+     "name": "house",
+     "pos": [
+      -14,
+      -6
+     ]
+    },
+    {
+     "type": "building",
+     "name": "house",
+     "pos": [
+      14,
+      -6
+     ]
+    },
+    {
+     "type": "crowd",
+     "size": "medium",
+     "pos": [
+      -9,
+      3
+     ],
+     "colors": [
+      "#e0a030",
+      "#b03030",
+      "#3050a0"
+     ]
+    },
+    {
+     "type": "crowd",
+     "size": "medium",
+     "pos": [
+      9,
+      3
+     ],
+     "colors": [
+      "#f0f0f0",
+      "#d06020",
+      "#208040"
+     ]
+    },
+    {
+     "type": "prop",
+     "name": "elephant",
+     "pos": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "character",
+     "character": "hard",
+     "id": "hard",
+     "pos": [
+      0,
+      0
+     ],
+     "action": "stand",
+     "face": "camera",
+     "scale": 0.8
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "ambience": "crowd",
+   "shots": [
+    {
+     "at": 0,
+     "camera": "crane_up",
+     "focus": "hard"
+    },
+    {
+     "at": 0.55,
+     "camera": "static",
+     "focus": "hard",
+     "zoom": 0.7
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "narration": "His wife sits beside him in the howdah, and an attendant is close behind.",
+   "caption": "His wife sits beside him in the howdah, and an attendant is close behind.",
+   "keyword": "attendant",
+   "setting": "palace",
+   "time": "day",
+   "camera": "static",
+   "focus": "wife",
+   "zoom": 0.65,
+   "elements": [
+    {
+     "type": "prop",
+     "name": "elephant",
+     "pos": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "character",
+     "character": "hard",
+     "pos": [
+      -1.5,
+      0
+     ],
+     "action": "stand",
+     "face": "camera",
+     "scale": 0.7
+    },
+    {
+     "type": "character",
+     "character": "wife",
+     "pos": [
+      1.5,
+      0
+     ],
+     "action": "stand",
+     "face": "camera",
+     "scale": 0.7
+    },
+    {
+     "type": "character",
+     "character": "att",
+     "pos": [
+      0,
+      -3
+     ],
+     "action": "stand",
+     "face": "camera"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "narration": "Then a bomb thrown from a rooftop bursts right behind the Viceroy.",
+   "caption": "Then a bomb thrown from a rooftop bursts right behind the Viceroy.",
+   "keyword": "bomb",
+   "setting": "city",
+   "time": "day",
+   "camera": "static",
+   "focus": "hard",
+   "zoom": 0.55,
+   "elements": [
+    {
+     "type": "building",
+     "name": "house",
+     "pos": [
+      -8,
+      -4
+     ],
+     "scale": 1.2
+    },
+    {
+     "type": "character",
+     "character": "bis",
+     "pos": [
+      -8,
+      -4
+     ],
+     "action": "point",
+     "face": "right"
+    },
+    {
+     "type": "prop",
+     "name": "elephant",
+     "pos": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "character",
+     "character": "hard",
+     "id": "hard",
+     "pos": [
+      0,
+      0
+     ],
+     "action": "stand",
+     "face": "camera",
+     "scale": 0.8
+    }
+   ],
+   "fx": [
+    "smoke",
+    "flash"
+   ],
+   "sfx": [
+    {
+     "name": "impact",
+     "at": 0.55,
+     "gain": 0.6
+    }
+   ],
+   "ambience": "none"
+  },
+  {
+   "id": 4,
+   "narration": "Fragments tear into Hardinge's back, legs and head, but he lives. The servant behind him does not.",
+   "caption": "Fragments tear into Hardinge's back, legs and head, but he lives. The servant behind him does not.",
+   "keyword": "lives",
+   "setting": "palace",
+   "time": "day",
+   "camera": "push_in",
+   "focus": "hard",
+   "freeze": {
+    "at": 0.4,
+    "for": 1.0,
+    "label": "Hardinge: survives",
+    "target": "hard"
+   },
+   "elements": [
+    {
+     "type": "character",
+     "id": "hard",
+     "character": "hard",
+     "pos": [
+      0,
+      2
+     ],
+     "action": "shock",
+     "face": "camera"
+    },
+    {
+     "type": "character",
+     "character": "att",
+     "pos": [
+      -4,
+      0
+     ],
+     "action": "defeated",
+     "face": "camera"
+    }
+   ],
+   "fx": [
+    "smoke",
+    "desaturate"
+   ]
+  },
+  {
+   "id": 5,
+   "narration": "Who threw it is still not clear. Most accounts name Basanta Kumar Biswas, a young revolutionary from Bengal.",
+   "caption": "Who threw it is still not clear. Most accounts name Basanta Kumar Biswas, a young revolutionary from Bengal.",
+   "keyword": "not clear",
+   "setting": "village",
+   "time": "dusk",
+   "camera": "static",
+   "focus": "bis",
+   "zoom": 0.65,
+   "name_card": {
+    "name": "Basanta Kumar Biswas",
+    "role": "Young revolutionary"
+   },
+   "elements": [
+    {
+     "type": "character",
+     "character": "bis",
+     "pos": [
+      0,
+      3
+     ],
+     "action": "look_down",
+     "face": "camera"
+    },
+    {
+     "type": "prop",
+     "name": "letter",
+     "pos": [
+      -4,
+      2
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tape",
+     "at": 0.3,
+     "gain": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "camera": "static",
+     "focus": "bis",
+     "zoom": 0.65
+    },
+    {
+     "at": 0.55,
+     "camera": "orbit",
+     "focus": "bis",
+     "zoom": 0.8
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "narration": "Rash Behari Bose led the plot, and some sources count him among the throwers too.",
+   "caption": "Rash Behari Bose led the plot, and some sources count him among the throwers too.",
+   "keyword": "led the plot",
+   "setting": "city",
+   "time": "golden",
+   "camera": "static",
+   "focus": "bose",
+   "zoom": 0.65,
+   "name_card": {
+    "name": "Rash Behari Bose",
+    "role": "Head of the plot"
+   },
+   "elements": [
+    {
+     "type": "character",
+     "character": "bose",
+     "pos": [
+      0,
+      3
+     ],
+     "action": "talk",
+     "face": "camera"
+    },
+    {
+     "type": "prop",
+     "name": "letter",
+     "pos": [
+      3,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "narration": "He slipped away to Japan in nineteen fifteen, and Biswas was hanged that same year.",
+   "caption": "He slipped away to Japan in 1915, and Biswas was hanged that same year.",
+   "keyword": "Japan",
+   "setting": "coast",
+   "time": "dusk",
+   "camera": "wide",
+   "focus": "bose",
+   "year": 1915,
+   "elements": [
+    {
+     "type": "character",
+     "character": "bose",
+     "pos": [
+      -3,
+      5
+     ],
+     "action": "walk",
+     "face": "right"
+    },
+    {
+     "type": "building",
+     "name": "ship",
+     "pos": [
+      9,
+      -8
+     ],
+     "flag": "white"
+    }
+   ],
+   "ambience": "sea"
+  }
+ ]
+}

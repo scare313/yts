@@ -1,0 +1,439 @@
+{
+ "meta": {
+  "id": "T-261208-13-hi",
+  "title": "चाँदनी चौक 1912: वायसराय पर बम",
+  "format": "short",
+  "lang": "hi",
+  "channel": "Time Taped",
+  "captions": true,
+  "look": "diorama",
+  "pace": "calm",
+  "loop": false
+ },
+ "characters": {
+  "hard": {
+   "type": "british_official",
+   "coat": "#c9a227",
+   "hat": "tophat",
+   "label": "लॉर्ड हार्डिंग"
+  },
+  "wife": {
+   "type": "woman",
+   "coat": "#f0e0f0",
+   "skin": "european",
+   "label": "लेडी हार्डिंग"
+  },
+  "att": {
+   "type": "villager",
+   "coat": "#2e7d32",
+   "hat": "turban",
+   "label": "सेवक"
+  },
+  "bis": {
+   "type": "freedom_fighter",
+   "coat": "#b5651d",
+   "label": "बिस्वास"
+  },
+  "bose": {
+   "type": "leader",
+   "coat": "#f5f5dc",
+   "label": "रासबिहारी बोस"
+  }
+ },
+ "thumbnail": {
+  "scene": 3,
+  "text": "वायसराय पर बम",
+  "sub": "चाँदनी चौक 1912",
+  "year": 1912,
+  "at": 0.6
+ },
+ "missing_assets": [
+  "Period costume of the Viceroy (1912) → british_official with gold coat and tophat",
+  "Howdah → elephant prop with the Viceroy standing on it"
+ ],
+ "scenes": [
+  {
+   "id": 1,
+   "narration": "तेईस दिसंबर उन्नीस सौ बारह। चाँदनी चौक की भीड़ में वायसराय हार्डिंग का हाथी, नई राजधानी के जुलूस में चल रहा है।",
+   "caption": "23 दिसंबर 1912। चाँदनी चौक की भीड़ में वायसराय हार्डिंग का हाथी, नई राजधानी के जुलूस में चल रहा है।",
+   "keyword": "वायसराय",
+   "title": "चाँदनी चौक 1912",
+   "title_style": "red",
+   "year": 1912,
+   "name_card": {
+    "name": "लॉर्ड हार्डिंग",
+    "role": "भारत के वायसराय"
+   },
+   "setting": "city",
+   "time": "day",
+   "camera": "crane_up",
+   "focus": "hard",
+   "zoom": 0.9,
+   "elements": [
+    {
+     "type": "building",
+     "name": "house",
+     "pos": [
+      -14,
+      -6
+     ]
+    },
+    {
+     "type": "building",
+     "name": "house",
+     "pos": [
+      14,
+      -6
+     ]
+    },
+    {
+     "type": "crowd",
+     "size": "medium",
+     "pos": [
+      -9,
+      3
+     ],
+     "colors": [
+      "#e0a030",
+      "#b03030",
+      "#3050a0"
+     ]
+    },
+    {
+     "type": "crowd",
+     "size": "medium",
+     "pos": [
+      9,
+      3
+     ],
+     "colors": [
+      "#f0f0f0",
+      "#d06020",
+      "#208040"
+     ]
+    },
+    {
+     "type": "prop",
+     "name": "elephant",
+     "pos": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "character",
+     "character": "hard",
+     "id": "hard",
+     "pos": [
+      0,
+      0
+     ],
+     "action": "stand",
+     "face": "camera",
+     "scale": 0.8
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "ambience": "crowd",
+   "shots": [
+    {
+     "at": 0,
+     "camera": "crane_up",
+     "focus": "hard"
+    },
+    {
+     "at": 0.55,
+     "camera": "static",
+     "focus": "hard",
+     "zoom": 0.7
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "narration": "हौदे में उनकी पत्नी साथ बैठी हैं, और पास में उनका एक सेवक है।",
+   "caption": "हौदे में उनकी पत्नी साथ बैठी हैं, और पास में उनका एक सेवक है।",
+   "keyword": "पत्नी",
+   "setting": "palace",
+   "time": "day",
+   "camera": "static",
+   "focus": "wife",
+   "zoom": 0.65,
+   "elements": [
+    {
+     "type": "prop",
+     "name": "elephant",
+     "pos": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "character",
+     "character": "hard",
+     "pos": [
+      -1.5,
+      0
+     ],
+     "action": "stand",
+     "face": "camera",
+     "scale": 0.7
+    },
+    {
+     "type": "character",
+     "character": "wife",
+     "pos": [
+      1.5,
+      0
+     ],
+     "action": "stand",
+     "face": "camera",
+     "scale": 0.7
+    },
+    {
+     "type": "character",
+     "character": "att",
+     "pos": [
+      0,
+      -3
+     ],
+     "action": "stand",
+     "face": "camera"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "narration": "तभी एक इमारत की छत से फेंका गया बम वायसराय के ठीक पीछे फटता है।",
+   "caption": "तभी एक इमारत की छत से फेंका गया बम वायसराय के ठीक पीछे फटता है।",
+   "keyword": "बम",
+   "setting": "city",
+   "time": "day",
+   "camera": "static",
+   "focus": "hard",
+   "zoom": 0.55,
+   "elements": [
+    {
+     "type": "building",
+     "name": "house",
+     "pos": [
+      -8,
+      -4
+     ],
+     "scale": 1.2
+    },
+    {
+     "type": "character",
+     "character": "bis",
+     "pos": [
+      -8,
+      -4
+     ],
+     "action": "point",
+     "face": "right"
+    },
+    {
+     "type": "prop",
+     "name": "elephant",
+     "pos": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "character",
+     "character": "hard",
+     "id": "hard",
+     "pos": [
+      0,
+      0
+     ],
+     "action": "stand",
+     "face": "camera",
+     "scale": 0.8
+    }
+   ],
+   "fx": [
+    "smoke",
+    "flash"
+   ],
+   "sfx": [
+    {
+     "name": "impact",
+     "at": 0.55,
+     "gain": 0.6
+    }
+   ],
+   "ambience": "none"
+  },
+  {
+   "id": 4,
+   "narration": "हार्डिंग की पीठ, टाँगों और सिर में टुकड़े धँस जाते हैं, पर वो बच जाते हैं। उनका सेवक नहीं बचा।",
+   "caption": "हार्डिंग की पीठ, टाँगों और सिर में टुकड़े धँस जाते हैं, पर वो बच जाते हैं। उनका सेवक नहीं बचा।",
+   "keyword": "बच जाते हैं",
+   "setting": "palace",
+   "time": "day",
+   "camera": "push_in",
+   "focus": "hard",
+   "freeze": {
+    "at": 0.4,
+    "for": 1.0,
+    "label": "हार्डिंग: बच गए",
+    "target": "hard"
+   },
+   "elements": [
+    {
+     "type": "character",
+     "id": "hard",
+     "character": "hard",
+     "pos": [
+      0,
+      2
+     ],
+     "action": "shock",
+     "face": "camera"
+    },
+    {
+     "type": "character",
+     "character": "att",
+     "pos": [
+      -4,
+      0
+     ],
+     "action": "defeated",
+     "face": "camera"
+    }
+   ],
+   "fx": [
+    "smoke",
+    "desaturate"
+   ]
+  },
+  {
+   "id": 5,
+   "narration": "बम किसने फेंका, यह आज तक साफ़ नहीं है। ज़्यादातर स्रोत बसंत कुमार बिस्वास का नाम लेते हैं, जो नौजवान क्रांतिकारी था।",
+   "caption": "बम किसने फेंका, यह आज तक साफ़ नहीं है। ज़्यादातर स्रोत बसंत कुमार बिस्वास का नाम लेते हैं, जो नौजवान क्रांतिकारी था।",
+   "keyword": "साफ़ नहीं है",
+   "setting": "village",
+   "time": "dusk",
+   "camera": "static",
+   "focus": "bis",
+   "zoom": 0.65,
+   "name_card": {
+    "name": "बसंत कुमार बिस्वास",
+    "role": "नौजवान क्रांतिकारी"
+   },
+   "elements": [
+    {
+     "type": "character",
+     "character": "bis",
+     "pos": [
+      0,
+      3
+     ],
+     "action": "look_down",
+     "face": "camera"
+    },
+    {
+     "type": "prop",
+     "name": "letter",
+     "pos": [
+      -4,
+      2
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tape",
+     "at": 0.3,
+     "gain": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "camera": "static",
+     "focus": "bis",
+     "zoom": 0.65
+    },
+    {
+     "at": 0.55,
+     "camera": "orbit",
+     "focus": "bis",
+     "zoom": 0.8
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "narration": "साज़िश के मुखिया रासबिहारी बोस थे, कुछ स्रोत उन्हें भी फेंकने वालों में गिनते हैं।",
+   "caption": "साज़िश के मुखिया रासबिहारी बोस थे, कुछ स्रोत उन्हें भी फेंकने वालों में गिनते हैं।",
+   "keyword": "मुखिया",
+   "setting": "city",
+   "time": "golden",
+   "camera": "static",
+   "focus": "bose",
+   "zoom": 0.65,
+   "name_card": {
+    "name": "रासबिहारी बोस",
+    "role": "साज़िश के मुखिया"
+   },
+   "elements": [
+    {
+     "type": "character",
+     "character": "bose",
+     "pos": [
+      0,
+      3
+     ],
+     "action": "talk",
+     "face": "camera"
+    },
+    {
+     "type": "prop",
+     "name": "letter",
+     "pos": [
+      3,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "narration": "वो उन्नीस सौ पंद्रह में जापान गए, और बिस्वास को फाँसी हुई।",
+   "caption": "वो 1915 में जापान गए, और बिस्वास को फाँसी हुई।",
+   "keyword": "जापान",
+   "setting": "coast",
+   "time": "dusk",
+   "camera": "wide",
+   "focus": "bose",
+   "year": 1915,
+   "elements": [
+    {
+     "type": "character",
+     "character": "bose",
+     "pos": [
+      -3,
+      5
+     ],
+     "action": "walk",
+     "face": "right"
+    },
+    {
+     "type": "building",
+     "name": "ship",
+     "pos": [
+      9,
+      -8
+     ],
+     "flag": "white"
+    }
+   ],
+   "ambience": "sea"
+  }
+ ]
+}
