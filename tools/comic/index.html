@@ -71,9 +71,11 @@ function flag(x,y,h=220,style='tricolour'){if(!style||style==='none')return;g.sa
 // ------------------------------------------------------------ maps (real coordinates, hand-traced outlines)
 const MAPS={goa:{b:{lat0:15.95,lat1:14.75,lon0:73.1,lon1:75.3},coast:[[16.1,73.40],[15.86,73.55],[15.74,73.69],[15.60,73.74],[15.50,73.80],[15.41,73.80],[15.30,73.90],[15.18,73.93],[15.09,73.92],[14.96,74.02],[14.85,74.10],[14.6,74.2]],
   area:[[15.80,73.70],[15.78,74.03],[15.65,74.22],[15.45,74.32],[15.30,74.30],[15.12,74.28],[14.98,74.22],[14.90,74.10],[14.96,74.02],[15.09,73.92],[15.18,73.93],[15.30,73.90],[15.41,73.80],[15.50,73.80],[15.60,73.74],[15.74,73.69]],
-  places:[[15.50,73.83,'Panaji','up'],[15.40,73.80,'Mormugao','dn']],sea:[.08,.34,'ARABIAN SEA'],center:[15.4,74.0]}};
+  places:[[15.50,73.83,'Panaji','up','पणजी'],[15.40,73.80,'Mormugao','dn','मोरमुगाओ']],sea:[.08,.34,'ARABIAN SEA','अरब सागर'],seas:[{key:'sea',en:'ARABIAN SEA',hi:'अरब सागर',at:[[15.3,73.45],[15.6,73.35],[15.0,73.6],[15.8,73.3],[14.9,73.75],[14.8,73.85],[14.7,73.9]]}],center:[15.4,74.0]}};
 MAPS.india={b:{lat0:34,lat1:6,lon0:55,lon1:109},land:[[23.5,68.5],[22.5,69.2],[21.2,70.0],[20.7,71.0],[21.2,72.6],[20.0,72.8],[18.9,72.8],[17.0,73.3],[15.5,73.8],[14.8,74.1],[13.0,74.8],[11.5,75.6],[10.0,76.2],[8.9,76.6],[8.1,77.55],[9.3,78.4],[10.3,79.8],[11.5,79.8],[13.0,80.3],[15.0,80.1],[16.5,82.2],[17.7,83.3],[19.4,85.0],[20.3,86.7],[21.6,87.0],[21.8,88.9],[22.4,91.0],[21.3,92.3],[24.0,92.5],[26.0,92.0],[27.8,95.5],[28.1,89.5],[27.5,85.0],[30.0,79.5],[32.5,78.8],[35.0,77.0],[34.5,74.3],[32.5,74.0],[30.0,73.8],[28.0,70.2],[25.5,70.8],[24.2,68.8]],
-  area:[[21.5,72.4],[21.5,73.2],[20.9,73.2],[20.9,72.4]],places:[[21.17,72.83,'Surat','dn'],[18.97,72.83,'Bombay','dn'],[22.57,88.36,'Calcutta','up'],[13.08,80.27,'Madras','dn'],[28.61,77.2,'Delhi','up'],[15.50,73.83,'Goa','dn']],sea:[.05,.7,'ARABIAN SEA'],center:[21.2,72.8],
+  area:[[21.5,72.4],[21.5,73.2],[20.9,73.2],[20.9,72.4]],places:[[21.17,72.83,'Surat','dn','सूरत'],[18.97,72.83,'Bombay','dn','बंबई'],[22.57,88.36,'Calcutta','up','कलकत्ता'],[13.08,80.27,'Madras','dn','मद्रास'],[28.61,77.2,'Delhi','up','दिल्ली'],[15.50,73.83,'Goa','dn','गोवा']],sea:[.05,.7,'ARABIAN SEA','अरब सागर'],center:[21.2,72.8],
+  // sea names sit on real water: the first anchor (lat, lon) whose whole label lands on sea, inside the view and clear of the year tag / caption zones, is used; none fits = no label
+  seas:[{key:'sea',en:'ARABIAN SEA',hi:'अरब सागर',at:[[17,69],[15,71],[13,72.6],[19.5,70],[11,74.2],[9,75.3],[20.5,70.5]]},{key:'bay',en:'BAY OF BENGAL',hi:'बंगाल की खाड़ी',at:[[16,88],[14.5,86],[17.5,88.5],[13,84.5],[19.6,88.4],[18,86.5],[11,85]]}],
   areas:{surat:{poly:[[21.5,72.4],[21.5,73.2],[20.9,73.2],[20.9,72.4]],center:[21.2,72.8]},bengal:{poly:[[26.5,86.2],[26.3,89.6],[23.8,89.8],[21.8,89.2],[21.8,87.0],[23.5,85.8]],center:[24.0,87.8]},madras:{poly:[[14.2,79.8],[14.2,80.6],[12.0,80.4],[12.0,79.6]],center:[13.0,80.1]},bombay:{poly:[[19.4,72.7],[19.4,73.4],[18.6,73.4],[18.6,72.7]],center:[19.0,73.0]}}};
 let MAP=MAPS[SPEC.map||'goa'];
 // a scene may zoom the map: params.focus = {lat, lon, span} (span = degrees of latitude shown)
@@ -94,9 +96,11 @@ function drawMap(w,h,detail=1){
   for(let lat=Math.ceil(b.lat1/gs)*gs;lat<b.lat0;lat+=gs){const p=mx(lat,0,w,h);g.beginPath();g.moveTo(0,p[1]);g.lineTo(w,p[1]);g.stroke();}
   for(let lon=Math.ceil(b.lon0/gs)*gs;lon<b.lon1;lon+=gs){const p=mx(0,lon,w,h);g.beginPath();g.moveTo(p[0],0);g.lineTo(p[0],h);g.stroke();}
   g.setLineDash([]);
-  if(detail){txt(L(SPEC.text?.sea)||MAP.sea[2],w*MAP.sea[0],h*MAP.sea[1],fnt(TAGF,34),'rgba(43,34,25,.7)','left',14);
-   for(const [la,lo,nm,dir] of MAP.places){const m=mx(la,lo,w,h);if(m[0]<30||m[0]>w-30||m[1]<30||m[1]>h-30)continue;g.fillStyle=INK;g.beginPath();g.arc(m[0],m[1],7,0,7);g.fill();txt(L(SPEC.text?.[nm])||nm,m[0]-(dir==='up'?100:150),m[1]+(dir==='up'?8:34),HI?'600 24px Deva':'italic 26px Fell');}
-   g.fillStyle=INK;g.fillRect(w-330,h-70,200,5);for(let i=0;i<=4;i++)g.fillRect(w-330+i*50,h-80,3,22);txt('50 km',w-330,h-92,fnt(TAGF,22),INK,'left',2);
+  if(detail){if(MAP.seas){let wet;if(MAP.land){const P=MAP.land.map(p=>mx(p[0],p[1],w,h));wet=(x,y)=>!inPoly(x,y,P);}else{const P=[[0,-20],...MAP.coast.map(p=>mx(p[0],p[1],w,h)),[0,h+20]];wet=(x,y)=>inPoly(x,y,P);}seaLabels(wet,w,h);}else txt(L(SPEC.text?.sea)||(HI?MAP.sea[3]:MAP.sea[2])||MAP.sea[2],w*MAP.sea[0],h*MAP.sea[1],fnt(TAGF,34),'rgba(43,34,25,.7)','left',14);
+   for(const [la,lo,nm,dir,hiNm] of MAP.places){const m=mx(la,lo,w,h);if(m[0]<30||m[0]>w-30||m[1]<30||m[1]>h-30)continue;g.fillStyle=INK;g.beginPath();g.arc(m[0],m[1],7,0,7);g.fill();txt(L(SPEC.text?.[nm])||(HI&&hiNm)||nm,m[0]-(dir==='up'?100:150),m[1]+(dir==='up'?8:34),HI?'600 24px Deva':'italic 26px Fell');}
+   // scale bar: the real distance for this zoom (1° of latitude ≈ 111 km), rounded to a round number, the bar sized to match
+   {const kmPx=(MAP.b.lat0-MAP.b.lat1)*111/h,km=[1,2,5,10,20,50,100,200,500,1000].reduce((a,c)=>c/kmPx<=240?c:a,1),bw=km/kmPx;
+   g.fillStyle=INK;g.fillRect(w-130-bw,h-70,bw,5);for(let i=0;i<=4;i++)g.fillRect(w-130-bw+i*bw/4,h-80,3,22);txt(km+' km',w-130-bw,h-92,fnt(TAGF,22),INK,'left',2);}
    g.save();g.translate(w-110,110);g.strokeStyle=INK;g.lineWidth=3;g.beginPath();g.arc(0,0,40,0,7);g.stroke();poly([[0,-52],[9,0],[0,52],[-9,0]],INK);txt('N',-8,-62,'bold 26px OldStd');g.restore();}
 }
 const areaDef=n=>(n&&MAP.areas&&MAP.areas[n])||{poly:MAP.area,center:MAP.center};
@@ -237,6 +241,11 @@ KIND.stage={shape:'any',cues:(s,d,p)=>({ev:((p.cues&&p.cues.ev)||[]).map(c=>[c.s
 // from the top (clear of the top 12% and the bottom 20% that the app's own buttons cover); the caption sits just above that bottom area.
 const inset=()=>g.translate(OX,OY);
 function hallFull(w,h){g.fillStyle='#E7D3A0';g.fillRect(0,0,w,h);g.fillStyle='rgba(120,70,40,.18)';for(let i=0;i<5;i++)g.fillRect(i*(w/4.2)+30,0,34,h);g.fillStyle='#B8923D';g.fillRect(0,OY+1040,w,h-OY-1040);g.strokeStyle=INK;g.lineWidth=5;g.beginPath();g.moveTo(0,OY+1040);g.lineTo(w,OY+1040);g.stroke();}
+function inPoly(x,y,P){let o=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)o=!o;}return o;}
+function seaLabels(wet,w,h){const font=fnt(TAGF,34);for(const S of MAP.seas){const name=L(SPEC.text?.[S.key])||S[LANG]||S.en;g.font=font;const tw=g.measureText(name).width+(HI?0:14*name.length);
+  place:for(const [la,lo] of S.at)for(const x of [mx(la,lo,w,h)[0]-tw/2,44]){const y=mx(la,lo,w,h)[1];if(x<30||x+tw>w-30||y<h*.2||y>h*.74)continue;let ok=true;
+   for(let k=0;k<=8&&ok;k++)for(const yy of [y+6,y-17,y-38])if(!wet(x-14+k*(tw+28)/8,yy)){ok=false;break;}
+   if(ok){txt(name,x,y,font,'rgba(43,34,25,.7)','left',14);break place;}}}}
 const PORTRAIT={
  map_desk(X){const {lt,d,p,T,w,h}=X;if(p.bg==='hall')hallFull(w,h);else drawMap(w,h);inset();yearTag(40,40,T('year'),T('sub'));
   const deskY=770,drawDesk=()=>{inkRect(130,deskY,740,24,'#9C7C58',5);inkRect(170,deskY+24,660,300,'#8B6B49',5);txt(T('desk'),210,deskY+170,fnt(TAGF,30),'#F1E8D2','left',6);};
@@ -285,7 +294,7 @@ const PORTRAIT={
   if(p.scraps){g.save();g.translate(190,OY+1000);g.rotate(rad(14));poly([[0,0],[110,24],[84,108],[12,84]],'#6C9E6A',CARD,3);g.restore();}
   const pm=mx(...(p.pinAt||[15.50,73.83]),w,h),k=clamp((lt-(p.pin??.8))/.5),y=lerp(-360,0,ei(k))-Math.max(0,Math.sin(clamp((lt-(p.pin??.8)-.5)/.35)*Math.PI))*30;
   if(lt>(p.pin??.8)){g.save();g.translate(pm[0],pm[1]+y);if(y>-10){g.fillStyle='rgba(40,28,16,.35)';g.beginPath();g.ellipse(6,6,20,8,0,0,7);g.fill();}g.strokeStyle=INK;g.lineWidth=5;g.beginPath();g.moveTo(0,0);g.lineTo(0,-100);g.stroke();
-   g.fillStyle=BRASS;g.beginPath();g.arc(0,-112,26,0,7);g.fill();g.stroke();if(p.pinFlag==='tricolour')[['#E7822C',-30],['#FFFFFF',-12],['#2E8B3C',6]].forEach(([c,o])=>{g.fillStyle=c;g.fillRect(10,-140+o+30,80,20);g.strokeRect(10,-140+o+30,80,20);});g.restore();}
+   g.fillStyle=BRASS;g.beginPath();g.arc(0,-112,26,0,7);g.fill();g.stroke();if(p.pinFlag==='tricolour')[['#E7822C',-30],['#FFFFFF',-12],['#2E8B3C',6]].forEach(([c,o])=>{g.fillStyle=c;g.fillRect(30,-140+o+30,80,20);g.strokeRect(30,-140+o+30,80,20);});g.restore();}
   inset();const t0=p.title??2.1,tk=clamp((lt-t0)/.22);
   if(lt>t0){const sc=lerp(1.5,1,eo(tk)),tt=L(SPEC.title),ws=tt.main.split(' '),mid=Math.ceil(ws.length/2),lines=ws.length>2?[ws.slice(0,mid).join(' '),ws.slice(mid).join(' ')]:[tt.main];
    g.save();g.translate(500,560);g.rotate(rad(-2));g.scale(sc,sc);if(tk<1)paperShadow(30);else{g.shadowColor='rgba(40,28,16,.4)';g.shadowBlur=6;g.shadowOffsetY=4;}

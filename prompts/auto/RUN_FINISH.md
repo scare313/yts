@@ -12,8 +12,8 @@ pack that is ready and say clearly what is not.
      voice + foley + score, renders the frames, masters to −14 LUFS and writes
      `videos/<Topic_ID>/<lang>/<Topic_ID>-<lang>-comic-9x16.mp4` plus `comic/_check/<lang>/contact_sheet.jpg` and `report.json`.
    - skips a language already finished (newer than its audio) and one with no audio yet; exit code 2 means "not ready or needs a look".
-2. For every FINISHED video: open its `contact_sheet.jpg` and look at all eight frames. Check: nothing important cut off or
-   hidden behind the caption box, captions readable, no wrong-language text, puppets not overlapping, the title card visible at the end.
+2. For every FINISHED video: open its `contact_sheet.jpg` and look at every frame (two per scene: 1.4 s in and three-quarters through, then the end). Check: nothing important cut off or
+   hidden behind the caption box, captions readable, no wrong-language text, puppets not overlapping, the map showing the place the narration names (a pin or area off-screen is a fix: `params.focus`), the title card visible at the end.
    If something is wrong that you can fix by changing `comic/spec.json` (a position, a text, a param), fix it and re-run with `--force`
    for that language, at most twice. Never edit the page, rigs, other tools or the engine.
 3. Update the tracker for each finished language video:

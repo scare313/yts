@@ -50,7 +50,8 @@ python tools/tracker.py set <Topic_ID> Status=Scripted Folder=videos/<Topic_ID> 
    take the next topic (at most twice per run).
 2. `prompts/auto/STAGE_2_SCRIPT.md` → `script.md`
 3. `prompts/auto/STAGE_3_SCENES.md` → `hi/spec.json`, `en/spec.json`, checked and repaired
-3b. Only if the topic row's Story_Beats contain `SERIES: comic`: `prompts/auto/STAGE_3C_COMIC.md` → `comic/spec.json` + `comic/needs.md`
+3b. Only if the topic row's Story_Beats contain `SERIES: comic`: `prompts/auto/STAGE_3C_COMIC.md` → `comic/spec.json` + `comic/needs.md`,
+    previewed with `python tools/comic_finish.py videos/<Topic_ID> --preview` and both preview contact sheets looked at
 4. `prompts/auto/STAGE_4_VOICE_YOUTUBE.md` → voice scripts and YouTube kits
 
 ## 3. Final gate
@@ -81,6 +82,7 @@ python tools/tracker.py add-asset <Topic_ID> "<missing asset>" "<substitute used
 - Topic, both titles, length estimate per language, scene count.
 - The OWNER CHECK facts from research.md (the claims to look at), and any `disputed` claims.
 - Pacing checks you accepted, and anything you could not fix.
+- Comic topics: what the preview contact sheets showed and what you changed (or that the preview was skipped, and why).
 - Paths of the two voice scripts.
 
 ## Rules for the whole run

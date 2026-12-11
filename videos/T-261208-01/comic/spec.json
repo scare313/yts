@@ -143,6 +143,11 @@
      15.5,
      73.83
     ],
+    "focus": {
+     "lat": 15.2,
+     "lon": 74.05,
+     "span": 1.2
+    },
     "ghost": true,
     "scraps": true,
     "pinFlag": "tricolour"

@@ -132,9 +132,9 @@
     "areaColor": "#5E9461",
     "area": "bengal",
     "focus": {
-     "lat": 24,
-     "lon": 84,
-     "span": 18
+     "lat": 22.5,
+     "lon": 90,
+     "span": 12
     }
    },
    "text": {

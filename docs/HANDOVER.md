@@ -22,8 +22,8 @@ Two looks exist:
 ### Status snapshot (2026-12-10)
 | Topic | Pack | Comic | State |
 |---|---|---|---|
-| `T-261208-01` Goa 1961 (Salazar's order, the governor who surrendered) | complete, voices hi+en recorded | yes | comic videos finished, but in the **old cropped horizontal-style layout**; portrait full-bleed review stills approved by the owner, **videos not yet re-rendered** |
-| `T-261208-12` Delhi Durbar 1911 | complete (diorama pack) + comic plan | yes | same: finished in the old layout, re-render pending; puppets `king`, `viceroy` rigged |
+| `T-261208-01` Goa 1961 (Salazar's order, the governor who surrendered) | complete, voices hi+en recorded | yes | comic videos re-rendered portrait full-bleed 2026-12-10, ready to upload |
+| `T-261208-12` Delhi Durbar 1911 | complete (diorama pack) + comic plan | yes | comic videos re-rendered portrait full-bleed 2026-12-10; puppets `king`, `viceroy` rigged |
 | `T-261208-15` East India Company charter 1600 | complete, comic plan written by the daily run | yes | **waiting for the owner's voice files** (`hi/audio.mp3`, `en/audio.mp3`); puppets `queen`, `merchant`, `cgov` rigged |
 | `T-261208-02` Kakori, `-05` Port Blair | complete diorama packs | no | waiting for voice |
 | 14 more topics | tracker backlog (`History_Studio_Tracker.xlsx`, Content sheet) | — | not started |
@@ -96,6 +96,8 @@ two rows in the **Videos** sheet "Ready for voice").
 `assets/puppets/` with the exact name → (diorama look) `python tools/align.py videos/<id>/<lang>` then preview in
 `studio_engine.html` and `python tools/render.py videos/<id>/<lang>` → upload using the Videos sheet (title, description, tags).
 
+**Phase 1, comic topics:** after writing `comic/spec.json` the run previews it (`comic_finish.py --preview`), looks at both contact sheets and fixes the plan.
+
 **Phase 2 (night run / `python tools/comic_finish.py --scan`):** for every pack with `comic/spec.json` and audio present: registers + cuts + **auto-rigs**
 any new puppet sheet → `align.py` (writes `timing.json`; accepts a harmless extra in-scene pause, otherwise stops with a reason) →
 builds the page → mixes voice + foley + synthesised score → renders all frames → masters to −14 LUFS → writes
@@ -163,13 +165,25 @@ or needs a look; the output says exactly which file is missing. `python tools/co
    safety check; use fresh output folders. Pass `PYTHONIOENCODING=utf-8` when printing Hindi in a console.
 7. The scheduled tasks run in the app's own folder, not the repo; every prompt says `cd C:\Automation\yts` first.
 8. Excel open = tracker locked = runs wait 15 min then stop (`LOCKED`). Not an error.
+9. The comic page printed `ARABIAN SEA` at a fixed screen spot (on land in portrait Goa, over the Bay of Bengal on the Charter map), always in
+   English unless the plan set `text.sea`; place names were English on Hindi videos; the scale bar always said `50 km`. Now: `MAPS.*.seas`
+   anchors (a label is drawn only where the whole label is on water, inside the safe zones), built-in Hindi place/sea names, a true scale bar.
+10. Portrait shows only `span × 0.56 / cos(lat)` degrees of longitude: an area or pin chosen for the old wide panels falls off the frame (Goa's
+   end pin on Panaji was at x −0.03; Charter's Bengal sat under the incoming patch). `verify_pack.py` now checks map panels' area/pin positions.
+11. In the Claude desktop app, `%APPDATA%` is private to the app: a Python installed there (uv's default) is invisible to the owner's own terminal.
+   On the 2026-12-10 PC Python lives in `C:\Automation\python` (installed with `UV_PYTHON_INSTALL_DIR=C:/Automation/python uv python install 3.12 --default`)
+   and the renderer's `.venv` was built on it.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 ## 8. Open work, in the order I would do it
 
-1. **Re-render Goa and Durbar (hi+en) with the portrait full-bleed page** (`python tools/comic_finish.py videos/T-261208-01 --force`, same for -12). The owner approved the new stills.
-2. **Charter `-15`:** owner supplies voices → Phase 2 finishes it; before that look at its portrait review frames (BENGAL label is clipped by the red patch; scene-5 map is a sliver).
-3. **Phase 1 should preview its own comic plan** (render placeholder-timed stills with stand-in puppets, look at them, check year/place/flag) before delivering a pack. Not built yet; it would have caught most of §7.
+1. ~~Re-render Goa and Durbar in portrait~~ — done 2026-12-10: all four videos re-rendered portrait full-bleed (Goa hi 51.2 s / en 56.2 s, Durbar hi 51.2 s / en 48.8 s, all −14 LUFS ±0.1);
+   Goa's end pin refocused on Panaji (`focus` lat 15.2, lon 74.05, span 1.2). Tracker: Goa hi/en → Rendered. Durbar still has no end title card (its plan never had one).
+2. **Charter `-15`:** scene 5 refocused on Bengal (`focus` lat 22.5, lon 90, span 12), now clear of the Company patch; the preview stills look
+   right in both languages. Waiting only for the owner's voices, then Phase 2 finishes it.
+3. ~~Phase 1 previews its own comic plan~~ — built: `python tools/comic_finish.py videos/<id> --preview` (estimated timing from word counts,
+   stand-in puppets via `new_puppets.<key>.preview_as`, stills in `comic/_check/<lang>-preview/`); `verify_pack.py` runs it and lists the
+   sheets under `LOOK`; STAGE_3C tells the daily run to look and fix (≤3 rounds).
 4. Commit/push hygiene: MP4s are not in git (>100 MB); voice `audio.mp3` files are.
 5. Diary/typing text timing, a second crowd sheet, Indian princes for 1911, a better India outline.
 6. `docs/plans/STEP_4_ASSET_RUN.md`: the weekly job that builds missing engine assets (flags, uniforms, ships) on a git branch with a regression test. Not built.

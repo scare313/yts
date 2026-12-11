@@ -350,6 +350,70 @@ STAGE_BG = {"map", "dark", "quay", "hall", "color"}
 COMIC_LAYERS = {"wind", "clock", "pluck", "drone", "arp", "tabla", "timp", "melody", "silence"}
 
 
+# Map views of the portrait page (tools/comic/index.html: MAPS, setFocus, areas). Keep in step with the page if a map is added.
+COMIC_MAPS = {"goa": {"b": (15.95, 14.75, 73.1, 75.3), "center": (15.4, 74.0), "areas": {}},
+              "india": {"b": (34, 6, 55, 109), "center": (21.2, 72.8),
+                        "areas": {"surat": (21.2, 72.8), "bengal": (24.0, 87.8), "madras": (13.0, 80.1), "bombay": (19.0, 73.0)}}}
+PORTRAIT_ASPECT = 1080 / 1920
+
+
+def comic_view(mp, focus):
+    """(lat_top, lat_bottom, lon_left, lon_right) the portrait page shows for this map and params.focus."""
+    import math
+    lat0, lat1, lon0, lon1 = COMIC_MAPS[mp]["b"]
+    if focus and all(k in focus for k in ("lat", "lon", "span")):
+        ls, lc, cx = float(focus["span"]), float(focus["lat"]), float(focus["lon"])
+        return lc + ls / 2, lc - ls / 2, cx - ls * PORTRAIT_ASPECT / math.cos(math.radians(lc)) / 2, cx + ls * PORTRAIT_ASPECT / math.cos(math.radians(lc)) / 2
+    lc, ls, cx = (lat0 + lat1) / 2, lat0 - lat1, (lon0 + lon1) / 2
+    lo = ls * PORTRAIT_ASPECT / math.cos(math.radians(lc))
+    return lat0, lat1, cx - lo / 2, cx + lo / 2
+
+
+def check_comic_view(cs, s, n, where, R):
+    """Is what a map panel is about actually on screen, and not where the incoming patch will cover it?"""
+    mp = cs.get("map") or "goa"
+    if mp not in COMIC_MAPS or s.get("panel") not in ("map_patch", "map_pin_title", "map_desk"):
+        return
+    p = s.get("params") or {}
+    if s["panel"] == "map_desk" and p.get("bg") == "hall":
+        return
+    focus = p.get("focus")
+    if mp == "india" and focus and float(focus.get("span", 99)) < 12:
+        R.warn(where, f"panel {n}: focus span {focus.get('span')} < 12 on the india map: the outline looks crude that close")
+    t, b, l, r = comic_view(mp, focus)
+    def at(lat, lon):
+        return (lon - l) / (r - l), (t - lat) / (t - b)
+    if s["panel"] == "map_patch":
+        area = p.get("area")
+        if area and area not in COMIC_MAPS[mp]["areas"]:
+            R.err(where, f"panel {n}: area {area!r} is not a named area of the {mp} map ({', '.join(COMIC_MAPS[mp]['areas']) or 'none'})"); return
+        x, y = at(*(COMIC_MAPS[mp]["areas"].get(area) or COMIC_MAPS[mp]["center"]))
+        if not (0 <= x <= 1 and 0 <= y <= 1):
+            R.err(where, f"panel {n}: the area {area or mp!r} is outside the picture (x {x:.2f}, y {y:.2f} of the frame): set params.focus on it")
+        elif x > 0.45 or not (0.15 <= y <= 0.7):
+            R.warn(where, f"panel {n}: the area {area or mp!r} sits at x {x:.2f}, y {y:.2f} of the frame; the big patch slides in from the right to x 0.54 "
+                          f"and captions sit below 0.7: move params.focus so the area is left of 0.45 (e.g. focus.lon a few degrees east)")
+    if s["panel"] == "map_pin_title" and p.get("pinAt"):
+        x, y = at(*p["pinAt"])
+        if not (0.05 <= x <= 0.95 and 0.1 <= y <= 0.85):
+            R.err(where, f"panel {n}: pinAt {p['pinAt']} is outside the picture (x {x:.2f}, y {y:.2f}): set params.focus or fix pinAt")
+
+
+def check_comic_preview(folder, R):
+    """Phase 1 look at the comic plan: stills with estimated timing (tools/comic_finish.py --preview)."""
+    r = subprocess.run([sys.executable, os.path.join(HERE, "comic_finish.py"), folder, "--preview"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    outp = (r.stdout + r.stderr).strip()
+    if r.returncode == 3:
+        R.warn("comic preview", "skipped, the renderer is not installed here: " + outp.splitlines()[-1].split("SKIPPED: ", 1)[-1])
+        return []
+    if r.returncode != 0:
+        R.err("comic preview", "the comic page could not draw this plan:\n         " + "\n         ".join(outp.splitlines()[-6:]))
+        return []
+    for line in outp.splitlines():
+        if "stand-in:" in line: R.warn("comic preview", line.strip())
+    return [os.path.join(folder, "comic", "_check", f"{lang}-preview", "contact_sheet.jpg") for lang in LANGS]
+
+
 def check_comic(folder, nscenes, R):
     p = os.path.join(folder, "comic", "spec.json")
     if not os.path.exists(p):
@@ -401,6 +465,7 @@ def check_comic(folder, nscenes, R):
         for key in kind[1]:
             if key not in (s.get("text") or {}): R.err(where, f"panel {n} ({s['panel']}): missing text '{key}'")
         walk_text(s.get("text", {}), f"panel {n}")
+        check_comic_view(cs, s, n, where, R)
     for L in (cs.get("music") or {}).get("layers", []):
         if L.get("k") not in COMIC_LAYERS: R.err(where, f"music layer {L.get('k')!r} unknown (allowed: {', '.join(sorted(COMIC_LAYERS))})")
     if not (cs.get("music") or {}).get("bpm"): R.err(where, "music.bpm missing")
@@ -434,6 +499,9 @@ def main():
             R.err("hi vs en", f"visuals differ ({len(d)}): {', '.join(d[:10])}{' …' if len(d) > 10 else ''}")
     if script:
         check_comic(folder, len(script), R)
+    comic_look = []
+    if not a.no_engine and not a.no_stills and os.path.exists(os.path.join(folder, "comic", "spec.json")):
+        comic_look = check_comic_preview(folder, R)
     if not a.no_engine:
         for lang in LANGS:
             if specs[lang]:
@@ -447,6 +515,8 @@ def main():
     if not a.no_engine and not a.no_stills:
         print(f"LOOK   {os.path.join(folder, 'hi', '_check', 'contact_sheet.jpg')}")
         print(f"LOOK   {os.path.join(folder, 'en', '_check', 'contact_sheet.jpg')}")
+    for p in comic_look:
+        print(f"LOOK   {p}   (comic plan, estimated timing)")
     print(f"RESULT: {'PASS' if not R.errors else 'FAIL'} ({len(R.errors)} errors, {len(R.warns)} warnings)")
     sys.exit(1 if R.errors else 0)
 

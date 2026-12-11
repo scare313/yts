@@ -5,6 +5,8 @@ Finishing run for a Comic History video: from the owner's recorded voice to a re
   python tools/comic_finish.py videos/<Topic_ID>                  every language that has audio
   python tools/comic_finish.py videos/<Topic_ID> --lang en        one language
   python tools/comic_finish.py videos/<Topic_ID> --needs          only report what is missing (writes comic/needs.md)
+  python tools/comic_finish.py videos/<Topic_ID> --preview        Phase 1: stills of the plan with estimated timing and stand-in
+                                                                  puppets, no voice needed (comic/_check/<lang>-preview/contact_sheet.jpg)
   python tools/comic_finish.py --scan                             every pack under videos/ with a comic/spec.json that is ready but not finished
   options: --format 9x16|16x9 (default 9x16) · --no-render (check + build only) · --force (re-render even if finished)
 
@@ -152,6 +154,105 @@ def ensure_parts(log):
     return r.returncode == 0
 
 
+def page_size(fmt, lang):
+    return ("1080x1920" if fmt == "9x16" else "1920x1080"), f"v={1 if fmt == '9x16' else 0}&lang={lang}"
+
+
+def check_tools():
+    """None when the renderer, its Python, node and ffmpeg are all there, else what is missing (one line)."""
+    for exe, name in ((os.path.join(LIB, "core", "render", "video.mjs"), "the Lemo-Opuscar renderer"), (VPY, "its Python environment (run its setup.sh deps)")):
+        if not os.path.exists(exe): return f"{name} not found at {exe} (set LEMO_OPUSCAR_HOME, see docs/HANDOVER.md §3)"
+    for tool in ("node", "ffmpeg"):
+        if not shutil.which(tool): return f"{tool} not found on PATH"
+    return None
+
+
+def build_and_stills(folder, lang, fmt, tj, build, chk, log, standins=None):
+    """Copy the page, plan, captions and timing into `build`, load the page once (events.json) and write check stills
+    (1.4 s and three-quarters into every scene, plus the end) and a contact sheet into `chk`.
+    `standins` = {missing puppet key: existing rig key}: the build's rigs.json draws the missing puppet with that rig.
+    Returns (exit code, duration, scene starts)."""
+    lf = os.path.join(folder, lang)
+    timing = jload(tj); spec = jload(os.path.join(folder, "comic", "spec.json")); lspec = jload(os.path.join(lf, "spec.json"))
+    if len(timing["scenes"]) != len(spec["scenes"]):
+        out(f"[{lang}] ERROR: timing has {len(timing['scenes'])} scenes, the comic plan {len(spec['scenes'])}"); return 1, 0, []
+    os.makedirs(build, exist_ok=True); os.makedirs(chk, exist_ok=True)
+    shutil.copy2(os.path.join(COMIC, "index.html"), os.path.join(build, "index.html"))
+    rigs = jload(os.path.join(COMIC, "rigs.json"))
+    for key, base in (standins or {}).items(): rigs[key] = rigs[base]
+    json.dump(rigs, open(os.path.join(build, "rigs.json"), "w", encoding="utf-8"), indent=1)
+    fd = os.path.join(build, "fonts"); os.makedirs(fd, exist_ok=True)
+    for n in glob.glob(os.path.join(COMIC, "*.ttf")): shutil.copy2(n, fd)
+    shutil.copytree(os.path.join(PUPPETS, "parts"), os.path.join(build, "parts"), dirs_exist_ok=True)
+    shutil.copy2(os.path.join(folder, "comic", "spec.json"), os.path.join(build, "spec.json")); shutil.copy2(tj, os.path.join(build, "timing.json"))
+    json.dump({"scenes": [{"caption": s.get("caption") or s.get("narration"), "narration": s.get("narration")} for s in lspec["scenes"]]}, open(os.path.join(build, "lang.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    os.makedirs(os.path.join(build, "out"), exist_ok=True)
+    size, qs = page_size(fmt, lang)
+    r = run(["node", "core/render/events.mjs", build, "--q", qs, "--size", size, "--out", os.path.join(build, "out", "events.json")], cwd=LIB, log=log)
+    if r.returncode != 0:
+        out(f"[{lang}] ERROR: the page failed to load:\n" + (r.stdout + r.stderr)[-600:]); return 1, 0, []
+    dur = jload(os.path.join(build, "out", "events.json"))["dur"]
+    starts = [s["start"] for s in timing["scenes"]]; ends = starts[1:] + [dur]; times = sorted({round(min(dur - .2, x), 2) for s, e in zip(starts, ends) for x in (s + 1.4, s + .75 * (e - s))} | {round(dur - 1.0, 2)})
+    sd = os.path.join(chk, "stills"); shutil.rmtree(sd, ignore_errors=True); os.makedirs(sd)
+    run(["node", "core/render/still.mjs", build, *[f"{t:.2f}" for t in times], "--q", qs, "--size", size, "--out", sd], cwd=LIB, log=log)
+    jpgs = sorted(glob.glob(os.path.join(sd, "t_*.jpg")), key=lambda p: float(re.search(r"t_([\d.]+)\.jpg", p).group(1)))
+    if len(jpgs) < len(times):
+        out(f"[{lang}] ERROR: only {len(jpgs)} of {len(times)} stills were written (see {log})"); return 1, dur, starts
+    # sheet.py labels each frame with the text after the last '/': give it forward slashes so labels are file names, not whole paths
+    run([VPY, os.path.join(LIB, "core", "render", "sheet.py"), os.path.join(chk, "contact_sheet.jpg").replace("\\", "/"), *[j.replace("\\", "/") for j in jpgs], "--cols", "6", "--w", "300"], log=log)
+    return 0, dur, starts
+
+
+# seconds per spoken word, measured on the owner's ElevenLabs recordings (2026-12: en 0.37–0.63, hi 0.31–0.57), and the
+# breath between sentences; a preview only has to be close enough that every item fires inside its scene
+SEC_PER_WORD = {"en": 0.44, "hi": 0.41}
+SENTENCE_GAP = 0.35
+
+
+def estimate_timing(lspec, lang):
+    """A timing.json made from word counts, for a plan that has no recording yet (preview only, never used for a video)."""
+    t, scenes = 0.0, []
+    for i, s in enumerate(lspec["scenes"]):
+        nar = s.get("narration") or ""
+        sents = [x for x in re.split(r"(?<=[.?!…।])\s+", nar.strip()) if x.strip()] or [nar]
+        sc = {"id": i + 1, "start": round(t, 2), "sentences": []}
+        for x in sents:
+            sc["sentences"].append(round(t, 2)); t += len(x.split()) * SEC_PER_WORD[lang] + SENTENCE_GAP
+        scenes.append(sc); t += 0.3
+    return {"duration": round(t, 2), "source": "estimate (comic_finish.py --preview)", "model": None, "voice": None, "scenes": scenes}
+
+
+def preview(folder, lang, fmt):
+    """Phase 1 look at a comic plan before any voice exists: estimated timing, stand-in puppets for sheets not made yet,
+    stills + contact sheet in comic/_check/<lang>-preview/. Writes nothing outside comic/_build and comic/_check."""
+    cs = os.path.join(folder, "comic", "spec.json"); lf = os.path.join(folder, lang)
+    if not os.path.exists(cs) or not os.path.exists(os.path.join(lf, "spec.json")):
+        out(f"[{lang}] PREVIEW NOT POSSIBLE: comic/spec.json and {lang}/spec.json are both needed"); return 2
+    problem = check_tools()
+    if problem:
+        out(f"[{lang}] PREVIEW SKIPPED: {problem}"); return 3
+    build = os.path.join(folder, "comic", "_build", f"{lang}-preview"); chk = os.path.join(folder, "comic", "_check", f"{lang}-preview")
+    os.makedirs(build, exist_ok=True); os.makedirs(chk, exist_ok=True)
+    log = os.path.join(chk, "log.txt"); open(log, "w", encoding="utf-8").write("")
+    if not ensure_parts(log):
+        out(f"[{lang}] ERROR: cutting the puppet sheets failed (see {log})"); return 1
+    PROBLEMS.update(prepare_puppets(folder, log))
+    spec = jload(cs); rigs = jload(os.path.join(COMIC, "rigs.json"))
+    standins = {}
+    for key, info in (spec.get("new_puppets") or {}).items():
+        if key not in rigs:
+            standins[key] = (info or {}).get("preview_as") if (info or {}).get("preview_as") in rigs else "gov"
+    lspec = jload(os.path.join(lf, "spec.json"))
+    tj = os.path.join(build, "timing.estimate.json"); json.dump(estimate_timing(lspec, lang), open(tj, "w", encoding="utf-8"), indent=1)
+    code, dur, starts = build_and_stills(folder, lang, fmt, tj, build, chk, log, standins)
+    if code: return code
+    out(f"[{lang}] PREVIEW {os.path.join(chk, 'contact_sheet.jpg')} · estimated {dur:.0f} s, {len(starts)} scenes")
+    out(f"   frames per scene: 1.4 s in and three-quarters through; the last frame is the end card")
+    for key, base in standins.items():
+        out(f"   stand-in: '{key}' has no sheet yet, drawn as '{base}' (judge its position and size, not its look)")
+    return 0
+
+
 def finish(folder, lang, fmt, force, no_render):
     tid = os.path.basename(folder.rstrip("\\/")); lf = os.path.join(folder, lang)
     build = os.path.join(folder, "comic", "_build", lang); chk = os.path.join(folder, "comic", "_check", lang)
@@ -165,12 +266,9 @@ def finish(folder, lang, fmt, force, no_render):
     miss = needs_for(folder, lang)
     if miss:
         out(f"[{lang}] NOT READY:"); [out(f"   - {w}: {p}") for w, p, _ in miss]; return 2
-    for exe, name in ((os.path.join(LIB, "core", "render", "video.mjs"), "the Lemo-Opuscar renderer"), (VPY, "its Python environment (run its setup.sh deps)")):
-        if not os.path.exists(exe):
-            out(f"[{lang}] ERROR: {name} not found at {exe}"); return 1
-    for tool in ("node", "ffmpeg"):
-        if not shutil.which(tool):
-            out(f"[{lang}] ERROR: {tool} not found on PATH"); return 1
+    problem = check_tools()
+    if problem:
+        out(f"[{lang}] ERROR: {problem}"); return 1
     if not ensure_parts(log):
         out(f"[{lang}] ERROR: cutting the puppet sheets failed (see {log})"); return 1
     # 1. exact timing from the recording
@@ -187,34 +285,13 @@ def finish(folder, lang, fmt, force, no_render):
             out(f"[{lang}] note: accepted an extra pause inside a scene ({'; '.join(doubts)})")
         if r.returncode != 0:
             out(f"[{lang}] NEEDS A LOOK: align.py could not match the recording to the script:\n" + "\n".join(("   " + l) for l in (r.stdout + r.stderr).strip().splitlines()[-8:])); return 2
-    timing = jload(tj); spec = jload(os.path.join(folder, "comic", "spec.json")); lspec = jload(os.path.join(lf, "spec.json"))
-    if len(timing["scenes"]) != len(spec["scenes"]):
-        out(f"[{lang}] ERROR: timing has {len(timing['scenes'])} scenes, the comic plan {len(spec['scenes'])}"); return 1
-    # 2. build folder
-    for n in os.listdir(COMIC):
-        if n in ("index.html", "rigs.json"): shutil.copy2(os.path.join(COMIC, n), os.path.join(build, n))
-    fd = os.path.join(build, "fonts"); os.makedirs(fd, exist_ok=True)
-    for n in glob.glob(os.path.join(COMIC, "*.ttf")): shutil.copy2(n, fd)
-    pd = os.path.join(build, "parts")
-    shutil.copytree(os.path.join(PUPPETS, "parts"), pd, dirs_exist_ok=True)
-    shutil.copy2(os.path.join(folder, "comic", "spec.json"), os.path.join(build, "spec.json")); shutil.copy2(tj, os.path.join(build, "timing.json"))
-    json.dump({"scenes": [{"caption": s.get("caption") or s.get("narration"), "narration": s.get("narration")} for s in lspec["scenes"]]}, open(os.path.join(build, "lang.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    os.makedirs(os.path.join(build, "out"), exist_ok=True)
+    size, qs = page_size(fmt, lang)
+    # 2. build folder + 3. events and stills (the first look, before the long render)
+    code, dur, starts = build_and_stills(folder, lang, fmt, tj, build, chk, log)
+    if code: return code
     r = run(["ffmpeg", "-v", "error", "-y", "-i", audio, "-ar", "48000", "-ac", "1", os.path.join(build, "narration.wav")], log=log)
     if r.returncode != 0:
         out(f"[{lang}] ERROR: could not decode {audio}"); return 1
-    size = "1080x1920" if fmt == "9x16" else "1920x1080"; qs = f"v={1 if fmt == '9x16' else 0}&lang={lang}"
-    # 3. events + stills (the first look, before the long render)
-    r = run(["node", "core/render/events.mjs", build, "--q", qs, "--size", size, "--out", os.path.join(build, "out", "events.json")], cwd=LIB, log=log)
-    if r.returncode != 0:
-        out(f"[{lang}] ERROR: the page failed to load:\n" + (r.stdout + r.stderr)[-600:]); return 1
-    dur = jload(os.path.join(build, "out", "events.json"))["dur"]
-    starts = [s["start"] for s in timing["scenes"]]; ends = starts[1:] + [dur]; times = sorted({round(min(dur - .2, x), 2) for s, e in zip(starts, ends) for x in (s + 1.4, s + .75 * (e - s))} | {round(dur - 1.0, 2)})
-    sd = os.path.join(chk, "stills"); shutil.rmtree(sd, ignore_errors=True); os.makedirs(sd)
-    r = run(["node", "core/render/still.mjs", build, *[f"{t:.2f}" for t in times], "--q", qs, "--size", size, "--out", sd], cwd=LIB, log=log)
-    jpgs = sorted(glob.glob(os.path.join(sd, "t_*.jpg")), key=lambda p: float(re.search(r"t_([\d.]+)\.jpg", p).group(1)))
-    if jpgs:
-        run([VPY, os.path.join(LIB, "core", "render", "sheet.py"), os.path.join(chk, "contact_sheet.jpg"), *jpgs, "--cols", "6", "--w", "300"], log=log)
     if no_render:
         out(f"[{lang}] build + stills ok → {chk}"); return 0
     # 4. sound, picture, master
@@ -249,6 +326,7 @@ def main():
     ap = argparse.ArgumentParser(description="Finish a Comic History video from the owner's voice")
     ap.add_argument("folder", nargs="?"); ap.add_argument("--lang", nargs="+", choices=LANGS)
     ap.add_argument("--needs", action="store_true"); ap.add_argument("--scan", action="store_true")
+    ap.add_argument("--preview", action="store_true", help="Phase 1: stills of the plan with estimated timing, before any voice exists")
     ap.add_argument("--format", default="9x16", choices=["9x16", "16x9"]); ap.add_argument("--no-render", action="store_true"); ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
     folders = []
@@ -261,6 +339,9 @@ def main():
         out(f"== {os.path.basename(f)}")
         write_needs(f)
         if a.needs: out(open(os.path.join(f, "comic", "needs.md"), encoding="utf-8").read()); continue
+        if a.preview:
+            for lang in (a.lang or LANGS): code = max(code, preview(f, lang, a.format))
+            continue
         for lang in (a.lang or LANGS):
             if a.scan and not (os.path.isdir(os.path.join(f, lang)) and find_audio(os.path.join(f, lang))): continue
             c = finish(f, lang, a.format, a.force, a.no_render); code = max(code, c) if c != 1 else 1
